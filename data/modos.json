@@ -332,66 +332,110 @@
   "inicio_y_flujo": {
    "inicio": {
     "Hora": "17:40",
-    "Arma inicial": "Pistola (cargador 12, reserva 48) y puño",
-    "Primera oleada": "18:00 («PRIMERA OLEADA A LAS 18:00 h»)",
-    "Salud y estamina": "100",
-    "Dinero": "0"
+    "Arma": "Pistola",
+    "Cargador": "12",
+    "Reserva": "48",
+    "Mano": "Puño",
+    "Primera oleada": "18:00",
+    "Salud": "100",
+    "Estamina": "100",
+    "Dinero": "$0",
+    "nota": "Aviso en pantalla: «PRIMERA OLEADA A LAS 18:00 h»."
    },
    "flujo": {
-    "Al limpiar la oleada": "Bono de dinero → pantalla de guardado → tienda",
-    "Siguiente oleada": "Botón de siguiente oleada",
-    "Cajas y barriles": "Se reponen en cada oleada"
+    "Al limpiar": "Bono de dinero",
+    "Después": "Pantalla de guardado",
+    "Luego": "Tienda",
+    "Siguiente": "Botón de siguiente oleada",
+    "Cajas y barriles": "Se reponen cada oleada"
    },
    "tamano": {
-    "Fórmula": "total = redondeo((6 + 4n) x dificultad x densidad), mínimo 1",
+    "Base": "6 + 4n",
+    "Por dificultad": "x multiplicador",
+    "Por densidad": "x multiplicador",
+    "Redondeo": "Sí",
+    "Mínimo": "1 zombi",
     "Oleada 1": "10",
     "Oleada 2": "14",
     "Oleada 3": "18",
-    "Oleada 5": "26 (+1 del jefe)",
-    "Oleada 10": "46 (+1 del jefe)",
-    "nota": "Ejemplos en NORMAL con densidad por defecto; n = número de oleada."
+    "Oleada 5": "26 + jefe",
+    "Oleada 10": "46 + jefe",
+    "nota": "Ejemplos en Normal con densidad por defecto. n = número de oleada."
    },
    "densidad": {
-    "Ajuste": "Opciones, 1-50 (defecto 10 = lo anterior)",
-    "Fórmula": "mult = (densidad/10)^(1+0,12(n-1))",
-    "Efecto": "La diferencia crece con las oleadas",
-    "nota": "Solo se aplica a partida nueva."
+    "Dónde": "Opciones",
+    "Rango": "1-50",
+    "Por defecto": "10",
+    "Fórmula": "(d/10)^(1+0,12(n-1))",
+    "Efecto": "Crece con las oleadas",
+    "nota": "d = densidad, n = oleada. Solo partida nueva; el 10 es lo de antes."
    },
    "aparicion": {
-    "Grupos": "8-12 zombis juntos",
-    "Distancia": "Cerca del jugador (8-15 tiles)",
-    "Cada grupo": "Cada max(0,35; 0,9-0,05n) s",
-    "Tope vivos": "120 a la vez (baja hasta 40 si los FPS caen, y se recupera)",
-    "El resto": "Espera en cola"
+    "Grupos": "8-12 juntos",
+    "Distancia": "8-15 tiles",
+    "Cada grupo": "max(0,35; 0,9-0,05n) s",
+    "Tope vivos": "120",
+    "Si caen los FPS": "Baja hasta 40",
+    "El resto": "Espera en cola",
+    "nota": "Aparecen cerca del jugador. El tope se recupera si los FPS vuelven."
    },
    "tipos": {
-    "Normal": "El resto de la tirada (mínimo 3% en oleadas altas)",
+    "Normal": "El resto",
+    "Normal mínimo": "3%",
     "Corredor": "min(22+2n, 35)%",
     "Hinchado": "min(16+1,5n, 28)%",
-    "Tanque (desde oleada 3)": "min(4+2(n-3), 12)%",
+    "Tanque": "min(4+2(n-3), 12)%",
+    "Tanque desde": "Oleada 3",
     "Escupidor": "min(3+1,5(n-1), 10)%",
-    "Explosivo (desde oleada 2)": "min(5+1,5(n-2), 12)%",
-    "Velocidad": "+2% por oleada, hasta +25%",
-    "nota": "Probabilidad por zombi, sin contar al jefe; n = número de oleada."
+    "Explosivo": "min(5+1,5(n-2), 12)%",
+    "Explosivo desde": "Oleada 2",
+    "Velocidad": "+2% por oleada",
+    "Velocidad máxima": "+25%",
+    "nota": "Probabilidad por zombi, sin contar al jefe. n = número de oleada."
    },
    "ejemplos_tipos": {
-    "Oleada 1": "Normal 55,5% · corredor 24% · hinchado 17,5% · escupidor 3%",
-    "Oleada 5": "Normal 18% · corredor 32% · hinchado 23,5% · tanque 8% · escupidor 9% · explosivo 9,5%",
-    "Oleada 10+": "Normal 3% · corredor 35% · hinchado 28% · tanque 12% · escupidor 10% · explosivo 12%"
+    "oleada_1": {
+     "Normal": "55,5%",
+     "Corredor": "24%",
+     "Hinchado": "17,5%",
+     "Escupidor": "3%"
+    },
+    "oleada_5": {
+     "Normal": "18%",
+     "Corredor": "32%",
+     "Hinchado": "23,5%",
+     "Tanque": "8%",
+     "Escupidor": "9%",
+     "Explosivo": "9,5%"
+    },
+    "oleada_10_mas": {
+     "Normal": "3%",
+     "Corredor": "35%",
+     "Hinchado": "28%",
+     "Tanque": "12%",
+     "Escupidor": "10%",
+     "Explosivo": "12%"
+    }
    },
    "fuente": "src/js/game.js:newGame/startWave/waveClear; src/js/update.js:upd; src/js/save.js:openSaveScreen/openShopFromSave"
   },
   "jefe": {
    "cada_cuanto": {
-    "Cuándo": "Cada 5 oleadas (5, 10, 15...)",
-    "Cantidad": "1 jefe, además del total normal"
+    "Cuándo": "Cada 5 oleadas",
+    "Oleadas": "5, 10, 15...",
+    "Cantidad": "1 jefe",
+    "Suma al total": "Sí, aparte"
    },
    "datos": {
-    "Vida": "900 x multiplicador de dificultad",
-    "Daño de contacto": "35 x dificultad",
-    "Velocidad base": "55-70 (+2%/oleada hasta +25%)",
-    "Dinero al matarlo": "200 + bono de racha",
-    "Ataque": "3-4 bolas naranjas grandes cada 3-6 s, a veces en radial"
+    "Vida": "900 x dificultad",
+    "Contacto": "35 x dificultad",
+    "Velocidad": "55-70",
+    "Velocidad extra": "+2%/oleada",
+    "Tope velocidad": "+25%",
+    "Dinero": "$200 + racha",
+    "Ataque": "3-4 bolas naranjas",
+    "Cada": "3-6 s",
+    "A veces": "En radial"
    },
    "fuente": "src/js/game.js:startWave/bossVolley; src/js/data.js:ZT"
   },
@@ -407,135 +451,160 @@
     "nota": "Solo en oleadas: en supervivencia matar no da dinero ni racha (el dinero de botín sí existe allí)."
    },
    "racha": {
-    "Cada abatido": "+1 a la racha y reinicia su reloj",
-    "Se pierde": "A los 3 s sin abatir, vuelve a 0",
-    "Bono": "+1 $ por cada 5 de racha",
-    "Aviso": "«¡RACHA xN!» cada 10; el contador se muestra desde racha 3"
+    "Cada abatido": "+1",
+    "Reloj": "Se reinicia",
+    "Se pierde": "3 s sin abatir",
+    "Vuelve a": "0",
+    "Bono": "+1 $ cada 5",
+    "Aviso": "«¡RACHA xN!» cada 10",
+    "Contador": "Desde racha 3"
    },
    "bono_oleada": {
-    "Al limpiar la oleada n": "+(25 + 5n) $"
+    "Al limpiar": "+(25 + 5n) $",
+    "n": "Número de oleada"
    },
    "fuente": "src/js/entities.js:kill; src/js/data.js:ZT; src/js/game.js:waveClear; src/js/update.js:upd (streakT)"
   },
   "tienda": {
    "cuando": {
-    "Cuándo": "Entre oleadas, tras la pantalla de guardado",
-    "En supervivencia": "No consta apertura de tienda"
+    "Cuándo": "Entre oleadas",
+    "Después de": "Pantalla de guardado",
+    "En supervivencia": "No hay tienda"
    },
    "articulos": [
     {
      "nombre": "ESCOPETA",
-     "precio": 150,
-     "descripcion": "2 balas · cerca y fuerte"
+     "descripcion": "2 balas · cerca y fuerte",
+     "precio": "$150"
     },
     {
      "nombre": "SUBFUSIL",
-     "precio": 200,
-     "descripcion": "muy rápido · 30 balas"
+     "descripcion": "muy rápido · 30 balas",
+     "precio": "$200"
     },
     {
      "nombre": "RIFLE",
-     "precio": 250,
-     "descripcion": "mucho daño · perfora zombis"
+     "descripcion": "mucho daño · perfora zombis",
+     "precio": "$250"
     },
     {
      "nombre": "MUNICIÓN",
-     "precio": 20,
-     "descripcion": "+2 cargadores del arma actual (de la que llevas; con puño, de la pistola)"
+     "descripcion": "+2 cargadores del arma actual (de la que llevas; con puño, de la pistola)",
+     "precio": "$20"
     },
     {
      "nombre": "VENDA",
-     "precio": 40,
-     "descripcion": "Cura 30% de vida"
+     "descripcion": "Cura 30% de vida",
+     "precio": "$40"
     },
     {
      "nombre": "BOTIQUÍN",
-     "precio": 70,
-     "descripcion": "Cura toda la vida y quita la radiación"
+     "descripcion": "Cura toda la vida y quita la radiación",
+     "precio": "$70"
     },
     {
      "nombre": "CHALECO ANTIBALAS",
-     "precio": 100,
-     "descripcion": "-25% de daño recibido"
+     "descripcion": "-25% de daño recibido",
+     "precio": "$100"
     },
     {
      "nombre": "LINTERNA",
-     "precio": 80,
-     "descripcion": "Alumbra más de noche y en la cueva"
+     "descripcion": "Alumbra más de noche y en la cueva",
+     "precio": "$80"
     },
     {
      "nombre": "BOTAS DE EXPLORADOR",
-     "precio": 120,
-     "descripcion": "Correr gasta 30% menos y va 10% más rápido"
+     "descripcion": "Correr gasta 30% menos y va 10% más rápido",
+     "precio": "$120"
     },
     {
      "nombre": "TERMO DE CAFÉ",
-     "precio": 30,
-     "descripcion": "Rellena la estamina al instante"
+     "descripcion": "Rellena la estamina al instante",
+     "precio": "$30"
     }
    ],
    "reglas_compra": {
-    "Una sola vez": "Armas, chaleco, linterna y botas (quedan «COMPRADA»)",
-    "Arma comprada": "Cargador lleno y reserva inicial (escopeta 12, subfusil 60, rifle 16)",
-    "Repetibles": "Munición, venda, botiquín y café",
+    "Una sola vez": "Armas y equipo",
+    "Quedan como": "«COMPRADA»",
+    "Arma comprada": "Cargador lleno",
+    "Reserva escopeta": "12",
+    "Reserva subfusil": "60",
+    "Reserva rifle": "16",
+    "Repetibles": "Munición y curación",
+    "También repetible": "Café",
     "nota": "Sin dinero o sin espacio en el inventario, no se vende."
    },
    "mejoras": {
     "aplica_a": {
-     "Arma": "La que llevas en la mano (con puño, la pistola)",
-     "Niveles": "3 por mejora y por arma",
+     "Arma": "La de la mano",
+     "Con puño": "La pistola",
+     "Niveles": "3 por mejora",
+     "Por arma": "Sí",
      "nota": "Se guardan en la partida."
     },
     "DAÑO": {
-     "efecto": "+25% de daño por nivel",
-     "costes": "Nivel 1: $N · Nivel 2: $i · Nivel 3: $v · Nivel 4: $e · Nivel 5: $l · Nivel 6: $  · Nivel 7: $1 · Nivel 8: $: · Nivel 9: $  · Nivel 10: $$ · Nivel 11: $8 · Nivel 12: $0 · Nivel 13: $  · Nivel 14: $· · Nivel 15: $  · Nivel 16: $N · Nivel 17: $i · Nivel 18: $v · Nivel 19: $e · Nivel 20: $l · Nivel 21: $  · Nivel 22: $2 · Nivel 23: $: · Nivel 24: $  · Nivel 25: $$ · Nivel 26: $1 · Nivel 27: $5 · Nivel 28: $0 · Nivel 29: $  · Nivel 30: $· · Nivel 31: $  · Nivel 32: $N · Nivel 33: $i · Nivel 34: $v · Nivel 35: $e · Nivel 36: $l · Nivel 37: $  · Nivel 38: $3 · Nivel 39: $: · Nivel 40: $  · Nivel 41: $$ · Nivel 42: $2 · Nivel 43: $5 · Nivel 44: $0"
+     "Efecto": "+25% por nivel",
+     "Nivel 1": "$80",
+     "Nivel 2": "$150",
+     "Nivel 3": "$250"
     },
     "CARGADOR": {
-     "efecto": "+50% de balas por nivel",
-     "costes": "Nivel 1: $N · Nivel 2: $i · Nivel 3: $v · Nivel 4: $e · Nivel 5: $l · Nivel 6: $  · Nivel 7: $1 · Nivel 8: $: · Nivel 9: $  · Nivel 10: $$ · Nivel 11: $6 · Nivel 12: $0 · Nivel 13: $  · Nivel 14: $· · Nivel 15: $  · Nivel 16: $N · Nivel 17: $i · Nivel 18: $v · Nivel 19: $e · Nivel 20: $l · Nivel 21: $  · Nivel 22: $2 · Nivel 23: $: · Nivel 24: $  · Nivel 25: $$ · Nivel 26: $1 · Nivel 27: $2 · Nivel 28: $0 · Nivel 29: $  · Nivel 30: $· · Nivel 31: $  · Nivel 32: $N · Nivel 33: $i · Nivel 34: $v · Nivel 35: $e · Nivel 36: $l · Nivel 37: $  · Nivel 38: $3 · Nivel 39: $: · Nivel 40: $  · Nivel 41: $$ · Nivel 42: $2 · Nivel 43: $0 · Nivel 44: $0"
+     "Efecto": "+50% por nivel",
+     "Nivel 1": "$60",
+     "Nivel 2": "$120",
+     "Nivel 3": "$200"
     },
     "RECARGA": {
-     "efecto": "-20% de tiempo por nivel",
-     "costes": "Nivel 1: $N · Nivel 2: $i · Nivel 3: $v · Nivel 4: $e · Nivel 5: $l · Nivel 6: $  · Nivel 7: $1 · Nivel 8: $: · Nivel 9: $  · Nivel 10: $$ · Nivel 11: $6 · Nivel 12: $0 · Nivel 13: $  · Nivel 14: $· · Nivel 15: $  · Nivel 16: $N · Nivel 17: $i · Nivel 18: $v · Nivel 19: $e · Nivel 20: $l · Nivel 21: $  · Nivel 22: $2 · Nivel 23: $: · Nivel 24: $  · Nivel 25: $$ · Nivel 26: $1 · Nivel 27: $2 · Nivel 28: $0 · Nivel 29: $  · Nivel 30: $· · Nivel 31: $  · Nivel 32: $N · Nivel 33: $i · Nivel 34: $v · Nivel 35: $e · Nivel 36: $l · Nivel 37: $  · Nivel 38: $3 · Nivel 39: $: · Nivel 40: $  · Nivel 41: $$ · Nivel 42: $2 · Nivel 43: $0 · Nivel 44: $0"
+     "Efecto": "-20% por nivel",
+     "Nivel 1": "$60",
+     "Nivel 2": "$120",
+     "Nivel 3": "$200"
     }
    },
    "fuente": "src/js/data.js:SHOP/UPG; src/js/ui/shop-ui.js:buyShop/buyUpg/renderShop; src/js/save.js:openShopFromSave"
   },
   "que_no_hay_verificado": {
    "hambre": {
-    "Hambre": "No hay: la barra se oculta y el contador no baja",
-    "Fruta": "Cura salud directamente con su valor principal"
+    "Hambre": "No hay",
+    "Barra": "Oculta",
+    "Fruta": "Cura salud"
    },
    "radiacion": {
-    "Radiación": "No hay: la barra se oculta",
+    "Radiación": "No hay",
+    "Barra": "Oculta",
     "nota": "Aunque la descripción del botiquín de la tienda la mencione."
    },
    "construccion": {
     "Construir": "No se puede",
-    "Exigen supervivencia": "Muros/puertas, modo construcción y colocar mesa de trabajo"
+    "Muros y puertas": "Solo supervivencia",
+    "Mesa de trabajo": "Solo supervivencia"
    },
    "fabricacion": {
-    "Pestaña de fabricación": "NO está bloqueada por modo en el código revisado",
-    "Bloqueado": "Construir y colocar",
+    "Fabricación": "No bloqueada por modo",
+    "Construir": "Bloqueado",
+    "Colocar": "Bloqueado",
     "nota": "No afirmar «sin fabricación en oleadas» sin probarlo en el juego."
    },
    "tienda_en_supervivencia": {
-    "Tienda": "Solo se abre al fin de oleada; no consta en supervivencia"
+    "Tienda": "Solo entre oleadas",
+    "En supervivencia": "No consta"
    },
    "dinero_por_matar_en_supervivencia": {
-    "Dinero y racha por abatir": "Solo de oleadas"
+    "Dinero por abatir": "Solo oleadas",
+    "Racha": "Solo oleadas"
    },
    "fuente": "src/js/update.js:upd; src/js/game.js:radTick; src/js/renderer.js:HUD; src/js/ui/inventory-ui.js:useItem/fruitFx; src/js/game.js:toggleBuildMode/mesaTick/enterConstructMode"
   },
   "guardado": {
    "ranuras": {
-    "Ranuras": "10 propias del modo oleadas",
-    "Banco": "Independiente del de supervivencia",
-    "Al guardar": "Vuelve a la tienda de la siguiente oleada"
+    "Ranuras": "10",
+    "Banco": "Propio de oleadas",
+    "Al guardar": "Vuelve a la tienda"
    },
    "legado": {
-    "Guardado antiguo": "También se escribe el único antiguo (ultima_oleada_save)",
-    "CONTINUAR": "Abre las ranuras si hay alguna; si no, carga el guardado antiguo en la tienda"
+    "Guardado antiguo": "También se escribe",
+    "CONTINUAR": "Abre las ranuras",
+    "Sin ranuras": "Carga el antiguo"
    },
    "fuente": "src/js/save.js:SAVE_SLOTS/saveGame/loadSave/afterSlotSaved"
   }
