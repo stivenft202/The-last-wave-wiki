@@ -26,6 +26,63 @@ def receta_html(i):
 def pretty_key(k):
     t=str(k).replace('_',' ').strip().capitalize()
     return {'Aparicion':'Aparición','Danio':'Daño','Facil':'Fácil','Dificil':'Difícil','Dia':'Día','Descripcion':'Descripción','Municion':'Munición','Radiacion':'Radiación','Bunker':'Búnker','Numero':'Número'}.get(t,t)
+def kv_row(k, val):
+    return f'<div class="kv"><span>{E(pretty_key(k))}</span><b>{render(val,2) if isinstance(val,(dict,list)) else E(val)}</b></div>'
+def tarjeta(titulo, body):
+    t = f'<h4>{E(titulo)}</h4>' if titulo else ''
+    return f'<article class="bloque">{t}{body}</article>'
+def render_inner(v):
+    # contenido dentro de una tarjeta .bloque: filas clave-valor y sublistas
+    if isinstance(v, dict):
+        out=[]
+        for k,val in v.items():
+            if k in ('fuente','meta') or val in (None,'',[],{}): continue
+            if isinstance(val, dict):
+                out.append(f'<h4 class="sub">{E(pretty_key(k))}</h4>' + render_inner(val))
+            elif isinstance(val, list) and val and all(isinstance(x,dict) for x in val):
+                out.append(f'<h4 class="sub">{E(pretty_key(k))}</h4>' + render_inner(val))
+            else:
+                out.append(kv_row(k, val))
+        return ''.join(out)
+    if isinstance(v, list):
+        if all(isinstance(x,(str,int,float)) for x in v):
+            return '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in v) + '</ul>'
+        out=[]
+        for x in v:
+            if isinstance(x, dict):
+                titulo = x.get('nombre') or x.get('tipo') or x.get('titulo') or ''
+                resto = {k:val for k,val in x.items() if k not in ('nombre','tipo','titulo','id','fuente')}
+                if titulo: out.append(f'<h4 class="sub">{E(str(titulo))}</h4>')
+                out.append(render_inner(resto))
+            else:
+                out.append(render_inner(x))
+        return ''.join(out)
+    return f'<p>{E(v)}</p>'
+def render_section(v):
+    # una sección: sus hijos van como tarjetas en rejilla .tablas (2-3 por fila);
+    # las listas largas de fichas quedan como rejilla .grid a ancho completo
+    if isinstance(v, dict):
+        segmentos, bloques, filas = [], [], []
+        def flush_filas():
+            if filas: bloques.append(tarjeta('', ''.join(filas))); filas.clear()
+        def flush_bloques():
+            flush_filas()
+            if bloques: segmentos.append('<div class="tablas">' + ''.join(bloques) + '</div>'); bloques.clear()
+        for k,val in v.items():
+            if k in ('fuente','meta') or val in (None,'',[],{}): continue
+            if isinstance(val, list) and len(val) >= 4 and all(isinstance(x,dict) for x in val):
+                flush_bloques()
+                segmentos.append(f'<h4>{E(pretty_key(k))}</h4>' + render(val,1))
+            elif isinstance(val,(dict,list)):
+                flush_filas()
+                bloques.append(tarjeta(pretty_key(k), render_inner(val)))
+            else:
+                filas.append(kv_row(k, val))
+        flush_bloques()
+        return ''.join(segmentos)
+    if isinstance(v, list):
+        return render(v,1)
+    return '<div class="tablas">' + tarjeta('', f'<p>{E(v)}</p>') + '</div>'
 def render(v, depth=0):
     if v is None: return ''
     if isinstance(v, (str,int,float,bool)): return f'<p>{E(v)}</p>' if depth==0 else E(v)
@@ -39,19 +96,20 @@ def render(v, depth=0):
                 titulo = x.get('nombre') or x.get('tipo') or x.get('titulo') or ''
                 iid = x.get('id') or ''
                 resto = {k:val for k,val in x.items() if k not in ('nombre','tipo','titulo','id','fuente')}
-                body = ''.join(f'<div class="kv"><span>{E(pretty_key(k))}</span><b>{render(val,depth+1)}</b></div>' for k,val in resto.items() if val not in (None,'',[],{}))
+                body = ''.join(kv_row(k,val) for k,val in resto.items() if val not in (None,'',[],{}))
                 out.append(f'<article class="card">{icon(iid) if iid else ""}<h4>{E(str(titulo))}</h4>{body}</article>')
             return '<div class="grid">' + ''.join(out) + '</div>'
         return ''.join(render(x,depth+1) for x in v)
     if isinstance(v, dict):
-        out=[]
-        for k,val in v.items():
-            if k in ('fuente','meta') or val in (None,'',[],{}): continue
-            if isinstance(val,(dict,list)):
-                out.append(f'<h{3 if depth==0 else 4}>{E(pretty_key(k))}</h{3 if depth==0 else 4}>' + render(val,depth+1))
-            else:
-                out.append(f'<div class="kv"><span>{E(pretty_key(k))}</span><b>{E(val)}</b></div>')
-        return ''.join(out)
+        if depth == 0:
+            # si los hijos son secciones (dicts), cada una con su título y su rejilla;
+            # si es una ficha suelta (p. ej. el jefe), va directa en rejilla de tarjetas
+            hijos = [val for k,val in v.items() if k not in ('fuente','meta') and val not in (None,'',[],{})]
+            if hijos and all(isinstance(val, dict) for val in hijos):
+                return ''.join(f'<h3>{E(pretty_key(k))}</h3>' + render_section(val)
+                               for k,val in v.items() if k not in ('fuente','meta') and val not in (None,'',[],{}))
+            return render_section(v)
+        return render_inner(v)
     return E(v)
 
 # ---------- objetos ----------
@@ -80,13 +138,14 @@ if obj.get('horno'):
     sec_rec += '</div>'
 r = obj.get('respawn',{})
 if r.get('grupos'):
-    sec_rec += f'<h3>Tiempos de reaparición (respawn)</h3><p>{E(r.get("nota",""))}</p>'
+    sec_rec += f'<h3>Tiempos de reaparición (respawn)</h3><p>{E(r.get("nota",""))}</p><div class="tablas">'
     for g,filas in r['grupos'].items():
-        sec_rec += f'<h4>{E(pretty_key(g))}</h4><table><tr><th>Recurso</th><th>Fácil</th><th>Normal</th><th>Difícil</th></tr>'
+        sec_rec += f'<article class="bloque"><h4>{E(pretty_key(g))}</h4><table><tr><th>Recurso</th><th>Fácil</th><th>Normal</th><th>Difícil</th></tr>'
         for f in filas:
             def t(x): return E(x.get('texto') if isinstance(x,dict) else x)
             sec_rec += f'<tr><td>{E(str(f.get("nombre","")))}</td><td>{t(f.get("facil"))}</td><td>{t(f.get("normal"))}</td><td>{t(f.get("dificil"))}</td></tr>'
-        sec_rec += '</table>'
+        sec_rec += '</table></article>'
+    sec_rec += '</div>'
 
 # ---------- armas ----------
 sec_arm = '<h3>Armas de fuego</h3><div class="grid">'
@@ -123,13 +182,13 @@ sec_cue = '<h3>Cuevas</h3>'+render(mundo.get('cuevas',{}))+'<h3>Búnker</h3>'+re
 # (archivo, título menú, título página, icono del botón, contenido)
 PAGINAS = [
  ('supervivencia.html','Supervivencia','Modo Supervivencia','fogata',sec_sup),
- ('oleadas.html','Oleadas','Modo Oleadas','granada',sec_ole),
+ ('oleadas.html','Oleadas','Modo Oleadas','horda',sec_ole),
  ('recetas.html','Recetas','Recetas y fabricación','mesaTrabajo',sec_rec),
  ('objetos.html','Objetos','Objetos','cofre',sec_obj),
  ('armas.html','Armas','Armas','esc',sec_arm),
- ('biomas.html','Biomas','Biomas','manzana',sec_bio),
- ('enemigos.html','Enemigos','Enemigos y jefe','dinamita',sec_ene),
- ('cuevas.html','Cuevas y búnker','Cuevas y búnker','key',sec_cue),
+ ('biomas.html','Biomas','Biomas','arbol',sec_bio),
+ ('enemigos.html','Enemigos','Enemigos y jefe','zombi',sec_ene),
+ ('cuevas.html','Cuevas y búnker','Cuevas y búnker','picoHierro',sec_cue),
 ]
 fecha = datetime.date.today().isoformat()
 CSS = """
@@ -149,6 +208,14 @@ h2{font-family:'Press Start 2P',monospace;font-size:clamp(15px,2.6vw,22px);color
 h3{font-family:'Press Start 2P',monospace;font-size:13px;color:#7a4a1e;margin:26px 0 12px}
 h4{margin:6px 0;font-size:19px;color:#4a2a12}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tablas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;align-items:start;margin:12px 0}
+.bloque{background:#f8eed2;border:2px solid #b98a4a;border-radius:12px;padding:14px;min-width:0}
+.bloque h4{margin:0 0 8px}
+.bloque h4.sub{margin:12px 0 4px;font-size:16px;color:#7a4a1e}
+.bloque p{margin:4px 0}
+.bloque ul{padding-left:20px}
+.bloque table{font-size:15px}
+.bloque th,.bloque td{padding:5px 7px}
 .card{background:#f8eed2;border:2px solid #b98a4a;border-radius:12px;padding:14px;text-align:center}
 .card .ic{width:84px;height:84px;object-fit:contain;image-rendering:pixelated}
 .ic-s{width:22px;height:22px;object-fit:contain;vertical-align:-5px}

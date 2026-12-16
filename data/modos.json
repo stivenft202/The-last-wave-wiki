@@ -164,7 +164,7 @@
       "fuente": "src/js/game.js:radTick; src/js/ui/inventory-ui.js:useItem/hbItem; src/js/data.js:rollRuinContainer; src/js/renderer.js:HUD"
     },
     "mapa": {
-      "partidas_nuevas": "Isla 850x850 tiles con la silueta fija 'forma 4' (molde calado de la imagen elegida); la semilla solo despeina la costa y mueve un poco centros/bordes de biomas (±24 tiles). Aplica a partida nueva de cualquier modo.",
+      "partidas_nuevas": "Isla 850x850 tiles con mapa FIJO en supervivencia y oleadas: terreno, silueta forma 4, biomas, lago, ciudad, cuevas, ruinas, zona radiactiva y búnker siempre en los mismos sitios exactos. La semilla (escrita o con GENERAR SEMILLA) solo mueve objetos, recursos, árboles, botín y minas de superficie. Las partidas viejas 600 conservan su mapa y semilla de antes.",
       "en_850": [
         "Zona radiactiva (bioma 7) en el centro-este, entre pradera y pantano, con charquitos radiactivos.",
         "Cuevas: 16-22 entradas (en 600: 10-16), solo en supervivencia.",
