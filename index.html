@@ -19,11 +19,13 @@ h2{font-family:'Press Start 2P',monospace;font-size:clamp(15px,2.6vw,22px);color
 h3{font-family:'Press Start 2P',monospace;font-size:13px;color:#7a4a1e;margin:26px 0 12px}
 h4{margin:6px 0;font-size:19px;color:#4a2a12}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.tablas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;align-items:start;margin:12px 0}
-.bloque{background:#f8eed2;border:2px solid #b98a4a;border-radius:12px;padding:14px;min-width:0}
+.tablas{columns:340px;column-gap:14px;margin:12px 0}
+.bloque{background:#f8eed2;border:2px solid #b98a4a;border-radius:12px;padding:14px;min-width:0;break-inside:avoid;margin:0 0 14px}
+.bloque.ancho{column-span:all}
 .bloque h4{margin:0 0 8px}
 .bloque h4.sub{margin:12px 0 4px;font-size:16px;color:#7a4a1e}
 .bloque p{margin:4px 0}
+.bloque,.kv b{overflow-wrap:anywhere}
 .bloque ul{padding-left:20px}
 .bloque table{font-size:15px}
 .bloque th,.bloque td{padding:5px 7px}

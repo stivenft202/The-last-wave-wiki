@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Genera la wiki de Última Oleada desde data/*.json (extraídos del código vivo).
 # Dani la actualiza con cada update: re-extraer datos y correr este script.
-import json, html, os, datetime
+import json, html, os, datetime, re
 BASE = os.path.expanduser('~/workspace/ultima-oleada-wiki')
 def load(n):
     p = os.path.join(BASE, 'data', n)
@@ -30,7 +30,9 @@ def kv_row(k, val):
     return f'<div class="kv"><span>{E(pretty_key(k))}</span><b>{render(val,2) if isinstance(val,(dict,list)) else E(val)}</b></div>'
 def tarjeta(titulo, body):
     t = f'<h4>{E(titulo)}</h4>' if titulo else ''
-    return f'<article class="bloque">{t}{body}</article>'
+    # tarjeta con mucho texto corrido: a ancho completo para que no se haga altísima
+    ancho = ' ancho' if len(re.sub(r'<[^>]+>','',body)) > 900 else ''
+    return f'<article class="bloque{ancho}">{t}{body}</article>'
 def render_inner(v):
     # contenido dentro de una tarjeta .bloque: filas clave-valor y sublistas
     if isinstance(v, dict):
@@ -76,6 +78,10 @@ def render_section(v):
             elif isinstance(val,(dict,list)):
                 flush_filas()
                 bloques.append(tarjeta(pretty_key(k), render_inner(val)))
+            elif len(str(val)) > 120:
+                # dato de texto largo: su propia tarjeta angosta, no fila de tabla ancha
+                flush_filas()
+                bloques.append(tarjeta(pretty_key(k), f'<p>{E(val)}</p>'))
             else:
                 filas.append(kv_row(k, val))
         flush_bloques()
@@ -208,11 +214,13 @@ h2{font-family:'Press Start 2P',monospace;font-size:clamp(15px,2.6vw,22px);color
 h3{font-family:'Press Start 2P',monospace;font-size:13px;color:#7a4a1e;margin:26px 0 12px}
 h4{margin:6px 0;font-size:19px;color:#4a2a12}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.tablas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;align-items:start;margin:12px 0}
-.bloque{background:#f8eed2;border:2px solid #b98a4a;border-radius:12px;padding:14px;min-width:0}
+.tablas{columns:340px;column-gap:14px;margin:12px 0}
+.bloque{background:#f8eed2;border:2px solid #b98a4a;border-radius:12px;padding:14px;min-width:0;break-inside:avoid;margin:0 0 14px}
+.bloque.ancho{column-span:all}
 .bloque h4{margin:0 0 8px}
 .bloque h4.sub{margin:12px 0 4px;font-size:16px;color:#7a4a1e}
 .bloque p{margin:4px 0}
+.bloque,.kv b{overflow-wrap:anywhere}
 .bloque ul{padding-left:20px}
 .bloque table{font-size:15px}
 .bloque th,.bloque td{padding:5px 7px}
