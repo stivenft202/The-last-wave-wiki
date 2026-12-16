@@ -57,36 +57,39 @@ def render(v, depth=0):
 # ---------- objetos ----------
 grupos_donde = [('fabricación normal','Fabricación normal'),('mesa de trabajo','Mesa de trabajo básica'),
                  ('horno','Horno de piedra'),('tienda oleadas','Tienda de oleadas'),('sin receta','Sin receta: se encuentra o se compra')]
-sec_obj = '<h2>Objetos y recetas</h2><p>Todos los objetos del juego con su icono, su receta y su uso, tal como salen en el código. Spoilers abiertos.</p>'
+sec_rec = '<p>Todo lo que se puede fabricar, con su icono, su receta y su uso, tal como sale en el código. Spoilers abiertos.</p>'
+sec_obj = '<p>Objetos que no se fabrican: se encuentran en el mundo o se compran en la tienda de oleadas. Spoilers abiertos.</p>'
 for clave,titulo in grupos_donde:
     lista=[i for i in obj.get('items',[]) if i.get('donde')==clave]
     if not lista: continue
-    sec_obj += f'<h3>{titulo} ({len(lista)})</h3><div class="grid">'
+    bloque = f'<h3>{titulo} ({len(lista)})</h3><div class="grid">'
     for i in lista:
         nota=f'<p class="nota">{E(i["nota"])}</p>' if i.get('nota') else ''
         precio=f'<div class="kv"><span>Precio oleadas</span><b>${i["precioOleadas"]}</b></div>' if i.get('precioOleadas') else ''
-        sec_obj += (f'<article class="card" id="obj-{i["id"]}">{icon(i["id"])}<h4>{E(tit(i["nombre"]))}</h4>'
+        bloque += (f'<article class="card" id="obj-{i["id"]}">{icon(i["id"])}<h4>{E(tit(i["nombre"]))}</h4>'
                     f'<p class="uso">{i["uso"]}</p><div class="kv"><span>Receta</span><b>{receta_html(i)}</b></div>{precio}{nota}</article>')
-    sec_obj += '</div>'
-# horno + respawn
+    bloque += '</div>'
+    if clave in ('fabricación normal','mesa de trabajo','horno'): sec_rec += bloque
+    else: sec_obj += bloque
+# horno + respawn (van en Recetas)
 if obj.get('horno'):
-    sec_obj += '<h3>Fundición en el horno de piedra</h3><div class="grid">'
+    sec_rec += '<h3>Fundición en el horno de piedra</h3><div class="grid">'
     for h in obj['horno']:
-        sec_obj += f'<article class="card">{icon(h.get("salidaId") or h.get("salida",""))}<h4>{E(str(h.get("salidaNombre") or h.get("salida","")))}</h4>' + \
+        sec_rec += f'<article class="card">{icon(h.get("salidaId") or h.get("salida",""))}<h4>{E(str(h.get("salidaNombre") or h.get("salida","")))}</h4>' + \
             ''.join(f'<div class="kv"><span>{E(pretty_key(k))}</span><b>{E(v)}</b></div>' for k,v in h.items() if k not in ('salidaId','salidaNombre')) + '</article>'
-    sec_obj += '</div>'
+    sec_rec += '</div>'
 r = obj.get('respawn',{})
 if r.get('grupos'):
-    sec_obj += f'<h3>Tiempos de reaparición (respawn)</h3><p>{E(r.get("nota",""))}</p>'
+    sec_rec += f'<h3>Tiempos de reaparición (respawn)</h3><p>{E(r.get("nota",""))}</p>'
     for g,filas in r['grupos'].items():
-        sec_obj += f'<h4>{E(pretty_key(g))}</h4><table><tr><th>Recurso</th><th>Fácil</th><th>Normal</th><th>Difícil</th></tr>'
+        sec_rec += f'<h4>{E(pretty_key(g))}</h4><table><tr><th>Recurso</th><th>Fácil</th><th>Normal</th><th>Difícil</th></tr>'
         for f in filas:
             def t(x): return E(x.get('texto') if isinstance(x,dict) else x)
-            sec_obj += f'<tr><td>{E(str(f.get("nombre","")))}</td><td>{t(f.get("facil"))}</td><td>{t(f.get("normal"))}</td><td>{t(f.get("dificil"))}</td></tr>'
-        sec_obj += '</table>'
+            sec_rec += f'<tr><td>{E(str(f.get("nombre","")))}</td><td>{t(f.get("facil"))}</td><td>{t(f.get("normal"))}</td><td>{t(f.get("dificil"))}</td></tr>'
+        sec_rec += '</table>'
 
 # ---------- armas ----------
-sec_arm = '<h2>Armas</h2><h3>Armas de fuego</h3><div class="grid">'
+sec_arm = '<h3>Armas de fuego</h3><div class="grid">'
 for a in obj.get('armas',[]):
     mun=a.get('municion') or {}
     sec_arm += (f'<article class="card">{icon(a["id"])}<h4>{E(tit(a["nombre"]))}</h4>'
@@ -103,76 +106,99 @@ for a in obj.get('cuerpoACuerpo',[]):
       f'<div class="kv"><span>Manos</span><b>{a.get("manos","")}</b></div><p class="uso">{E(a.get("uso",""))}</p></article>')
 sec_arm += '</div>'
 
-def seccion(id_, titulo, contenido):
-    return f'<section id="{id_}" class="sec"><h2>{titulo}</h2>{contenido}</section>'
-
 sup = modos.get('supervivencia',{}); ole = modos.get('oleadas',{})
-sec_sup = seccion('supervivencia','Modo Supervivencia', render(sup) if sup else '<p>En construcción.</p>')
+sec_sup = render(sup) if sup else '<p>En construcción.</p>'
 tienda=''
 if obj.get('tiendaOleadas'):
     tienda='<h3>Tienda entre oleadas</h3><div class="grid">' + ''.join(
       f'<article class="card">{icon(t["id"])}<h4>{E(str(t.get("nombre","")))}</h4><p class="uso">{E(t.get("descripcion",""))}</p><div class="kv"><span>Precio</span><b>${t.get("precio","")}</b></div></article>'
       for t in obj['tiendaOleadas']) + '</div>'
-sec_ole = seccion('oleadas','Modo Oleadas', (render(ole) if ole else '') + tienda)
-
-sec_bio = seccion('biomas','Biomas', render(mundo.get('biomas',[])))
+sec_ole = (render(ole) if ole else '') + tienda
+sec_bio = render(mundo.get('biomas',[]))
 enem = mundo.get('enemigos',[]); jefe = mundo.get('jefe',{})
-sec_ene = seccion('enemigos','Enemigos y jefe', render(enem) + ('<h3>El jefe</h3>'+render(jefe) if jefe else ''))
-sec_cue = seccion('cuevas','Cuevas y búnker', '<h3>Cuevas</h3>'+render(mundo.get('cuevas',{}))+'<h3>Búnker</h3>'+render(mundo.get('bunker',{})))
+sec_ene = render(enem) + ('<h3>El jefe</h3>'+render(jefe) if jefe else '')
+sec_cue = '<h3>Cuevas</h3>'+render(mundo.get('cuevas',{}))+'<h3>Búnker</h3>'+render(mundo.get('bunker',{}))
 
+# ---------- subpáginas ----------
+# (archivo, título menú, título página, icono del botón, contenido)
+PAGINAS = [
+ ('supervivencia.html','Supervivencia','Modo Supervivencia','fogata',sec_sup),
+ ('oleadas.html','Oleadas','Modo Oleadas','granada',sec_ole),
+ ('recetas.html','Recetas','Recetas y fabricación','mesaTrabajo',sec_rec),
+ ('objetos.html','Objetos','Objetos','cofre',sec_obj),
+ ('armas.html','Armas','Armas','esc',sec_arm),
+ ('biomas.html','Biomas','Biomas','manzana',sec_bio),
+ ('enemigos.html','Enemigos','Enemigos y jefe','dinamita',sec_ene),
+ ('cuevas.html','Cuevas y búnker','Cuevas y búnker','key',sec_cue),
+]
 fecha = datetime.date.today().isoformat()
-html_doc = f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+CSS = """
+@font-face{font-family:'Press Start 2P';src:url('press-start-2p.ttf')}
+@font-face{font-family:Oswald;src:url('oswald-sub.ttf')}
+*{box-sizing:border-box}body{margin:0;background:#2b1d12;color:#3a2415;font-family:Oswald,system-ui,sans-serif;font-size:18px;line-height:1.45}
+header{background:linear-gradient(#4a2f1a,#2b1d12);color:#efe0bd;text-align:center;padding:28px 16px 18px;border-bottom:4px solid #c9a227}
+header h1{font-family:'Press Start 2P',monospace;font-size:clamp(18px,4vw,34px);margin:0 0 8px;color:#efe0bd;text-shadow:3px 3px 0 #000}
+header h1 a{color:inherit;text-decoration:none}
+header p{margin:0;color:#d9c08a}
+nav{position:sticky;top:0;z-index:9;background:#3a2415;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px}
+nav a{color:#efe0bd;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:11px;padding:9px 12px;border:2px solid #c9a227;border-radius:8px;background:#54341d}
+nav a:hover,nav a.activo{background:#c9a227;color:#2b1d12}
+main{max-width:1180px;margin:0 auto;padding:18px 14px 60px}
+.sec,.portada{background:linear-gradient(#f3e5c3,#e8d5a8);border:3px solid #8a5a2b;border-radius:14px;padding:22px;margin:22px 0;box-shadow:0 6px 24px #0009}
+h2{font-family:'Press Start 2P',monospace;font-size:clamp(15px,2.6vw,22px);color:#5a3418;border-bottom:3px solid #c9a227;padding-bottom:10px}
+h3{font-family:'Press Start 2P',monospace;font-size:13px;color:#7a4a1e;margin:26px 0 12px}
+h4{margin:6px 0;font-size:19px;color:#4a2a12}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#f8eed2;border:2px solid #b98a4a;border-radius:12px;padding:14px;text-align:center}
+.card .ic{width:84px;height:84px;object-fit:contain;image-rendering:pixelated}
+.ic-s{width:22px;height:22px;object-fit:contain;vertical-align:-5px}
+.noic{display:inline-flex;align-items:center;justify-content:center;background:#d9c08a;border-radius:8px;color:#7a4a1e;font-weight:700}
+.uso{color:#5a4632;margin:4px 0 10px}
+.kv{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed #c9a86a;padding:5px 0;text-align:left}
+.kv span{color:#7a5a34;flex:0 0 auto}.kv b{text-align:right;font-weight:600;max-width:68%}.kv .kv{border:none;padding:2px 0}.kv .kv b{max-width:62%}
+.nota{font-size:15px;color:#7a4a1e} .sin{color:#8a6a44}
+table{width:100%;border-collapse:collapse;background:#f8eed2}th,td{border:1px solid #b98a4a;padding:7px 10px;text-align:left}th{background:#54341d;color:#efe0bd}
+ul{margin:6px 0}footer{text-align:center;color:#d9c08a;padding:24px;font-size:15px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.cats a{display:flex;flex-direction:column;align-items:center;gap:12px;background:#54341d;color:#efe0bd;text-decoration:none;border:2px solid #c9a227;border-radius:14px;padding:26px 16px;font-family:'Press Start 2P',monospace;font-size:13px;text-align:center}
+.cats a img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated}
+.cats a:hover{background:#c9a227;color:#2b1d12}
+.volver{display:inline-block;margin-top:18px;color:#7a4a1e;font-family:'Press Start 2P',monospace;font-size:11px}
+"""
+def nav_html(actual=''):
+    links = [f'<a href="index.html"{" class=activo" if actual=="index.html" else ""}>Inicio</a>']
+    for archivo,menu,_,_,_ in PAGINAS:
+        links.append(f'<a href="{archivo}"{" class=activo" if actual==archivo else ""}>{menu}</a>')
+    return '<nav>' + ''.join(links) + '</nav>'
+def pagina(archivo,titulo,contenido,desc=''):
+    return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo} · Wiki de Última Oleada</title>
+<meta name="description" content="{desc or 'Wiki oficial de Última Oleada (THE LAST WAVE): ' + titulo + '.'}">
+<style>{CSS}</style></head><body>
+<header><h1><a href="index.html">ÚLTIMA OLEADA</a></h1><p>Wiki oficial · THE LAST WAVE · Supervivencia y oleadas por separado · Spoilers abiertos</p></header>
+{nav_html(archivo)}
+<main><section class="sec"><h2>{titulo}</h2>{contenido}
+<a class="volver" href="index.html">← Volver al menú</a></section></main>
+<footer>Wiki de Última Oleada · Actualizada el {fecha} · Datos extraídos del código del juego</footer>
+</body></html>"""
+# portada: solo menú con botones e icono por sección
+botones = ''.join(
+  f'<a href="{archivo}"><img src="iconos/{icono}.webp" alt="">{menu}</a>'
+  for archivo,menu,_,icono,_ in PAGINAS)
+portada = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wiki de Última Oleada · THE LAST WAVE</title>
-<meta name="description" content="Wiki oficial de Última Oleada: objetos, recetas, armas, biomas, enemigos, cuevas y búnker. Supervivencia y oleadas por separado.">
-<style>
-@font-face{{font-family:'Press Start 2P';src:url('press-start-2p.ttf')}}
-@font-face{{font-family:Oswald;src:url('oswald-sub.ttf')}}
-*{{box-sizing:border-box}}body{{margin:0;background:#2b1d12;color:#3a2415;font-family:Oswald,system-ui,sans-serif;font-size:18px;line-height:1.45}}
-header{{background:linear-gradient(#4a2f1a,#2b1d12);color:#efe0bd;text-align:center;padding:28px 16px 18px;border-bottom:4px solid #c9a227}}
-header h1{{font-family:'Press Start 2P',monospace;font-size:clamp(18px,4vw,34px);margin:0 0 8px;color:#efe0bd;text-shadow:3px 3px 0 #000}}
-header p{{margin:0;color:#d9c08a}}
-nav{{position:sticky;top:0;z-index:9;background:#3a2415;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px}}
-nav a{{color:#efe0bd;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:11px;padding:9px 12px;border:2px solid #c9a227;border-radius:8px;background:#54341d}}
-nav a:hover{{background:#c9a227;color:#2b1d12}}
-main{{max-width:1180px;margin:0 auto;padding:18px 14px 60px}}
-.sec,.portada{{scroll-margin-top:76px;background:linear-gradient(#f3e5c3,#e8d5a8);border:3px solid #8a5a2b;border-radius:14px;padding:22px;margin:22px 0;box-shadow:0 6px 24px #0009}}
-h2{{font-family:'Press Start 2P',monospace;font-size:clamp(15px,2.6vw,22px);color:#5a3418;border-bottom:3px solid #c9a227;padding-bottom:10px}}
-h3{{font-family:'Press Start 2P',monospace;font-size:13px;color:#7a4a1e;margin:26px 0 12px}}
-h4{{margin:6px 0;font-size:19px;color:#4a2a12}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}}
-.card{{background:#f8eed2;border:2px solid #b98a4a;border-radius:12px;padding:14px;text-align:center}}
-.card .ic{{width:84px;height:84px;object-fit:contain;image-rendering:pixelated}}
-.ic-s{{width:22px;height:22px;object-fit:contain;vertical-align:-5px}}
-.noic{{display:inline-flex;align-items:center;justify-content:center;background:#d9c08a;border-radius:8px;color:#7a4a1e;font-weight:700}}
-.uso{{color:#5a4632;margin:4px 0 10px}}
-.kv{{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed #c9a86a;padding:5px 0;text-align:left}}
-.kv span{{color:#7a5a34;flex:0 0 auto}}.kv b{{text-align:right;font-weight:600;max-width:68%}}.kv .kv{{border:none;padding:2px 0}}.kv .kv b{{max-width:62%}}
-.nota{{font-size:15px;color:#7a4a1e}} .sin{{color:#8a6a44}}
-table{{width:100%;border-collapse:collapse;background:#f8eed2}}th,td{{border:1px solid #b98a4a;padding:7px 10px;text-align:left}}th{{background:#54341d;color:#efe0bd}}
-ul{{margin:6px 0}}footer{{text-align:center;color:#d9c08a;padding:24px;font-size:15px}}
-.cats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}}
-.cats a{{display:block;background:#54341d;color:#efe0bd;text-decoration:none;border:2px solid #c9a227;border-radius:12px;padding:20px;font-family:'Press Start 2P',monospace;font-size:13px;text-align:center}}
-.cats a:hover{{background:#c9a227;color:#2b1d12}}
-</style></head><body>
-<header><h1>ÚLTIMA OLEADA</h1><p>Wiki oficial · THE LAST WAVE · Supervivencia y oleadas por separado · Spoilers abiertos</p></header>
-<nav>
-<a href="#inicio">Inicio</a><a href="#supervivencia">Supervivencia</a><a href="#oleadas">Oleadas</a>
-<a href="#objetos">Objetos y recetas</a><a href="#armas">Armas</a><a href="#biomas">Biomas</a>
-<a href="#enemigos">Enemigos y jefe</a><a href="#cuevas">Cuevas y búnker</a></nav>
-<main>
-<section id="inicio" class="portada"><h2>Bienvenido a la isla</h2>
-<p>Esta wiki se genera desde el código vivo del juego y Dani la actualiza con cada update. Elige una categoría:</p>
-<div class="cats">
-<a href="#supervivencia">Supervivencia</a><a href="#oleadas">Oleadas</a><a href="#objetos">Objetos y recetas</a>
-<a href="#armas">Armas</a><a href="#biomas">Biomas</a><a href="#enemigos">Enemigos y jefe</a><a href="#cuevas">Cuevas y búnker</a>
-</div></section>
-{sec_sup}{sec_ole}
-<section id="objetos" class="sec">{sec_obj}</section>
-<section id="armas" class="sec">{sec_arm}</section>
-{sec_bio}{sec_ene}{sec_cue}
-</main>
+<meta name="description" content="Wiki oficial de Última Oleada: supervivencia, oleadas, recetas, objetos, armas, biomas, enemigos, cuevas y búnker.">
+<style>{CSS}</style></head><body>
+<header><h1>ÚLTIMA OLEADA</h1><p>Wiki oficial · THE LAST WAVE</p></header>
+<main><section class="portada"><div class="cats">{botones}</div></section></main>
 <footer>Wiki de Última Oleada · Actualizada el {fecha} · Datos extraídos del código del juego</footer>
-</body></html>'''
-open(os.path.join(BASE,'index.html'),'w').write(html_doc)
-print('index.html', len(html_doc), 'bytes; items', len(obj.get('items',[])), 'armas', len(obj.get('armas',[])))
+</body></html>"""
+open(os.path.join(BASE,'index.html'),'w').write(portada)
+print('index.html (portada menú)', len(portada), 'bytes')
+for archivo,menu,titulo,icono,contenido in PAGINAS:
+    doc = pagina(archivo,titulo,contenido)
+    open(os.path.join(BASE,archivo),'w').write(doc)
+    print(archivo, len(doc), 'bytes')
+print('items', len(obj.get('items',[])), 'armas', len(obj.get('armas',[])))
