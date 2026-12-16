@@ -25,9 +25,18 @@ def receta_html(i):
 # ---------- render genérico para mundo/modos ----------
 def pretty_key(k):
     t=str(k).replace('_',' ').strip().capitalize()
-    return {'Aparicion':'Aparición','Danio':'Daño','Facil':'Fácil','Dificil':'Difícil','Dia':'Día','Descripcion':'Descripción','Municion':'Munición','Radiacion':'Radiación','Bunker':'Búnker','Numero':'Número'}.get(t,t)
+    return {'Aparicion':'Aparición','Danio':'Daño','Dano':'Daño','Facil':'Fácil','Dificil':'Difícil','Dia':'Día','Descripcion':'Descripción','Municion':'Munición','Radiacion':'Radiación','Bunker':'Búnker','Numero':'Número','Tamano':'Tamaño','Tamanos':'Tamaños','FACIL':'Fácil','NORMAL':'Normal','DIFICIL':'Difícil','Nota':'Nota','Que se guarda':'Qué se guarda','Como sube':'Cómo sube','Donde':'Dónde','Cuando':'Cuándo','Cada cuanto':'Cada cuánto','Por abatir':'Por abatir','Dias 1 2':'Días 1-2','Dias 3 5':'Días 3-5','Dia 6 en adelante':'Día 6 en adelante','Dia 1':'Día 1','Anti rads':'Anti-rads','Botiquin':'Botiquín','Cafe':'Café','Tamano oleada solo oleadas':'Tamaño oleada (solo oleadas)','Cantidad total y tope simultaneo':'Cantidad total y tope simultáneo','Especiales por dia':'Especiales por día','Dia de respiro':'Día de respiro','Nota noche':'Nota','Objetos iniciales por dificultad':'Objetos iniciales','Diferencias en supervivencia':'Diferencias','Multiplicadores zombi':'Multiplicadores del zombi','Pesos especiales':'Pesos de aparición','Tabla por dificultad':'Por dificultad','Bajada sola':'Bajada sola','Partidas nuevas':'Partidas nuevas','Partidas viejas 600':'Partidas viejas (600)','En 850':'En el mapa 850','Primera vez':'Primera vez','Segunda vez':'Segunda vez','Tercera vez':'Tercera vez','Nota modo':'Nota','Inicio y flujo':'Inicio y flujo','Ejemplos tipos':'Ejemplos por oleada','Dinero y racha':'Dinero y racha','Bono oleada':'Bono por oleada','Reglas compra':'Reglas de compra','Aplica a':'Aplica a','Que no hay verificado':'Qué no hay (verificado)','Dinero por matar en supervivencia':'Dinero por matar en supervivencia','Tienda en supervivencia':'Tienda en supervivencia','Hambre salud estamina':'Hambre, salud y estamina','Efecto hambre baja':'Hambre baja','Comer fruta':'Comer fruta','Dano zombi':'Daño de zombi','Cantidad por mundo':'Cantidad por mundo','Grupos de minerales':'Grupos de minerales','Mina garantizada':'Mina garantizada','Minerales por pico':'Minerales por pico','Temas mini bioma':'Temas (mini-bioma)','Tipos nota':'Nota','Comportamiento especial':'Comportamiento','Dinero oleadas':'Dinero en oleadas','Ciclos de picado por montoncito':'Picadas por montoncito','Pico minimo':'Pico mínimo','Peso aproximado':'Peso aproximado','Salida secreta':'Salida secreta'}.get(t,t)
 def kv_row(k, val):
-    return f'<div class="kv"><span>{E(pretty_key(k))}</span><b>{render(val,2) if isinstance(val,(dict,list)) else E(val)}</b></div>'
+    if isinstance(val, list):
+        val = ' · '.join(str(x) for x in val)
+    return f'<div class="kv"><span>{E(pretty_key(k))}</span><b>{E(val)}</b></div>'
+def nota_html(txt):
+    return f'<p class="nota">{E(txt)}</p>'
+def uso_html(txt):
+    # uso con segmentos separados por · o <br>: cada segmento en su fila
+    partes = [p.strip() for p in re.split(r'·|<br\s*/?>', str(txt)) if p.strip()]
+    if len(partes) <= 1: return f'<p class="uso">{E(txt)}</p>'
+    return '<ul class="uso-lista">' + ''.join(f'<li>{E(p)}</li>' for p in partes) + '</ul>'
 def tarjeta(titulo, body):
     t = f'<h4>{E(titulo)}</h4>' if titulo else ''
     # tarjeta con mucho texto corrido: a ancho completo para que no se haga altísima
@@ -39,7 +48,9 @@ def render_inner(v):
         out=[]
         for k,val in v.items():
             if k in ('fuente','meta') or val in (None,'',[],{}): continue
-            if isinstance(val, dict):
+            if k == 'nota':
+                out.append(nota_html(val))
+            elif isinstance(val, dict):
                 out.append(f'<h4 class="sub">{E(pretty_key(k))}</h4>' + render_inner(val))
             elif isinstance(val, list) and val and all(isinstance(x,dict) for x in val):
                 out.append(f'<h4 class="sub">{E(pretty_key(k))}</h4>' + render_inner(val))
@@ -48,7 +59,11 @@ def render_inner(v):
         return ''.join(out)
     if isinstance(v, list):
         if all(isinstance(x,(str,int,float)) for x in v):
-            return '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in v) + '</ul>'
+            filas=[]
+            for x in v:
+                m = re.match(r'^([^:→]{2,42})\s*(?:→|:)\s*(.+)$', str(x))
+                filas.append(kv_row(m.group(1), m.group(2)) if m else f'<div class="kv solo"><b>{E(x)}</b></div>')
+            return ''.join(filas)
         out=[]
         for x in v:
             if isinstance(x, dict):
@@ -81,7 +96,7 @@ def render_section(v):
             elif len(str(val)) > 120:
                 # dato de texto largo: su propia tarjeta angosta, no fila de tabla ancha
                 flush_filas()
-                bloques.append(tarjeta(pretty_key(k), f'<p>{E(val)}</p>'))
+                bloques.append(tarjeta(pretty_key(k), nota_html(val)))
             else:
                 filas.append(kv_row(k, val))
         flush_bloques()
@@ -102,7 +117,18 @@ def render(v, depth=0):
                 titulo = x.get('nombre') or x.get('tipo') or x.get('titulo') or ''
                 iid = x.get('id') or ''
                 resto = {k:val for k,val in x.items() if k not in ('nombre','tipo','titulo','id','fuente')}
-                body = ''.join(kv_row(k,val) for k,val in resto.items() if val not in (None,'',[],{}))
+                partes=[]
+                for k,val in resto.items():
+                    if val in (None,'',[],{}): continue
+                    if k in ('descripcion','nota') and isinstance(val,str):
+                        partes.append(nota_html(val))
+                    elif k == 'descripcion':
+                        partes.append(render_inner(val))
+                    elif isinstance(val,(dict,list)):
+                        partes.append(f'<h4 class="sub">{E(pretty_key(k))}</h4>' + render_inner(val))
+                    else:
+                        partes.append(kv_row(k,val))
+                body = ''.join(partes)
                 out.append(f'<article class="card">{icon(iid) if iid else ""}<h4>{E(str(titulo))}</h4>{body}</article>')
             return '<div class="grid">' + ''.join(out) + '</div>'
         return ''.join(render(x,depth+1) for x in v)
@@ -131,7 +157,7 @@ for clave,titulo in grupos_donde:
         nota=f'<p class="nota">{E(i["nota"])}</p>' if i.get('nota') else ''
         precio=f'<div class="kv"><span>Precio oleadas</span><b>${i["precioOleadas"]}</b></div>' if i.get('precioOleadas') else ''
         bloque += (f'<article class="card" id="obj-{i["id"]}">{icon(i["id"])}<h4>{E(tit(i["nombre"]))}</h4>'
-                    f'<p class="uso">{i["uso"]}</p><div class="kv"><span>Receta</span><b>{receta_html(i)}</b></div>{precio}{nota}</article>')
+                    f'{uso_html(i["uso"])}<div class="kv"><span>Receta</span><b>{receta_html(i)}</b></div>{precio}{nota}</article>')
     bloque += '</div>'
     if clave in ('fabricación normal','mesa de trabajo','horno'): sec_rec += bloque
     else: sec_obj += bloque
@@ -144,7 +170,7 @@ if obj.get('horno'):
     sec_rec += '</div>'
 r = obj.get('respawn',{})
 if r.get('grupos'):
-    sec_rec += f'<h3>Tiempos de reaparición (respawn)</h3><p>{E(r.get("nota",""))}</p><div class="tablas">'
+    sec_rec += f'<h3>Tiempos de reaparición (respawn)</h3><div class="tablas">' + tarjeta('Nota', render_inner(r.get('nota_filas') or [r.get('nota','')]))
     for g,filas in r['grupos'].items():
         sec_rec += f'<article class="bloque"><h4>{E(pretty_key(g))}</h4><table><tr><th>Recurso</th><th>Fácil</th><th>Normal</th><th>Difícil</th></tr>'
         for f in filas:
@@ -168,7 +194,7 @@ sec_arm += '</div><h3>Cuerpo a cuerpo y herramientas de golpe</h3><div class="gr
 for a in obj.get('cuerpoACuerpo',[]):
     sec_arm += (f'<article class="card">{icon(a["id"])}<h4>{E(str(a.get("nombre","")))}</h4>'
       f'<div class="kv"><span>Daño</span><b>{a.get("danio","")}</b></div>'
-      f'<div class="kv"><span>Manos</span><b>{a.get("manos","")}</b></div><p class="uso">{E(a.get("uso",""))}</p></article>')
+      f'<div class="kv"><span>Manos</span><b>{a.get("manos","")}</b></div>{uso_html(a.get("uso",""))}</article>')
 sec_arm += '</div>'
 
 sup = modos.get('supervivencia',{}); ole = modos.get('oleadas',{})
@@ -176,7 +202,7 @@ sec_sup = render(sup) if sup else '<p>En construcción.</p>'
 tienda=''
 if obj.get('tiendaOleadas'):
     tienda='<h3>Tienda entre oleadas</h3><div class="grid">' + ''.join(
-      f'<article class="card">{icon(t["id"])}<h4>{E(str(t.get("nombre","")))}</h4><p class="uso">{E(t.get("descripcion",""))}</p><div class="kv"><span>Precio</span><b>${t.get("precio","")}</b></div></article>'
+      f'<article class="card">{icon(t["id"])}<h4>{E(str(t.get("nombre","")))}</h4>{uso_html(t.get("descripcion",""))}<div class="kv"><span>Precio</span><b>${t.get("precio","")}</b></div></article>'
       for t in obj['tiendaOleadas']) + '</div>'
 sec_ole = (render(ole) if ole else '') + tienda
 sec_bio = render(mundo.get('biomas',[]))
@@ -229,7 +255,12 @@ h4{margin:6px 0;font-size:19px;color:#4a2a12}
 .ic-s{width:22px;height:22px;object-fit:contain;vertical-align:-5px}
 .noic{display:inline-flex;align-items:center;justify-content:center;background:#d9c08a;border-radius:8px;color:#7a4a1e;font-weight:700}
 .uso{color:#5a4632;margin:4px 0 10px}
-.kv{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed #c9a86a;padding:5px 0;text-align:left}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px dashed #c9a86a;padding:5px 0;text-align:left}
+.kv.solo b{max-width:100%;text-align:left;font-weight:500}
+.card h4.sub{text-align:left;margin:12px 0 2px;font-size:16px;color:#7a4a1e}
+.card .nota{text-align:left}
+.uso-lista{text-align:left;margin:4px 0 10px;padding-left:18px;color:#5a4632}
+.uso-lista li{margin:2px 0}
 .kv span{color:#7a5a34;flex:0 0 auto}.kv b{text-align:right;font-weight:600;max-width:68%}.kv .kv{border:none;padding:2px 0}.kv .kv b{max-width:62%}
 .nota{font-size:15px;color:#7a4a1e} .sin{color:#8a6a44}
 table{width:100%;border-collapse:collapse;background:#f8eed2}th,td{border:1px solid #b98a4a;padding:7px 10px;text-align:left}th{background:#54341d;color:#efe0bd}

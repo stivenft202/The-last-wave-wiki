@@ -1,1 +1,652 @@
-{"biomas":[{"descripcion":"El bioma de fondo de la isla: hierba verde clara y abierta, con flores, arbustos y árboles frondosos (roble y álamo) sin bloquear el paso. Aquí están las ruinas de piedra pequeñas, la mina garantizada de cobre y plata y, normalmente, el búnker militar.","fuente":"world.js:312-316, world.js:2266-2268, world.js:2357-2380, world.js:2505-2525","id":0,"nombre":"Pradera","peligros":["Sin peligro propio del bioma: zombis de noche en supervivencia y hordas en oleadas"],"recursos":["Piedra (más abundante que en otros biomas)","Fibra","Yesca","Palos de madera junto a los árboles","Fruta de los frutales (manzana, pera, naranja, limón, mango, cereza y la rara fruta lunar)","Mármol","Arcilla solo junto a río o lago"]},{"descripcion":"Arena dorada con dunas al noroeste de la isla. Cactus saguaro separados entre sí, unos pocos mezquites y rocas. Es el bioma más pobre para recolectar: no hay frutales, ni fibra, ni mármol, y la piedra escasea.","fuente":"world.js:316, world.js:2214-2219, world.js:2366-2380, world.js:3961","id":1,"nombre":"Desierto","peligros":["Sin peligro propio del bioma en el código (no hay sed ni calor implementados): solo los zombis"],"recursos":["Arena (en grupitos)","Yesca en el borde","Piedra escasa","Rocas"]},{"descripcion":"El bioma más denso y oscuro: palmeras, árboles frondosos (ceiba y caoba), plataneras y bambú. De la jungla nace el río con cascada que cruza hacia la costa oeste. Los árboles frutales sueltan más fruta aquí (4-5 en vez de 3-4).","fuente":"world.js:316, world.js:1350-1358, world.js:2221-2225, world.js:2357-2380, world.js:3954","id":3,"nombre":"Jungla","peligros":["Vegetación muy densa que tapa la vista y estrecha los pasos","El río y la cascada no se pueden cruzar a pie (hay puente)"],"recursos":["Plátano (platanera)","Coco (palmera)","Fruta de frutales, en mayor cantidad","Piedra (más abundante)","Fibra","Yesca","Palos de madera"]},{"descripcion":"Dos masas de bosque (norte y centro-sur) con roble, pino y abedul a distancia considerable entre sí, dejando huecos caminables amplios. Hierba más profunda que la pradera y hojarasca en el suelo. La antigua zona de la ciudad es hoy bosque norte.","fuente":"world.js:316, world.js:2227-2236, world.js:2376-2390, world.js:1397","id":4,"nombre":"Bosque","peligros":["Sin peligro propio del bioma: solo los zombis"],"recursos":["Limón (abedul) y demás fruta de frutales","Fibra","Yesca","Palos de madera","Piedra","Mármol","Ruinas de piedra pequeñas"]},{"descripcion":"Suelo oscuro verdoso-morado al este, con pozas de agua morada que no se pueden pisar. Cipreses y sauces en tierra, jacarandás de copa morada solo aquí y manglares solo en el agua somera de la orilla de las pozas (máximo 2 por poza y 12 por mundo).","fuente":"world.js:316, world.js:2244-2268, world.js:2372-2380","id":5,"nombre":"Pantano","peligros":["Pozas moradas no transitables que cortan el paso","No hay yesca en el pantano"],"recursos":["Arcilla (en el suelo del pantano y orillas)","Fibra","Cereza (jacarandá) y demás fruta de frutales","Palos de madera"]},{"descripcion":"Zona desolada de tierra, escombros, fragmentos de pared, columnas, alguna estatua y árboles secos, al sur de la isla entre la pradera y la playa. En el mapa grande (850) hay dos zonas de ruinas extra. El botín se recoge con E y no vuelve a aparecer.","fuente":"world.js:674-682, world.js:780-782, world.js:2530-2532, data.js:296-340","id":6,"nombre":"Ruinas","peligros":["Muritos y columnas bloquean el paso","La caja fuerte no se abre sin su clave; una nota está dentro de las ruinas y la otra escondida en otro bioma alcanzable (pradera, bosque, playa o desierto)","Sin fibra, yesca ni arcilla"],"recursos":["Costales de cemento (7 en la zona principal)","Bolsas de ladrillos (7)","Canecas con dinero, botiquín, balas, piedra o granada (6)","Cajas fuertes con clave de 4 dígitos (máximo 2): arma con su munición, dinero, granadas, curación y a veces dinamita, mechero o anti-rads","Maletines (4): granadas, dinero y curación, sin armas","Notas en el suelo con el ID y la clave de una caja fuerte"]},{"descripcion":"Solo en mapas de más de 600 tiles, en el centro-este entre la pradera y el pantano: grava y tierra seca, charcos radiactivos pisables con neblina amarillenta, árboles secos, rocas grandes con grietas y paredes solas parcialmente destruidas. Botín escaso pero bueno.","fuente":"world.js:949-957, world.js:1060-1075, game.js:259-328","id":7,"nombre":"Zona radiactiva","peligros":["Radiación (solo en supervivencia): pisar un charco radiactivo más de 3,5 s seguidos sube la radiación +1,2/s en FÁCIL, +1,6/s en NORMAL y +2,2/s en DIFÍCIL, hasta 100","Con radiación de 50 o más la salud baja poco a poco (más rápido a 100) y ya no baja sola: hace falta anti-rads (-80 puntos) o un botiquín (a cero)","Si el máximo alcanzado fue 49 o menos, la radiación baja sola muy despacio (curarse del todo tarda 12 h de juego en FÁCIL, 18 h en NORMAL y 24 h en DIFÍCIL)","Tos al azar si la radiación pasa de 4"],"recursos":["Maletines (5)","Cajas fuertes (2)","Barriles (6)","Cofres de metal (4)","Cajas de madera (4)","Piedra y palos de madera recogibles"]},{"descripcion":"La banda de arena que rodea la isla, de ancho variable. En supervivencia siempre se empieza en la playa sur. Palmeras junto a la arena, un faro en la costa y un naufragio de 3 cascos en la orilla con cajas del tesoro al lado. Cangrejos decorativos que no hacen daño.","fuente":"world.js:2274-2275, world.js:2291-2325, world.js:2369-2378, game.js:330","id":"playa","nombre":"Playa","peligros":["El mar no se puede pisar","Sin arcilla ni yesca en la arena"],"recursos":["Arena (en grupitos)","Coco (palmera)","Cajas del tesoro junto al naufragio (2, se reponen cada oleada)","Piedra en la hierba pegada a la playa (nunca en la arena)"]}],"bunker":{"botin":[{"contenido":"Llave de la cerca x1, dinamita x2, granada x1","donde":"Maletín militar de la armería"},{"contenido":"Subfusil x1 y balas de subfusil x24","donde":"Caja militar de la armería"},{"contenido":"Dinamita x2 y mechero x1","donde":"Caja militar de máquinas"},{"contenido":"Venda x1, granada x1 y balas de pistola x12","donde":"Caja militar del almacén"},{"contenido":"Venda x1, balas de pistola x12 y dinero x30","donde":"Caja militar de la entrada"},{"contenido":"Tarjeta de acceso x1","donde":"Dormitorio"}],"enemigos":"5 zombis normales dentro, uno en cada habitación y uno en el pasillo central. Los que matas no reaparecen.","fuente":"world.js:5097-5156, world.js:5160-5256, data.js:466-512","habitaciones":[{"descripcion":"Al sur, donde se entra por la puerta principal. Mesa y radio de guardia, taquillas, barril militar y una caja de botín pequeño. Es la única habitación con luz fija.","nombre":"Entrada/guardia","puerta":"Abierta"},{"descripcion":"Al suroeste, con literas, taquillas y mesa. En la esquina suroeste está la tarjeta de acceso. Tiene interruptor de luz.","nombre":"Dormitorio","puerta":"Abierta"},{"descripcion":"Al noroeste, en forma de L: estantes de armas, cajas de munición, barril militar y taquillas. Sin interruptor: queda en penumbra roja.","nombre":"Armería","puerta":"Cerrada con tarjeta de acceso"},{"descripcion":"Al noreste: generadores, consola de comunicaciones, barril de combustible y cajas de repuestos. En su esquina noreste está la trampilla secreta. Tiene interruptor de luz.","nombre":"Máquinas/comunicaciones","puerta":"Cerrada, se abre con E"},{"descripcion":"Al sureste: cajas militares, estantería y barril militar. Tiene interruptor de luz.","nombre":"Almacén","puerta":"Cerrada, se abre con E"}],"interruptores":"3 interruptores de luz en pared, uno por habitación: máquinas, dormitorio y almacén. Se accionan con E y encienden o apagan la luz de esa habitación. La armería no tiene interruptor y el pasillo va a oscuras.","llave":"La llave de la cerca está en el maletín militar de la armería, junto a dinamita y una granada. Abre la puerta de metal de la cerca del patio norte; la llave se gasta y la puerta queda abierta para siempre.","pasillos":"Un pasillo horizontal y uno vertical unen las habitaciones; el pasillo queda a oscuras. Las puertas abiertas se pueden volver a cerrar con E si no estás encima.","resumen":"Búnker militar solo en supervivencia: edificio exterior de 11x7 tiles en la pradera, un poco al norte de la escalera de la mina garantizada, con puerta doble al sur y sendero de tierra. El interior es un mapa de 40x28 tiles con luz de emergencia roja; hace falta linterna para ver bien.","salida_secreta":"Trampilla secreta en la esquina noreste de la sala de máquinas. Sale a un patio cercado con valla alta de metal, exactamente 10 tiles al norte del edificio, con la trampilla camuflada entre la hierba. Del patio se sale por la puerta de la cerca con la llave de la armería; si sales por la trampilla sin llave, puedes volver a entrar por la misma trampilla.","tarjeta":"La tarjeta de acceso está en la esquina suroeste del dormitorio. Con ella se abre la puerta de la armería (el lector pasa de rojo a verde); la tarjeta no se consume y la puerta queda registrada como abierta."},"cuevas":{"cantidad_por_mundo":"En mapa 850: de 16 a 22 cuevas procedurales más la mina garantizada. En mapa 600: de 10 a 16 más la mina garantizada.","cofres":{"botin":"9 ranuras con cantidad al azar (a veces vacío, lo normal 2-5 objetos) en 3 rangos: comunes (piedra, carbón, yesca, mena de cobre, antorcha, dinero), normales (mena de hierro y plata, cristal, picos y hacha de piedra o cobre, munición, dinero) y raros (mena de oro, obsidiana, picos mejores, linterna, revólver, machete, ballesta, fusil de caza, katana, diamante, dinero). Las cuevas grandes y los cofres azules/morados suben la probabilidad del rango raro. Además, cada cofre sortea curación según dificultad: venda o botiquín con probabilidad 70% en FÁCIL, 50% en NORMAL y 25% en DIFÍCIL. Una vez generado, el contenido no se vuelve a llenar.","cantidad":"No todas las cuevas tienen: tamaño 1, de 0 a 2 (45% ninguno); tamaño 2, de 0 a 2; tamaño 3, de 0 a 3; tamaño 4, de 0 a 4; tamaño 5, de 0 a 4. Están lejos de las escaleras y separados entre sí al menos 25 tiles.","claves":"El 80% de los cofres está cerrado con llave: cada cofre cerrado tiene su llave de cobre escondida en la misma cueva, lejos de los cofres. La llave se gasta al abrir.","colores":"4 colores: madera (50%), verde (25%), azul (15%) y morado (10%); los de tipo azul y morado mejoran un poco el botín."},"enemigos":"Solo zombis normales, en puntos separados: máximo 6 + 3 por tamaño de cueva (de 9 en la pequeña a 21 en la gigante), con +2 guardianes cerca de las minas del grupo B y +3 en las del grupo C. Al entrar, cada punto tiene un 70% de probabilidad de tener zombi; los muertos reaparecen entre 6 horas y unos 3 días de juego después.","fuente":"world.js:2500-2525, world.js:4638-4655, world.js:4662, world.js:4740-4863, world.js:4924-4928, data.js:135-195, data.js:542-549","grupos_de_minerales":"La mayoría de cuevas tiene minas, en grupos de 3 a 5 montoncitos del mismo mineral pegados a paredes. Grupo A (cobre, carbón, hierro) en el 62% de las cuevas; grupo B (plata, acero, oro) en el 24%; grupo C (cristal, obsidiana) en el 6%; el 8% restante no tiene minas. Dentro del grupo, a veces salen todos los minerales y a veces solo 1 o 2. Cada uno de los 8 minerales está garantizado en al menos una cueva del mundo. El diamante no tiene mina propia: sale raro de la de obsidiana.","mina_garantizada":{"descripcion":"Una mina especial con escalera en la pradera, a unos 197 tiles de camino hacia el norte de la playa inicial (aproximadamente 1 minuto caminando), con cobre y plata garantizados.","nota":"La escalera de bajada de cada piso está lo más lejos posible de la de llegada, para obligar a explorar el piso.","pisos":[{"forma":"cámaras","garantizado":"7 montoncitos de cobre y 3 de plata","piso":1,"tiles":"90x65"},{"forma":"borracho","garantizado":"5 de cobre y 7 de plata","piso":2,"tiles":"200x140"},{"forma":"voronoi","garantizado":"5 de cobre y 9 de plata","piso":3,"tiles":"340x230"}]},"minerales_por_pico":[{"ciclos_de_picado_por_montoncito":3,"da":"mena de cobre","mineral":"cobre","pico_minimo":"pico de piedra (nivel 1)"},{"ciclos_de_picado_por_montoncito":5,"da":"carbón","mineral":"carbón","pico_minimo":"pico de cobre (nivel 2)"},{"ciclos_de_picado_por_montoncito":4,"da":"mena de hierro","mineral":"hierro","pico_minimo":"pico de cobre (nivel 2)"},{"ciclos_de_picado_por_montoncito":3,"da":"mena de plata","mineral":"plata","pico_minimo":"pico de hierro (nivel 3)"},{"ciclos_de_picado_por_montoncito":3,"da":"mena de acero","mineral":"acero","pico_minimo":"pico de plata (nivel 4)"},{"ciclos_de_picado_por_montoncito":3,"da":"mena de oro","mineral":"oro","pico_minimo":"pico de acero (nivel 5)"},{"ciclos_de_picado_por_montoncito":3,"da":"cristal de cuarzo","mineral":"cristal","pico_minimo":"pico de oro (nivel 6)"},{"ciclos_de_picado_por_montoncito":3,"da":"obsidiana (y un 8% de probabilidad de diamante extra en cada picada)","mineral":"obsidiana","pico_minimo":"pico de cristal (nivel 7)"}],"recoleccion":"Piedra (4-10 nodos), yesca (85% de las cuevas, 2-5), arena (60%, 2-5) y arcilla (50%, 1-3). En el 90% de las cuevas hay antorchas encendidas en las paredes.","resumen":"Solo en supervivencia. Cada cueva es un mapa propio al que se baja por una escalera en la superficie; dentro no hay oleadas, solo unos pocos zombis normales separados. Las cuevas grandes (tamaño 3 o más) pueden tener una segunda escalera de salida en otro punto de la superficie (60% de probabilidad).","tamanos":[{"nombre":"pequeña","peso_aproximado":"10%","tamano":1,"tiles":"90x65"},{"nombre":"mediana","peso_aproximado":"38%","tamano":2,"tiles":"140x100"},{"nombre":"grande","peso_aproximado":"34%","tamano":3,"tiles":"200x140"},{"nombre":"muy grande","peso_aproximado":"12%","tamano":4,"tiles":"260x180"},{"nombre":"gigante","peso_aproximado":"6%","tamano":5,"tiles":"340x230"}],"temas_mini_bioma":[{"probabilidad":"40%","tema":"café"},{"probabilidad":"20%","tema":"verde"},{"probabilidad":"15%","tema":"azul"},{"nota":"Sube la probabilidad de minerales muy raros (grupo C) del 6% al 12%","probabilidad":"12%","tema":"volcán"},{"nota":"Sube la probabilidad de minerales muy raros (grupo C) del 6% al 10%, igual que el tema azul","probabilidad":"13%","tema":"hielo"}],"tipos":["borracho","autómata","ruido","voronoi","río","cámaras","coral","grietas","anillos","espiral","laberinto","bsp","cuartos","prim","fortaleza"],"tipos_nota":"Son 15 generadores de forma distintos; los tipos se reparten barajados entre las cuevas del mundo. El tipo 'río' es la forma del trazado: los ríos subterráneos con agua están retirados y desactivados en el código."},"enemigos":[{"aparicion":{"oleadas":"Desde la oleada 1 (el resto de la tirada que no sale especial)","supervivencia":"Desde la noche del día 1; es el único en la noche de respiro semanal"},"comportamiento_especial":"Persigue al jugador separándose de los demás zombis; en supervivencia rodea muros siguiendo el campo de flujo y golpea muros y puertas si no logra acercarse en 2,5 s. Es el único tipo que aparece dentro de cuevas y del búnker. Tiene 6 variantes visuales.","danio":"12 de contacto (golpe cada 0,9 s)","dinero_oleadas":10,"fuente":"data.js:3-4, update.js:495-525, game.js:461, game.js:497-504, world.js:4926","nombre":"Zombi normal","tipo":0,"velocidad":"30-46 px/s","vida":60},{"aparicion":{"oleadas":"Desde la oleada 1 (probabilidad base 22% + 2% por oleada, máximo 35%)","supervivencia":"Desde el día 2"},"comportamiento_especial":"El más rápido. Cuando está a 25-130 px del jugador, embiste: durante 0,4 s corre al 190% de su velocidad, con recarga de 2,2 s entre embestidas.","danio":"22 de contacto (golpe cada 0,6 s)","dinero_oleadas":20,"fuente":"data.js:3-4, update.js:495, game.js:461, game.js:497-504","nombre":"Corredor","tipo":1,"velocidad":"95-120 px/s","vida":35},{"aparicion":{"oleadas":"Desde la oleada 1 (probabilidad base 16% + 1,5% por oleada, máximo 28%)","supervivencia":"Desde el día 3"},"comportamiento_especial":"Zombi bomba: si toca al jugador (menos de 15 px) se detona él mismo. Su explosión también hiere a otros zombis, así que conviene matarlo lejos o usarlo contra la horda. No deja cadáver.","danio":"0 de contacto; al morir o al llegar junto al jugador explota: 35 de daño al jugador en radio de 60 px y 100 a los demás zombis en ese radio","dinero_oleadas":25,"fuente":"data.js:3-4, game.js:1-3, game.js:33, update.js:525, game.js:497-504","nombre":"Hinchado","tipo":2,"velocidad":"36-46 px/s","vida":80},{"aparicion":{"oleadas":"Desde la oleada 3 (probabilidad base 4% + 2% por oleada desde la 3, máximo 12%)","supervivencia":"Desde el día 9"},"comportamiento_especial":"El más lento y el de más vida tras el jefe; es el que más daño hace a muros y puertas en supervivencia (multiplicador 1,8). Sus golpes tienen un 12% de probabilidad de desmembrar al jugador (muerte en 3 s), fuera del modo DIOS.","danio":"30 de contacto (golpe cada 0,6 s)","dinero_oleadas":45,"fuente":"data.js:3-4, entities.js:74-83, update.js:503, game.js:461, game.js:497-504","nombre":"Tanque","tipo":3,"velocidad":"20-28 px/s","vida":220},{"aparicion":{"oleadas":"Desde la oleada 1 (probabilidad base 3% + 1,5% por oleada, máximo 10%)","supervivencia":"Desde el día 4"},"comportamiento_especial":"Ataca a distancia: si el jugador está a 90-260 px escupe cada 2,2 s una bola de ácido a 320 px/s que apunta a donde el jugador va a estar y corrige el rumbo en vuelo. Si está ardiendo no escupe. Su ácido tiene un 6% de probabilidad de desmembrar al jugador.","danio":"0 de contacto; escupe ácido que hace 10 de daño al jugador y 18 a muros","dinero_oleadas":30,"fuente":"data.js:3-4, update.js:505, update.js:540-548, game.js:461, game.js:497-504","nombre":"Escupidor","tipo":4,"velocidad":"34-44 px/s","vida":50},{"aparicion":{"oleadas":"Desde la oleada 2 (probabilidad base 5% + 1,5% por oleada desde la 2, máximo 12%)","supervivencia":"Solo desde el día 6, y aparece apartado de los demás"},"comportamiento_especial":"Zombi naranja que corre a explotar junto al jugador, pero si hay 4 o más zombis a 90 px de él no explota: golpea con los brazos. Nunca arde (está hecho de fuego por dentro) y su explosión apaga fogatas cercanas. En supervivencia aparece solo, lejos de otros enemigos, con un plan al azar: buscar al jugador o, si se queda 3,5 s pegado a un muro sin poder acercarse, explotar junto al muro (destruye la madera por completo y daña piedra 220, ladrillo 200 y hierro 160).","danio":"0 de contacto; explota a menos de 24 px del jugador: 30 de daño en radio de 70 px y 120 a los demás zombis en ese radio. Entre manada golpea con los brazos: 14 de daño cada 0,8 s","dinero_oleadas":25,"fuente":"data.js:4, update.js:472, update.js:507-523, game.js:4-27, game.js:461, game.js:497-531","nombre":"Explosivo","tipo":6,"velocidad":"55-75 px/s","vida":40},{"aparicion":{"oleadas":"Uno en cada oleada múltiplo de 5 (5, 10, 15...), además del total normal de la oleada","supervivencia":"No aparece en supervivencia"},"comportamiento_especial":"Ver bloque 'jefe'.","danio":"35 de contacto (golpe cada 0,6 s); bolas de fuego de 20 de daño al jugador y 40 a otros zombis","dinero_oleadas":200,"fuente":"data.js:3-4, game.js:402-403, game.js:463-481","nombre":"Jefe","tipo":5,"velocidad":"55-70 px/s","vida":900}],"jefe":{"ataques":["Contacto: 35 de daño por golpe (cada 0,6 s), con un 15% de probabilidad de desmembrar al jugador fuera del modo DIOS","Salva de fuego: cada 3-6 s lanza 3 o 4 bolas naranjas grandes a 240 px/s, unas veces en círculo en todas direcciones y otras dirigidas al jugador en abanico. Cada bola hace 20 de daño al jugador, 40 a otros zombis si les pega y 34 a muros. Si el jefe está ardiendo, no lanza bolas","En supervivencia no existe, pero su multiplicador de daño a muros sería 2,2, el mayor de todos"],"cuando":"Solo en modo oleadas: aparece uno al empezar cada oleada múltiplo de 5 (5, 10, 15...), sumado al total de la oleada, con el aviso '¡JEFE!'. En supervivencia no sale.","fuente":"data.js:3-4, game.js:29-32, game.js:402-403, update.js:506, update.js:549-554, entities.js:74-83","nombre":"Jefe","notas":"Tiene 3 variantes visuales. Al matarlo da $200 en oleadas. No deja cadáver si explota.","velocidad":"55-70 px/s (más la subida de velocidad por oleada, máximo +25%)","vida":900},"meta":{"fuente":"data.js:3-4 (ZT), data.js:24 (DIFF), game.js:461 (spawnZAt), update.js:525 (daño de contacto)","fuente_codigo":"~/workspace/piloto_subterraneo_2026-12-05/src/js/","huecos":["La ciudad (id de bioma 2) NO se genera: su código está desactivado con if(false) y su zona es bosque norte (world.js:1397). No se incluye como bioma jugable.","La playa no tiene id numérico de bioma (BM): es la banda de arena de la costa y el punto de inicio; se incluye con id 'playa'.","El tipo de zombi 6 (explosivo) no aparece en el comentario de tipos de data.js:2-3, pero sí en update.js:472 y game.js:4-18.","No hay enemigos exclusivos por bioma en superficie: en supervivencia nacen alrededor del jugador de noche y en oleadas cerca del jugador, sin filtro por bioma (game.js:461, game.js:497-531).","Las cuevas y el búnker solo se generan en modo supervivencia (world.js:2500 y world.js:5098).","La zona radiactiva solo existe en mapas de más de 600 tiles (el mapa nuevo por defecto es 850); en mapas 600 no aparece (world.js:324-327)."],"nota_valores":"Vida, velocidad y daño son los valores base de la tabla ZT (dificultad NORMAL). La dificultad los multiplica: FÁCIL velocidad x0.8, daño x0.7, vida x0.8; DIFÍCIL velocidad x1.25, daño x1.3, vida x1.2. En oleadas, además, la velocidad sube +2% por oleada hasta un máximo de +25%. El chaleco reduce el daño recibido al 75%.","titulo":"Mundo, enemigos, cuevas y búnker de Última Oleada"}}
+{
+ "biomas": [
+  {
+   "descripcion": {
+    "Aspecto": "Hierba verde clara y abierta, flores, arbustos y árboles frondosos (roble y álamo) sin bloquear el paso",
+    "Aquí están": "Ruinas de piedra pequeñas, la mina garantizada de cobre y plata y, normalmente, el búnker militar",
+    "nota": "Es el bioma de fondo de la isla."
+   },
+   "fuente": "world.js:312-316, world.js:2266-2268, world.js:2357-2380, world.js:2505-2525",
+   "id": 0,
+   "nombre": "Pradera",
+   "peligros": [
+    "Sin peligro propio del bioma → zombis de noche en supervivencia y hordas en oleadas"
+   ],
+   "recursos": [
+    "Piedra (más abundante que en otros biomas)",
+    "Fibra",
+    "Yesca",
+    "Palos de madera junto a los árboles",
+    "Fruta de los frutales (manzana, pera, naranja, limón, mango, cereza y la rara fruta lunar)",
+    "Mármol",
+    "Arcilla solo junto a río o lago"
+   ]
+  },
+  {
+   "descripcion": {
+    "Dónde": "Noroeste de la isla",
+    "Aspecto": "Arena dorada con dunas, cactus saguaro separados, unos pocos mezquites y rocas",
+    "Recolectar": "El más pobre: sin frutales, fibra ni mármol; la piedra escasea"
+   },
+   "fuente": "world.js:316, world.js:2214-2219, world.js:2366-2380, world.js:3961",
+   "id": 1,
+   "nombre": "Desierto",
+   "peligros": [
+    "Sin peligro propio del bioma en el código (no hay sed ni calor implementados) → solo los zombis"
+   ],
+   "recursos": [
+    "Arena (en grupitos)",
+    "Yesca en el borde",
+    "Piedra escasa",
+    "Rocas"
+   ]
+  },
+  {
+   "descripcion": {
+    "Aspecto": "El más denso y oscuro: palmeras, ceiba y caoba, plataneras y bambú",
+    "Río": "De aquí nace el río con cascada que cruza hacia la costa oeste",
+    "Fruta": "Los frutales sueltan más: 4-5 en vez de 3-4"
+   },
+   "fuente": "world.js:316, world.js:1350-1358, world.js:2221-2225, world.js:2357-2380, world.js:3954",
+   "id": 3,
+   "nombre": "Jungla",
+   "peligros": [
+    "Vegetación muy densa que tapa la vista y estrecha los pasos",
+    "El río y la cascada no se pueden cruzar a pie (hay puente)"
+   ],
+   "recursos": [
+    "Plátano (platanera)",
+    "Coco (palmera)",
+    "Fruta de frutales, en mayor cantidad",
+    "Piedra (más abundante)",
+    "Fibra",
+    "Yesca",
+    "Palos de madera"
+   ]
+  },
+  {
+   "descripcion": {
+    "Dónde": "Dos masas: norte y centro-sur",
+    "Aspecto": "Roble, pino y abedul separados, huecos caminables amplios, hierba profunda y hojarasca",
+    "nota": "La antigua zona de la ciudad es hoy bosque norte."
+   },
+   "fuente": "world.js:316, world.js:2227-2236, world.js:2376-2390, world.js:1397",
+   "id": 4,
+   "nombre": "Bosque",
+   "peligros": [
+    "Sin peligro propio del bioma: solo los zombis"
+   ],
+   "recursos": [
+    "Limón (abedul) y demás fruta de frutales",
+    "Fibra",
+    "Yesca",
+    "Palos de madera",
+    "Piedra",
+    "Mármol",
+    "Ruinas de piedra pequeñas"
+   ]
+  },
+  {
+   "descripcion": {
+    "Dónde": "Al este",
+    "Aspecto": "Suelo oscuro verdoso-morado con pozas de agua morada que no se pueden pisar",
+    "Árboles": "Cipreses y sauces en tierra; jacarandás de copa morada solo aquí",
+    "Manglares": "Solo en el agua somera de las pozas (máx. 2 por poza, 12 por mundo)"
+   },
+   "fuente": "world.js:316, world.js:2244-2268, world.js:2372-2380",
+   "id": 5,
+   "nombre": "Pantano",
+   "peligros": [
+    "Pozas moradas no transitables que cortan el paso",
+    "No hay yesca en el pantano"
+   ],
+   "recursos": [
+    "Arcilla (en el suelo del pantano y orillas)",
+    "Fibra",
+    "Cereza (jacarandá) y demás fruta de frutales",
+    "Palos de madera"
+   ]
+  },
+  {
+   "descripcion": {
+    "Dónde": "Al sur, entre la pradera y la playa (en el mapa 850, dos zonas extra)",
+    "Aspecto": "Tierra, escombros, fragmentos de pared, columnas, alguna estatua y árboles secos",
+    "Botín": "Se recoge con E y no vuelve a aparecer"
+   },
+   "fuente": "world.js:674-682, world.js:780-782, world.js:2530-2532, data.js:296-340",
+   "id": 6,
+   "nombre": "Ruinas",
+   "peligros": [
+    "Muritos y columnas → bloquean el paso",
+    "Caja fuerte → no se abre sin su clave",
+    "Notas de clave → una dentro de las ruinas y otra escondida en otro bioma alcanzable (pradera, bosque, playa o desierto)",
+    "No hay → fibra, yesca ni arcilla"
+   ],
+   "recursos": [
+    "Costales de cemento → 7 en la zona principal",
+    "Bolsas de ladrillos → 7",
+    "Canecas → 6 (dinero, botiquín, balas, piedra o granada)",
+    "Cajas fuertes → máximo 2, clave de 4 dígitos: arma con su munición, dinero, granadas, curación y a veces dinamita, mechero o anti-rads",
+    "Maletines → 4 (granadas, dinero y curación, sin armas)",
+    "Notas en el suelo → ID y clave de una caja fuerte"
+   ]
+  },
+  {
+   "descripcion": {
+    "Dónde": "Centro-este, entre pradera y pantano (solo mapas de más de 600 tiles)",
+    "Aspecto": "Grava y tierra seca, charcos radiactivos pisables con neblina amarillenta, árboles secos y rocas con grietas",
+    "Botín": "Escaso pero bueno"
+   },
+   "fuente": "world.js:949-957, world.js:1060-1075, game.js:259-328",
+   "id": 7,
+   "nombre": "Zona radiactiva",
+   "peligros": [
+    "Radiación (solo supervivencia) → pisar un charco más de 3,5 s seguidos la sube hasta 100",
+    "Subida → Fácil +1,2/s · Normal +1,6/s · Difícil +2,2/s",
+    "Desde 50 → la salud baja poco a poco (más rápido a 100) y ya no baja sola",
+    "Cura → anti-rads (-80 puntos) o botiquín (a cero)",
+    "Tope ≤49 → baja sola: curarse tarda 12 h Fácil, 18 h Normal, 24 h Difícil de juego",
+    "Tos → al azar si la radiación pasa de 4"
+   ],
+   "recursos": [
+    "Maletines (5)",
+    "Cajas fuertes (2)",
+    "Barriles (6)",
+    "Cofres de metal (4)",
+    "Cajas de madera (4)",
+    "Piedra y palos de madera recogibles"
+   ]
+  },
+  {
+   "descripcion": {
+    "Aspecto": "Banda de arena que rodea la isla, de ancho variable",
+    "Inicio": "En supervivencia siempre se empieza en la playa sur",
+    "Puntos de interés": "Palmeras, un faro en la costa y un naufragio de 3 cascos con cajas del tesoro",
+    "nota": "Cangrejos decorativos que no hacen daño."
+   },
+   "fuente": "world.js:2274-2275, world.js:2291-2325, world.js:2369-2378, game.js:330",
+   "id": "playa",
+   "nombre": "Playa",
+   "peligros": [
+    "El mar no se puede pisar",
+    "Sin arcilla ni yesca en la arena"
+   ],
+   "recursos": [
+    "Arena (en grupitos)",
+    "Coco (palmera)",
+    "Cajas del tesoro junto al naufragio (2, se reponen cada oleada)",
+    "Piedra en la hierba pegada a la playa (nunca en la arena)"
+   ]
+  }
+ ],
+ "bunker": {
+  "botin": [
+   {
+    "contenido": "Llave de la cerca x1, dinamita x2, granada x1",
+    "donde": "Maletín militar de la armería"
+   },
+   {
+    "contenido": "Subfusil x1 y balas de subfusil x24",
+    "donde": "Caja militar de la armería"
+   },
+   {
+    "contenido": "Dinamita x2 y mechero x1",
+    "donde": "Caja militar de máquinas"
+   },
+   {
+    "contenido": "Venda x1, granada x1 y balas de pistola x12",
+    "donde": "Caja militar del almacén"
+   },
+   {
+    "contenido": "Venda x1, balas de pistola x12 y dinero x30",
+    "donde": "Caja militar de la entrada"
+   },
+   {
+    "contenido": "Tarjeta de acceso x1",
+    "donde": "Dormitorio"
+   }
+  ],
+  "enemigos": {
+   "Dentro": "5 zombis normales (uno por habitación y uno en el pasillo central)",
+   "Reaparición": "Los que matas no reaparecen"
+  },
+  "fuente": "world.js:5097-5156, world.js:5160-5256, data.js:466-512",
+  "habitaciones": [
+   {
+    "nombre": "Entrada/guardia",
+    "puerta": "Abierta",
+    "detalle": "Mesa y radio de guardia, taquillas, barril militar y una caja de botín pequeño · Es la única habitación con luz fija",
+    "descripcion": "Al sur, donde se entra por la puerta principal"
+   },
+   {
+    "nombre": "Dormitorio",
+    "puerta": "Abierta",
+    "detalle": "En la esquina suroeste está la tarjeta de acceso · Tiene interruptor de luz",
+    "descripcion": "Al suroeste, con literas, taquillas y mesa"
+   },
+   {
+    "nombre": "Armería",
+    "puerta": "Cerrada con tarjeta de acceso",
+    "detalle": "Sin interruptor: queda en penumbra roja",
+    "descripcion": "Al noroeste, en forma de L: estantes de armas, cajas de munición, barril militar y taquillas"
+   },
+   {
+    "nombre": "Máquinas/comunicaciones",
+    "puerta": "Cerrada, se abre con E",
+    "detalle": "En su esquina noreste está la trampilla secreta · Tiene interruptor de luz",
+    "descripcion": "Al noreste: generadores, consola de comunicaciones, barril de combustible y cajas de repuestos"
+   },
+   {
+    "nombre": "Almacén",
+    "puerta": "Cerrada, se abre con E",
+    "detalle": "Tiene interruptor de luz",
+    "descripcion": "Al sureste: cajas militares, estantería y barril militar"
+   }
+  ],
+  "interruptores": {
+   "Cantidad": "3 de luz en pared (máquinas, dormitorio y almacén)",
+   "Uso": "Con E, encienden o apagan la luz de esa habitación",
+   "Sin interruptor": "Armería (penumbra roja) y pasillo (a oscuras)"
+  },
+  "llave": {
+   "Dónde": "Maletín militar de la armería, junto a dinamita y una granada",
+   "Abre": "Puerta de metal de la cerca del patio norte",
+   "Al usarla": "Se gasta y la puerta queda abierta para siempre"
+  },
+  "pasillos": {
+   "Unen": "Un pasillo horizontal y uno vertical unen las habitaciones",
+   "Luz": "El pasillo queda a oscuras",
+   "Puertas": "Las abiertas se pueden volver a cerrar con E si no estás encima"
+  },
+  "resumen": {
+   "Modo": "Solo en supervivencia",
+   "Exterior": "Edificio de 11x7 tiles en la pradera, al norte de la escalera de la mina garantizada",
+   "Entrada": "Puerta doble al sur, con sendero de tierra",
+   "Interior": "Mapa de 40x28 tiles con luz de emergencia roja",
+   "nota": "Hace falta linterna para ver bien."
+  },
+  "salida_secreta": {
+   "Trampilla": "Esquina noreste de la sala de máquinas, camuflada entre la hierba",
+   "Sale a": "Patio cercado con valla alta de metal, 10 tiles al norte del edificio",
+   "Del patio se sale": "Por la puerta de la cerca, con la llave de la armería",
+   "nota": "Si sales por la trampilla sin llave, puedes volver a entrar por la misma trampilla."
+  },
+  "tarjeta": {
+   "Dónde": "Esquina suroeste del dormitorio",
+   "Abre": "Puerta de la armería (el lector pasa de rojo a verde)",
+   "Al usarla": "No se consume; la puerta queda registrada como abierta"
+  }
+ },
+ "cuevas": {
+  "cantidad_por_mundo": {
+   "Mapa 850": "16-22 cuevas procedurales + la mina garantizada",
+   "Mapa 600": "10-16 cuevas procedurales + la mina garantizada"
+  },
+  "cofres": {
+   "botin": {
+    "Ranuras": "9, con cantidad al azar (a veces vacío; lo normal 2-5 objetos)",
+    "Comunes": "Piedra, carbón, yesca, mena de cobre, antorcha, dinero",
+    "Normales": "Mena de hierro y plata, cristal, picos y hacha de piedra o cobre, munición, dinero",
+    "Raros": "Mena de oro, obsidiana, picos mejores, linterna, revólver, machete, ballesta, fusil de caza, katana, diamante, dinero",
+    "Curación": "Cada cofre la sortea: 70% Fácil, 50% Normal, 25% Difícil (venda o botiquín)",
+    "nota": "Las cuevas grandes y los cofres azules/morados suben la probabilidad del rango raro. Una vez generado, el contenido no se vuelve a llenar."
+   },
+   "cantidad": {
+    "Tamaño 1": "0-2 (45% ninguno)",
+    "Tamaño 2": "0-2",
+    "Tamaño 3": "0-3",
+    "Tamaño 4": "0-4",
+    "Tamaño 5": "0-4",
+    "nota": "Lejos de las escaleras y separados entre sí al menos 25 tiles."
+   },
+   "claves": {
+    "Cerrados con llave": "80% de los cofres",
+    "Llave": "De cobre, escondida en la misma cueva, lejos de los cofres",
+    "Al abrir": "La llave se gasta"
+   },
+   "colores": {
+    "Madera": "50%",
+    "Verde": "25%",
+    "Azul": "15%",
+    "Morado": "10%",
+    "nota": "Azul y morado mejoran un poco el botín."
+   }
+  },
+  "enemigos": {
+   "Tipos": "Solo zombis normales, en puntos separados",
+   "Máximo": "6 + 3 por tamaño de cueva (9 en la pequeña, 21 en la gigante)",
+   "Guardianes": "+2 cerca de minas del grupo B, +3 en las del grupo C",
+   "Al entrar": "Cada punto tiene 70% de probabilidad de tener zombi",
+   "Reaparición": "Los muertos vuelven entre 6 horas y unos 3 días de juego después"
+  },
+  "fuente": "world.js:2500-2525, world.js:4638-4655, world.js:4662, world.js:4740-4863, world.js:4924-4928, data.js:135-195, data.js:542-549",
+  "grupos_de_minerales": {
+   "Grupos": "3-5 montoncitos del mismo mineral pegados a paredes",
+   "Grupo A (cobre, carbón, hierro)": "62% de las cuevas",
+   "Grupo B (plata, acero, oro)": "24% de las cuevas",
+   "Grupo C (cristal, obsidiana)": "6% de las cuevas",
+   "Sin minas": "8% de las cuevas",
+   "Diamante": "Sin mina propia: sale raro de la de obsidiana",
+   "nota": "Dentro del grupo a veces salen todos los minerales y a veces solo 1 o 2. Cada uno de los 8 minerales está garantizado en al menos una cueva del mundo."
+  },
+  "mina_garantizada": {
+   "descripcion": {
+    "Escalera": "En la pradera, a unos 197 tiles de camino al norte de la playa inicial",
+    "Distancia": "Aproximadamente 1 minuto caminando",
+    "Garantizado": "Cobre y plata"
+   },
+   "nota": "La escalera de bajada de cada piso está lo más lejos posible de la de llegada, para obligar a explorar el piso.",
+   "pisos": [
+    {
+     "forma": "cámaras",
+     "garantizado": "7 montoncitos de cobre y 3 de plata",
+     "piso": 1,
+     "tiles": "90x65"
+    },
+    {
+     "forma": "borracho",
+     "garantizado": "5 de cobre y 7 de plata",
+     "piso": 2,
+     "tiles": "200x140"
+    },
+    {
+     "forma": "voronoi",
+     "garantizado": "5 de cobre y 9 de plata",
+     "piso": 3,
+     "tiles": "340x230"
+    }
+   ]
+  },
+  "minerales_por_pico": [
+   {
+    "ciclos_de_picado_por_montoncito": 3,
+    "da": "mena de cobre",
+    "mineral": "cobre",
+    "pico_minimo": "pico de piedra (nivel 1)"
+   },
+   {
+    "ciclos_de_picado_por_montoncito": 5,
+    "da": "carbón",
+    "mineral": "carbón",
+    "pico_minimo": "pico de cobre (nivel 2)"
+   },
+   {
+    "ciclos_de_picado_por_montoncito": 4,
+    "da": "mena de hierro",
+    "mineral": "hierro",
+    "pico_minimo": "pico de cobre (nivel 2)"
+   },
+   {
+    "ciclos_de_picado_por_montoncito": 3,
+    "da": "mena de plata",
+    "mineral": "plata",
+    "pico_minimo": "pico de hierro (nivel 3)"
+   },
+   {
+    "ciclos_de_picado_por_montoncito": 3,
+    "da": "mena de acero",
+    "mineral": "acero",
+    "pico_minimo": "pico de plata (nivel 4)"
+   },
+   {
+    "ciclos_de_picado_por_montoncito": 3,
+    "da": "mena de oro",
+    "mineral": "oro",
+    "pico_minimo": "pico de acero (nivel 5)"
+   },
+   {
+    "ciclos_de_picado_por_montoncito": 3,
+    "da": "cristal de cuarzo",
+    "mineral": "cristal",
+    "pico_minimo": "pico de oro (nivel 6)"
+   },
+   {
+    "ciclos_de_picado_por_montoncito": 3,
+    "da": "obsidiana (y un 8% de probabilidad de diamante extra en cada picada)",
+    "mineral": "obsidiana",
+    "pico_minimo": "pico de cristal (nivel 7)"
+   }
+  ],
+  "recoleccion": {
+   "Piedra": "4-10 nodos",
+   "Yesca": "85% de las cuevas, 2-5",
+   "Arena": "60% de las cuevas, 2-5",
+   "Arcilla": "50% de las cuevas, 1-3",
+   "Antorchas": "Encendidas en las paredes en el 90% de las cuevas"
+  },
+  "resumen": {
+   "Modo": "Solo en supervivencia",
+   "Cada cueva": "Mapa propio, se baja por una escalera en la superficie",
+   "Dentro": "No hay oleadas, solo unos pocos zombis normales separados",
+   "Segunda salida": "Cuevas grandes (tamaño 3+): 60% de probabilidad de otra escalera a la superficie"
+  },
+  "tamanos": [
+   {
+    "nombre": "pequeña",
+    "peso_aproximado": "10%",
+    "tamano": 1,
+    "tiles": "90x65"
+   },
+   {
+    "nombre": "mediana",
+    "peso_aproximado": "38%",
+    "tamano": 2,
+    "tiles": "140x100"
+   },
+   {
+    "nombre": "grande",
+    "peso_aproximado": "34%",
+    "tamano": 3,
+    "tiles": "200x140"
+   },
+   {
+    "nombre": "muy grande",
+    "peso_aproximado": "12%",
+    "tamano": 4,
+    "tiles": "260x180"
+   },
+   {
+    "nombre": "gigante",
+    "peso_aproximado": "6%",
+    "tamano": 5,
+    "tiles": "340x230"
+   }
+  ],
+  "temas_mini_bioma": [
+   {
+    "probabilidad": "40%",
+    "tema": "café"
+   },
+   {
+    "probabilidad": "20%",
+    "tema": "verde"
+   },
+   {
+    "probabilidad": "15%",
+    "tema": "azul"
+   },
+   {
+    "nota": "Sube la probabilidad de minerales muy raros (grupo C) del 6% al 12%",
+    "probabilidad": "12%",
+    "tema": "volcán"
+   },
+   {
+    "nota": "Sube la probabilidad de minerales muy raros (grupo C) del 6% al 10%, igual que el tema azul",
+    "probabilidad": "13%",
+    "tema": "hielo"
+   }
+  ],
+  "tipos": [
+   "borracho",
+   "autómata",
+   "ruido",
+   "voronoi",
+   "río",
+   "cámaras",
+   "coral",
+   "grietas",
+   "anillos",
+   "espiral",
+   "laberinto",
+   "bsp",
+   "cuartos",
+   "prim",
+   "fortaleza"
+  ],
+  "tipos_nota": {
+   "Generadores de forma": "15 distintos, repartidos barajados entre las cuevas",
+   "nota": "El tipo «río» es la forma del trazado: los ríos subterráneos con agua están retirados y desactivados en el código."
+  }
+ },
+ "enemigos": [
+  {
+   "aparicion": {
+    "oleadas": "Desde la oleada 1 (el resto de la tirada que no sale especial)",
+    "supervivencia": "Desde la noche del día 1; es el único en la noche de respiro semanal"
+   },
+   "comportamiento_especial": "Persigue al jugador separándose de los demás zombis; en supervivencia rodea muros siguiendo el campo de flujo y golpea muros y puertas si no logra acercarse en 2,5 s. Es el único tipo que aparece dentro de cuevas y del búnker. Tiene 6 variantes visuales.",
+   "danio": "12 de contacto (golpe cada 0,9 s)",
+   "dinero_oleadas": 10,
+   "fuente": "data.js:3-4, update.js:495-525, game.js:461, game.js:497-504, world.js:4926",
+   "nombre": "Zombi normal",
+   "tipo": 0,
+   "velocidad": "30-46 px/s",
+   "vida": 60
+  },
+  {
+   "aparicion": {
+    "oleadas": "Desde la oleada 1 (probabilidad base 22% + 2% por oleada, máximo 35%)",
+    "supervivencia": "Desde el día 2"
+   },
+   "comportamiento_especial": "El más rápido. Cuando está a 25-130 px del jugador, embiste: durante 0,4 s corre al 190% de su velocidad, con recarga de 2,2 s entre embestidas.",
+   "danio": "22 de contacto (golpe cada 0,6 s)",
+   "dinero_oleadas": 20,
+   "fuente": "data.js:3-4, update.js:495, game.js:461, game.js:497-504",
+   "nombre": "Corredor",
+   "tipo": 1,
+   "velocidad": "95-120 px/s",
+   "vida": 35
+  },
+  {
+   "aparicion": {
+    "oleadas": "Desde la oleada 1 (probabilidad base 16% + 1,5% por oleada, máximo 28%)",
+    "supervivencia": "Desde el día 3"
+   },
+   "comportamiento_especial": "Zombi bomba: si toca al jugador (menos de 15 px) se detona él mismo. Su explosión también hiere a otros zombis, así que conviene matarlo lejos o usarlo contra la horda. No deja cadáver.",
+   "danio": [
+    "0 de contacto",
+    "al morir o al llegar junto al jugador explota: 35 de daño al jugador en radio de 60 px y 100 a los demás zombis en ese radio"
+   ],
+   "dinero_oleadas": 25,
+   "fuente": "data.js:3-4, game.js:1-3, game.js:33, update.js:525, game.js:497-504",
+   "nombre": "Hinchado",
+   "tipo": 2,
+   "velocidad": "36-46 px/s",
+   "vida": 80
+  },
+  {
+   "aparicion": {
+    "oleadas": "Desde la oleada 3 (probabilidad base 4% + 2% por oleada desde la 3, máximo 12%)",
+    "supervivencia": "Desde el día 9"
+   },
+   "comportamiento_especial": "El más lento y el de más vida tras el jefe; es el que más daño hace a muros y puertas en supervivencia (multiplicador 1,8). Sus golpes tienen un 12% de probabilidad de desmembrar al jugador (muerte en 3 s), fuera del modo DIOS.",
+   "danio": "30 de contacto (golpe cada 0,6 s)",
+   "dinero_oleadas": 45,
+   "fuente": "data.js:3-4, entities.js:74-83, update.js:503, game.js:461, game.js:497-504",
+   "nombre": "Tanque",
+   "tipo": 3,
+   "velocidad": "20-28 px/s",
+   "vida": 220
+  },
+  {
+   "aparicion": {
+    "oleadas": "Desde la oleada 1 (probabilidad base 3% + 1,5% por oleada, máximo 10%)",
+    "supervivencia": "Desde el día 4"
+   },
+   "comportamiento_especial": "Ataca a distancia: si el jugador está a 90-260 px escupe cada 2,2 s una bola de ácido a 320 px/s que apunta a donde el jugador va a estar y corrige el rumbo en vuelo. Si está ardiendo no escupe. Su ácido tiene un 6% de probabilidad de desmembrar al jugador.",
+   "danio": [
+    "0 de contacto",
+    "escupe ácido que hace 10 de daño al jugador y 18 a muros"
+   ],
+   "dinero_oleadas": 30,
+   "fuente": "data.js:3-4, update.js:505, update.js:540-548, game.js:461, game.js:497-504",
+   "nombre": "Escupidor",
+   "tipo": 4,
+   "velocidad": "34-44 px/s",
+   "vida": 50
+  },
+  {
+   "aparicion": {
+    "oleadas": "Desde la oleada 2 (probabilidad base 5% + 1,5% por oleada desde la 2, máximo 12%)",
+    "supervivencia": "Solo desde el día 6, y aparece apartado de los demás"
+   },
+   "comportamiento_especial": "Zombi naranja que corre a explotar junto al jugador, pero si hay 4 o más zombis a 90 px de él no explota: golpea con los brazos. Nunca arde (está hecho de fuego por dentro) y su explosión apaga fogatas cercanas. En supervivencia aparece solo, lejos de otros enemigos, con un plan al azar: buscar al jugador o, si se queda 3,5 s pegado a un muro sin poder acercarse, explotar junto al muro (destruye la madera por completo y daña piedra 220, ladrillo 200 y hierro 160).",
+   "danio": [
+    "0 de contacto",
+    "explota a menos de 24 px del jugador: 30 de daño en radio de 70 px y 120 a los demás zombis en ese radio. Entre manada golpea con los brazos: 14 de daño cada 0,8 s"
+   ],
+   "dinero_oleadas": 25,
+   "fuente": "data.js:4, update.js:472, update.js:507-523, game.js:4-27, game.js:461, game.js:497-531",
+   "nombre": "Explosivo",
+   "tipo": 6,
+   "velocidad": "55-75 px/s",
+   "vida": 40
+  },
+  {
+   "aparicion": {
+    "oleadas": "Uno en cada oleada múltiplo de 5 (5, 10, 15...), además del total normal de la oleada",
+    "supervivencia": "No aparece en supervivencia"
+   },
+   "comportamiento_especial": "Ver bloque 'jefe'.",
+   "danio": [
+    "35 de contacto (golpe cada 0,6 s)",
+    "bolas de fuego de 20 de daño al jugador y 40 a otros zombis"
+   ],
+   "dinero_oleadas": 200,
+   "fuente": "data.js:3-4, game.js:402-403, game.js:463-481",
+   "nombre": "Jefe",
+   "tipo": 5,
+   "velocidad": "55-70 px/s",
+   "vida": 900
+  }
+ ],
+ "jefe": {
+  "ataques": [
+   "Contacto → 35 de daño por golpe (cada 0,6 s)",
+   "Desmembrar → 15% de probabilidad por golpe, fuera del modo DIOS",
+   "Salva de fuego → cada 3-6 s, 3 o 4 bolas naranjas grandes a 240 px/s",
+   "Formas de la salva → en círculo en todas direcciones o en abanico hacia el jugador",
+   "Daño de cada bola → 20 al jugador, 40 a otros zombis, 34 a muros",
+   "Ardiendo → no lanza bolas",
+   "Daño a muros → multiplicador 2,2, el mayor de todos (en supervivencia no existe)"
+  ],
+  "cuando": {
+   "Modo": "Solo en oleadas (en supervivencia no sale)",
+   "Cuándo": "Al empezar cada oleada múltiplo de 5 (5, 10, 15...)",
+   "Cantidad": "1, sumado al total de la oleada, con el aviso «¡JEFE!»"
+  },
+  "fuente": "data.js:3-4, game.js:29-32, game.js:402-403, update.js:506, update.js:549-554, entities.js:74-83",
+  "nombre": "Jefe",
+  "notas": {
+   "Variantes visuales": "3",
+   "Al matarlo": "$200 en oleadas",
+   "Cadáver": "No deja si explota"
+  },
+  "velocidad": "55-70 px/s (+2% por oleada, máximo +25%)",
+  "vida": 900
+ },
+ "meta": {
+  "fuente": "data.js:3-4 (ZT), data.js:24 (DIFF), game.js:461 (spawnZAt), update.js:525 (daño de contacto)",
+  "fuente_codigo": "~/workspace/piloto_subterraneo_2026-12-05/src/js/",
+  "huecos": [
+   "La ciudad (id de bioma 2) NO se genera: su código está desactivado con if(false) y su zona es bosque norte (world.js:1397). No se incluye como bioma jugable.",
+   "La playa no tiene id numérico de bioma (BM): es la banda de arena de la costa y el punto de inicio; se incluye con id 'playa'.",
+   "El tipo de zombi 6 (explosivo) no aparece en el comentario de tipos de data.js:2-3, pero sí en update.js:472 y game.js:4-18.",
+   "No hay enemigos exclusivos por bioma en superficie: en supervivencia nacen alrededor del jugador de noche y en oleadas cerca del jugador, sin filtro por bioma (game.js:461, game.js:497-531).",
+   "Las cuevas y el búnker solo se generan en modo supervivencia (world.js:2500 y world.js:5098).",
+   "La zona radiactiva solo existe en mapas de más de 600 tiles (el mapa nuevo por defecto es 850); en mapas 600 no aparece (world.js:324-327)."
+  ],
+  "nota_valores": "Vida, velocidad y daño son los valores base de la tabla ZT (dificultad NORMAL). La dificultad los multiplica: FÁCIL velocidad x0.8, daño x0.7, vida x0.8; DIFÍCIL velocidad x1.25, daño x1.3, vida x1.2. En oleadas, además, la velocidad sube +2% por oleada hasta un máximo de +25%. El chaleco reduce el daño recibido al 75%.",
+  "titulo": "Mundo, enemigos, cuevas y búnker de Última Oleada"
+ }
+}

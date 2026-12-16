@@ -1,2382 +1,2388 @@
 {
-  "meta": {
-    "fuente": "~/workspace/piloto_subterraneo_2026-12-05/src/js/ (data.js WP/SHOP, ui/inventory-ui.js hbItem/INV_IDS/RECIPES, respawn.js RESPAWN_MIN; horno SMELT y cuerpo a cuerpo MELEE_* en game.js)",
-    "extraido": "2026-12-15",
-    "notas": [
-      "uso = descripción tal cual del juego (hbItem/SHOP); en frutas es la de supervivencia (Hambre/Salud), en oleadas la fruta cura solo salud con su valor principal.",
-      "donde: receta con station mesa = mesa de trabajo; receta sin estación = fabricación normal; barras = horno; objetos de SHOP sin receta = tienda oleadas; el resto = sin receta (se consiguen explorando, minando, talando, en cofres, etc.).",
-      "El puño (fist) no está en INV_IDS; va en cuerpoACuerpo. La munición genérica de tienda (ammo) no es un objeto de inventario: da +2 cargadores del arma actual."
-    ]
+ "meta": {
+  "fuente": "~/workspace/piloto_subterraneo_2026-12-05/src/js/ (data.js WP/SHOP, ui/inventory-ui.js hbItem/INV_IDS/RECIPES, respawn.js RESPAWN_MIN; horno SMELT y cuerpo a cuerpo MELEE_* en game.js)",
+  "extraido": "2026-12-15",
+  "notas": [
+   "uso = descripción tal cual del juego (hbItem/SHOP); en frutas es la de supervivencia (Hambre/Salud), en oleadas la fruta cura solo salud con su valor principal.",
+   "donde: receta con station mesa = mesa de trabajo; receta sin estación = fabricación normal; barras = horno; objetos de SHOP sin receta = tienda oleadas; el resto = sin receta (se consiguen explorando, minando, talando, en cofres, etc.).",
+   "El puño (fist) no está en INV_IDS; va en cuerpoACuerpo. La munición genérica de tienda (ammo) no es un objeto de inventario: da +2 cargadores del arma actual."
+  ]
+ },
+ "items": [
+  {
+   "id": "pistol",
+   "nombre": "PISTOLA",
+   "uso": "Daño 34 · Cargador 12",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
   },
-  "items": [
-    {
-      "id": "pistol",
-      "nombre": "PISTOLA",
-      "uso": "Daño 34 · Cargador 12",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "esc",
-      "nombre": "ESCOPETA",
-      "uso": "Daño 55 · Cargador 6",
-      "receta": null,
-      "donde": "tienda oleadas",
-      "salida": null,
-      "precioOleadas": 150
-    },
-    {
-      "id": "smg",
-      "nombre": "SUBFUSIL",
-      "uso": "Daño 18 · Cargador 30",
-      "receta": null,
-      "donde": "tienda oleadas",
-      "salida": null,
-      "precioOleadas": 200
-    },
-    {
-      "id": "rif",
-      "nombre": "RIFLE",
-      "uso": "Daño 70 · Cargador 8",
-      "receta": null,
-      "donde": "tienda oleadas",
-      "salida": null,
-      "precioOleadas": 250
-    },
-    {
-      "id": "med",
-      "nombre": "VENDA",
-      "uso": "Cura 30% de vida",
-      "receta": null,
-      "donde": "tienda oleadas",
-      "salida": null,
-      "precioOleadas": 40
-    },
-    {
-      "id": "med2",
-      "nombre": "BOTIQUÍN",
-      "uso": "Cura toda la vida y quita la radiación",
-      "receta": null,
-      "donde": "tienda oleadas",
-      "salida": null,
-      "precioOleadas": 70
-    },
-    {
-      "id": "coffee",
-      "nombre": "TERMO DE CAFÉ",
-      "uso": "Rellena la estamina al instante",
-      "receta": null,
-      "donde": "tienda oleadas",
-      "salida": null,
-      "precioOleadas": 30
-    },
-    {
-      "id": "lamp",
-      "nombre": "LINTERNA",
-      "uso": "Alumbra más de noche y en la cueva",
-      "receta": null,
-      "donde": "tienda oleadas",
-      "salida": null,
-      "precioOleadas": 80
-    },
-    {
-      "id": "boots",
-      "nombre": "BOTAS DE EXPLORADOR",
-      "uso": "Correr gasta 30% menos y va 10% más rápido",
-      "receta": null,
-      "donde": "tienda oleadas",
-      "salida": null,
-      "precioOleadas": 120
-    },
-    {
-      "id": "arm",
-      "nombre": "CHALECO ANTIBALAS",
-      "uso": "-25% de daño recibido",
-      "receta": null,
-      "donde": "tienda oleadas",
-      "salida": null,
-      "precioOleadas": 100
-    },
-    {
-      "id": "axe",
-      "nombre": "HACHA",
-      "uso": "Permite talar árboles o herir a un enemigo · Daño 18",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "log",
-      "nombre": "TRONCO",
-      "uso": "Madera de un árbol talado",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "tablon",
-      "nombre": "TABLONES DE MADERA",
-      "uso": "Material para fabricar muros y baldosas",
-      "receta": [
-        {
-          "id": "log",
-          "cantidad": 2
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 4
-    },
-    {
-      "id": "piedra",
-      "nombre": "PIEDRA",
-      "uso": "Material de fabricación",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "menaCobre",
-      "nombre": "MENA DE COBRE",
-      "uso": "Material de fabricación",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "menaHierro",
-      "nombre": "MENA DE HIERRO",
-      "uso": "Material de fabricación",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "martilloPiedra",
-      "nombre": "MARTILLO DE PIEDRA",
-      "uso": "Construir · Reparar y desmontar muros de madera y piedra · Daño 8",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 2
-        },
-        {
-          "id": "piedra",
-          "cantidad": 3
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "martillo",
-      "nombre": "MARTILLO DE HIERRO",
-      "uso": "Construir · Reparar y desmontar cualquier muro · Daño 14",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 2
-        },
-        {
-          "id": "barraHierro",
-          "cantidad": 4
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "hachaPiedra",
-      "nombre": "HACHA DE PIEDRA",
-      "uso": "Tala árboles pero muy débil en combate",
-      "receta": [
-        {
-          "id": "paloMadera",
-          "cantidad": 2
-        },
-        {
-          "id": "piedra",
-          "cantidad": 2
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "cuchilloPiedra",
-      "nombre": "CUCHILLO DE PIEDRA",
-      "uso": "Cuerpo a cuerpo · Daño 14",
-      "receta": [
-        {
-          "id": "piedra",
-          "cantidad": 2
-        },
-        {
-          "id": "paloMadera",
-          "cantidad": 1
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "picoCobre",
-      "nombre": "PICO DE COBRE",
-      "uso": "Extrae mineral de hierro y cobre",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 1
-        },
-        {
-          "id": "menaCobre",
-          "cantidad": 4
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "picoHierro",
-      "nombre": "PICO DE HIERRO",
-      "uso": "Extrae cobre, hierro y plata",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 2
-        },
-        {
-          "id": "menaHierro",
-          "cantidad": 4
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "puerta",
-      "nombre": "PUERTA DE MADERA",
-      "uso": "Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 3
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "muro",
-      "nombre": "MURO DE MADERA",
-      "uso": "Muro fabricado · Martillo equipado y clic en su ranura para colocarlo",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 4
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "manzana",
-      "nombre": "MANZANA",
-      "uso": "Fruta de árbol frutal · Hambre +10 · Salud +3",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "pera",
-      "nombre": "PERA",
-      "uso": "Fruta de árbol frutal · Hambre +9 · Salud +2",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "naranja",
-      "nombre": "NARANJA",
-      "uso": "Fruta de árbol frutal · Hambre +11 · Salud +3",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "limon",
-      "nombre": "LIMÓN",
-      "uso": "Fruta de árbol frutal · Hambre +7 · Salud +2",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "mango",
-      "nombre": "MANGO",
-      "uso": "Fruta de árbol frutal · Hambre +13 · Salud +4",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "cereza",
-      "nombre": "CEREZA",
-      "uso": "Fruta de árbol frutal · Hambre +8 · Salud +2",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "coco",
-      "nombre": "COCO",
-      "uso": "De las palmeras · Hambre +14 · Salud +4",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "platano",
-      "nombre": "PLÁTANO",
-      "uso": "De las plataneras · Hambre +12 · Salud +3",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "frutaLunar",
-      "nombre": "FRUTA LUNAR",
-      "uso": "Fruta rara de árbol frutal · Hambre +15 · Salud +6",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "arena",
-      "nombre": "ARENA",
-      "uso": "Material de fabricación",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "cemento",
-      "nombre": "CEMENTO AGLUTINANTE",
-      "uso": "Material de fabricación",
-      "receta": [
-        {
-          "id": "piedra",
-          "cantidad": 2
-        },
-        {
-          "id": "arena",
-          "cantidad": 1
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "bloqueMarmol",
-      "nombre": "BLOQUE DE MÁRMOL",
-      "uso": "Material de fabricación",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "bloqueArcilla",
-      "nombre": "BLOQUE DE ARCILLA",
-      "uso": "Material de fabricación",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "baldosaMadera",
-      "nombre": "BALDOSA DE MADERA",
-      "uso": "Piso de madera · Clic en la barra y en el suelo",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 2
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "baldosaCemento",
-      "nombre": "BALDOSA DE CEMENTO",
-      "uso": "Piso de cemento · Clic en la barra y en el suelo",
-      "receta": [
-        {
-          "id": "cemento",
-          "cantidad": 2
-        },
-        {
-          "id": "arena",
-          "cantidad": 2
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "baldosaMarmol",
-      "nombre": "BALDOSA DE MÁRMOL",
-      "uso": "Piso de mármol · Clic en la barra y en el suelo",
-      "receta": [
-        {
-          "id": "bloqueMarmol",
-          "cantidad": 2
-        },
-        {
-          "id": "arena",
-          "cantidad": 2
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "baldosaCeramica",
-      "nombre": "BALDOSA DE CERÁMICA",
-      "uso": "Piso de cerámica · Clic en la barra y en el suelo",
-      "receta": [
-        {
-          "id": "bloqueArcilla",
-          "cantidad": 2
-        },
-        {
-          "id": "arena",
-          "cantidad": 3
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "yesca",
-      "nombre": "YESCA",
-      "uso": "Material de fabricación",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "resina",
-      "nombre": "RESINA",
-      "uso": "Material para fabricar antorchas",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "antorcha",
-      "nombre": "ANTORCHA",
-      "uso": "ilumina en tu mano o colócala en una pared",
-      "receta": [
-        {
-          "id": "paloMadera",
-          "cantidad": 2
-        },
-        {
-          "id": "yesca",
-          "cantidad": 1
-        },
-        {
-          "id": "resina",
-          "cantidad": 2
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "carbon",
-      "nombre": "CARBÓN",
-      "uso": "Combustible · Mina de carbón",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "menaPlata",
-      "nombre": "MENA DE PLATA",
-      "uso": "Material de fabricación · Mina de plata",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "menaAcero",
-      "nombre": "MENA DE ACERO",
-      "uso": "Material de fabricación · Mina de acero",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "menaOro",
-      "nombre": "MENA DE ORO",
-      "uso": "Material valioso · Mina de oro",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "cristalCuarzo",
-      "nombre": "CRISTAL DE CUARZO",
-      "uso": "Cristal raro · Mina de cristal",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "obsidiana",
-      "nombre": "OBSIDIÁNA",
-      "uso": "Roca negra épica · Mina de obsidiana",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "diamante",
-      "nombre": "DIAMANTE",
-      "uso": "Gema legendaria · Muy raro en la mina de obsidiana",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "picoPiedra",
-      "nombre": "PICO DE PIEDRA",
-      "uso": "Extrae mineral de cobre",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 1
-        },
-        {
-          "id": "piedra",
-          "cantidad": 3
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "picoPlata",
-      "nombre": "PICO DE PLATA",
-      "uso": "Extrae también hierro y acero",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 2
-        },
-        {
-          "id": "menaPlata",
-          "cantidad": 4
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "picoAcero",
-      "nombre": "PICO DE ACERO",
-      "uso": "Extrae también plata y oro",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 2
-        },
-        {
-          "id": "menaAcero",
-          "cantidad": 4
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "picoOro",
-      "nombre": "PICO DE ORO",
-      "uso": "Extrae también acero y cristal",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 2
-        },
-        {
-          "id": "menaOro",
-          "cantidad": 4
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "picoCristal",
-      "nombre": "PICO DE CRISTAL",
-      "uso": "Extrae cualquier mineral menos diamante",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 2
-        },
-        {
-          "id": "cristalCuarzo",
-          "cantidad": 4
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "fibra",
-      "nombre": "FIBRA",
-      "uso": "De plantitas y arbustos · Para hacer tela",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "tela",
-      "nombre": "ROLLO DE TELA",
-      "uso": "Tejida con fibra · Para fabricar la cama",
-      "receta": [
-        {
-          "id": "fibra",
-          "cantidad": 4
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "cama",
-      "nombre": "CAMA",
-      "uso": "Para descansar · Clic en la barra para colocarla · Ocupa 2 tiles",
-      "receta": [
-        {
-          "id": "tela",
-          "cantidad": 3
-        },
-        {
-          "id": "log",
-          "cantidad": 4
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "balasPistola",
-      "nombre": "BALAS DE PISTOLA",
-      "uso": "Munición para la pistola",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "cartuchosEscopeta",
-      "nombre": "CARTUCHOS DE ESCOPETA",
-      "uso": "Munición para la escopeta",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "balasSubfusil",
-      "nombre": "BALAS DE SUBFUSIL",
-      "uso": "Munición para el subfusil",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "balasRifle",
-      "nombre": "BALAS DE RIFLE",
-      "uso": "Munición para el rifle",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "trapo",
-      "nombre": "TRAPO",
-      "uso": "Permite limpiar superficies y paredes",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "trapo_sucio",
-      "nombre": "TRAPO SUCIO",
-      "uso": "Trapo sucio, debes lavarlo",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "ceramica",
-      "nombre": "CERÁMICA",
-      "uso": "Material de fabricación",
-      "receta": [
-        {
-          "id": "bloqueArcilla",
-          "cantidad": 2
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 2
-    },
-    {
-      "id": "lavabo",
-      "nombre": "LAVABO",
-      "uso": "Para lavar objetos o tomar agua",
-      "receta": [
-        {
-          "id": "ceramica",
-          "cantidad": 3
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "mesaTrabajo",
-      "nombre": "MESA DE TRABAJO",
-      "uso": "Mesa de trabajo básica · Clic en la barra para colocarla · Ocupa 2 tiles · E junto a ella para fabricar",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 6
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1,
-      "nota": "Requiere tener un martillo de piedra o de hierro (no se gasta)."
-    },
-    {
-      "id": "ladrillo",
-      "nombre": "LADRILLO",
-      "uso": "Material de construcción",
-      "receta": [
-        {
-          "id": "bloqueArcilla",
-          "cantidad": 3
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 2
-    },
-    {
-      "id": "muroPiedra",
-      "nombre": "MURO DE PIEDRA",
-      "uso": "Vida 300 · No arde · Martillo equipado y clic en su ranura para colocarlo",
-      "receta": [
-        {
-          "id": "piedra",
-          "cantidad": 4
-        },
-        {
-          "id": "cemento",
-          "cantidad": 1
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "muroLadrillo",
-      "nombre": "MURO DE LADRILLO",
-      "uso": "Vida 450 · Resiste mejor el ácido del escupidor · Martillo equipado y clic en su ranura para colocarlo",
-      "receta": [
-        {
-          "id": "ladrillo",
-          "cantidad": 4
-        },
-        {
-          "id": "cemento",
-          "cantidad": 3
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "muroHierro",
-      "nombre": "MURO REFORZADO DE HIERRO",
-      "uso": "Vida 700 · Los zombis normales casi no lo bajan · Martillo equipado y clic en su ranura para colocarlo",
-      "receta": [
-        {
-          "id": "piedra",
-          "cantidad": 4
-        },
-        {
-          "id": "menaHierro",
-          "cantidad": 4
-        },
-        {
-          "id": "tablon",
-          "cantidad": 2
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "puertaPiedra",
-      "nombre": "PUERTA DE PIEDRA",
-      "uso": "Vida 260 · Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
-      "receta": [
-        {
-          "id": "piedra",
-          "cantidad": 4
-        },
-        {
-          "id": "tablon",
-          "cantidad": 2
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "puertaLadrillo",
-      "nombre": "PUERTA DE LADRILLO",
-      "uso": "Vida 380 · Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
-      "receta": [
-        {
-          "id": "ladrillo",
-          "cantidad": 4
-        },
-        {
-          "id": "tablon",
-          "cantidad": 2
-        },
-        {
-          "id": "cemento",
-          "cantidad": 1
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "puertaHierro",
-      "nombre": "PUERTA DE HIERRO",
-      "uso": "Vida 600 · Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
-      "receta": [
-        {
-          "id": "menaHierro",
-          "cantidad": 4
-        },
-        {
-          "id": "tablon",
-          "cantidad": 2
-        }
-      ],
-      "donde": "mesa de trabajo",
-      "salida": 1
-    },
-    {
-      "id": "granada",
-      "nombre": "GRANADA VERDE",
-      "uso": "Equípala en una mano · Clic para apuntar con la parábola y clic en el suelo para tirarla · Explota a los 1,5 s · Aléjate: también te daña si estás pegado",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "key",
-      "nombre": "LLAVE DE COBRE",
-      "uso": "Abre cofres de madera cerrados de las cuevas · Se gasta al abrir",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "dinamita",
-      "nombre": "DINAMITA",
-      "uso": "Equípala en una mano y clic en el suelo para colocarla · Enciende la mecha con E o clic sobre ella, con antorcha o mechero en el inventario · Explota a los 5 s · Radio casi doble que la granada",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "mechero",
-      "nombre": "MECHERO",
-      "uso": "Encender fuentes o iluminar entorno.<br>Clic en su ranura en mano para encenderlo o apagarlo",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "llaveBunker",
-      "nombre": "LLAVE DE LA CERCA",
-      "uso": "Abre la puerta de metal de la cerca norte del búnker · Se gasta al abrir",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "tarjetaAcceso",
-      "nombre": "TARJETA DE ACCESO",
-      "uso": "Abre la armería del búnker",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "machete",
-      "nombre": "MACHETE",
-      "uso": "Cuerpo a cuerpo · Daño 30 · Puede mutilar",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "bate",
-      "nombre": "BATE DE BÉISBOL",
-      "uso": "Cuerpo a cuerpo · Daño 22",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "hachaCombate",
-      "nombre": "HACHA DE COMBATE",
-      "uso": "Cuerpo a cuerpo · Daño 38",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "katana",
-      "nombre": "KATANA",
-      "uso": "Cuerpo a cuerpo · Daño 34 · Puede mutilar",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "cuchilloCaza",
-      "nombre": "CUCHILLO DE CAZA",
-      "uso": "Cuerpo a cuerpo · Daño 26",
-      "receta": [
-        {
-          "id": "barraHierro",
-          "cantidad": 2
-        },
-        {
-          "id": "paloMadera",
-          "cantidad": 1
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "revolver",
-      "nombre": "REVÓLVER",
-      "uso": "Daño 45 · Cargador 6",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "fusilCaza",
-      "nombre": "FUSIL DE CAZA",
-      "uso": "Daño 85 · Cargador 5",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "ametralladora",
-      "nombre": "AMETRALLADORA LIGERA",
-      "uso": "Daño 22 · Cargador 60",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "bengalas",
-      "nombre": "PISTOLA DE BENGALAS",
-      "uso": "Daño 25 · Cargador 1",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "recortada",
-      "nombre": "ESCOPETA RECORTADA",
-      "uso": "Daño 42 · Cargador 2",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "lanzallamas",
-      "nombre": "LANZALLAMAS",
-      "uso": "Daño 12 · Depósito 100 · Combustible",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "lanzacohetes",
-      "nombre": "LANZACOHETES",
-      "uso": "Daño 300 · Cargador 1",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "ballesta",
-      "nombre": "BALLESTA",
-      "uso": "Daño 60 · Cargador 5",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "balasRevolver",
-      "nombre": "BALAS DE REVÓLVER",
-      "uso": "Munición para el revólver",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "balasCaza",
-      "nombre": "BALAS DE CAZA",
-      "uso": "Munición para el fusil de caza",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "balasLMG",
-      "nombre": "BALAS DE AMETRALLADORA",
-      "uso": "Munición para la ametralladora ligera",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "bengala",
-      "nombre": "BENGALAS",
-      "uso": "Munición para la pistola de bengalas · Prende fuego al impactar",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "cartuchosRecortada",
-      "nombre": "CARTUCHOS RECORTADOS",
-      "uso": "Munición para la escopeta recortada",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "combustible",
-      "nombre": "COMBUSTIBLE",
-      "uso": "Combustible para el lanzallamas",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "cohete",
-      "nombre": "COHETES",
-      "uso": "Munición para el lanzacohetes",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "flechas",
-      "nombre": "VIROTES DE BALLESTA",
-      "uso": "Virotes para la ballesta · Se encuentran en bolsa de 10 o 20",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "fogata",
-      "nombre": "FOGATA PREFABRICADA",
-      "uso": "Cocina o ilumina el entorno",
-      "receta": [
-        {
-          "id": "log",
-          "cantidad": 3
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1,
-      "nota": "Pre-fabricar: se crea sin gastar los troncos; los 3 troncos y un mechero o antorcha son para encenderla ya puesta."
-    },
-    {
-      "id": "paloMadera",
-      "nombre": "PALO DE MADERA",
-      "uso": "Material de fabricación",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null
-    },
-    {
-      "id": "barraHierro",
-      "nombre": "BARRA DE HIERRO",
-      "uso": "Material de fabricación",
-      "receta": [
-        {
-          "id": "menaHierro",
-          "cantidad": 3
-        },
-        {
-          "id": "carbon",
-          "cantidad": 5
-        }
-      ],
-      "donde": "horno",
-      "salida": 1
-    },
-    {
-      "id": "barraAcero",
-      "nombre": "BARRA DE ACERO",
-      "uso": "Material de fabricación",
-      "receta": [
-        {
-          "id": "menaAcero",
-          "cantidad": 4
-        },
-        {
-          "id": "carbon",
-          "cantidad": 6
-        }
-      ],
-      "donde": "horno",
-      "salida": 1
-    },
-    {
-      "id": "hachaHierro",
-      "nombre": "HACHA DE HIERRO",
-      "uso": "Tala árboles y normal en combate",
-      "receta": [
-        {
-          "id": "barraHierro",
-          "cantidad": 3
-        },
-        {
-          "id": "paloMadera",
-          "cantidad": 3
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "hachaAcero",
-      "nombre": "HACHA DE ACERO",
-      "uso": "Tala árboles y eficaz en combate",
-      "receta": [
-        {
-          "id": "barraAcero",
-          "cantidad": 3
-        },
-        {
-          "id": "paloMadera",
-          "cantidad": 3
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "hornoPiedra",
-      "nombre": "HORNO DE PIEDRA",
-      "uso": "Funde minerales · Clic en la barra para colocarlo · Ocupa 2 tiles · E junto a él para fundir",
-      "receta": [
-        {
-          "id": "piedra",
-          "cantidad": 8
-        },
-        {
-          "id": "carbon",
-          "cantidad": 2
-        },
-        {
-          "id": "bloqueArcilla",
-          "cantidad": 2
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "banderaBase",
-      "nombre": "BANDERA DE BASE",
-      "uso": "Permite establecer un punto de referencia para tu base",
-      "receta": [
-        {
-          "id": "paloMadera",
-          "cantidad": 2
-        },
-        {
-          "id": "tela",
-          "cantidad": 3
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "caja",
-      "nombre": "CAJA",
-      "uso": "Guarda objetos · 3×3 ranuras · Clic en la barra para colocarla · E junto a ella para abrirla",
-      "receta": [
-        {
-          "id": "tablon",
-          "cantidad": 5
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "cofre",
-      "nombre": "COFRE",
-      "uso": "Guarda objetos · 4×4 ranuras · Clic en la barra para colocarlo · E junto a él para abrirlo",
-      "receta": [
-        {
-          "id": "barraCobre",
-          "cantidad": 5
-        },
-        {
-          "id": "tablon",
-          "cantidad": 3
-        }
-      ],
-      "donde": "fabricación normal",
-      "salida": 1
-    },
-    {
-      "id": "barraCobre",
-      "nombre": "BARRA DE COBRE",
-      "uso": "Material de fabricación",
-      "receta": [
-        {
-          "id": "menaCobre",
-          "cantidad": 3
-        },
-        {
-          "id": "carbon",
-          "cantidad": 4
-        }
-      ],
-      "donde": "horno",
-      "salida": 1
-    },
-    {
-      "id": "barraPlata",
-      "nombre": "BARRA DE PLATA",
-      "uso": "Material de fabricación",
-      "receta": [
-        {
-          "id": "menaPlata",
-          "cantidad": 4
-        },
-        {
-          "id": "carbon",
-          "cantidad": 5
-        }
-      ],
-      "donde": "horno",
-      "salida": 1
-    },
-    {
-      "id": "barraOro",
-      "nombre": "BARRA DE ORO",
-      "uso": "Material de fabricación",
-      "receta": [
-        {
-          "id": "menaOro",
-          "cantidad": 5
-        },
-        {
-          "id": "carbon",
-          "cantidad": 6
-        }
-      ],
-      "donde": "horno",
-      "salida": 1
-    },
-    {
-      "id": "barraCristal",
-      "nombre": "BARRA DE CRISTAL",
-      "uso": "Material de fabricación",
-      "receta": [
-        {
-          "id": "cristalCuarzo",
-          "cantidad": 5
-        },
-        {
-          "id": "carbon",
-          "cantidad": 7
-        }
-      ],
-      "donde": "horno",
-      "salida": 1
-    },
-    {
-      "id": "barraObsidiana",
-      "nombre": "BARRA DE OBSIDIANA",
-      "uso": "Material de fabricación",
-      "receta": [
-        {
-          "id": "obsidiana",
-          "cantidad": 6
-        },
-        {
-          "id": "carbon",
-          "cantidad": 7
-        }
-      ],
-      "donde": "horno",
-      "salida": 1
-    },
-    {
-      "id": "antiRads",
-      "nombre": "ANTI-RADS",
-      "uso": "Reduce el nivel de radiación en 80 puntos",
-      "receta": null,
-      "donde": "sin receta",
-      "salida": null,
-      "nota": "Botín de ruinas según dificultad: caja fuerte 16% Fácil, 11% Normal, 7% Difícil; maletín 12% Fácil, 8% Normal, 5% Difícil."
+  {
+   "id": "esc",
+   "nombre": "ESCOPETA",
+   "uso": "Daño 55 · Cargador 6",
+   "receta": null,
+   "donde": "tienda oleadas",
+   "salida": null,
+   "precioOleadas": 150
+  },
+  {
+   "id": "smg",
+   "nombre": "SUBFUSIL",
+   "uso": "Daño 18 · Cargador 30",
+   "receta": null,
+   "donde": "tienda oleadas",
+   "salida": null,
+   "precioOleadas": 200
+  },
+  {
+   "id": "rif",
+   "nombre": "RIFLE",
+   "uso": "Daño 70 · Cargador 8",
+   "receta": null,
+   "donde": "tienda oleadas",
+   "salida": null,
+   "precioOleadas": 250
+  },
+  {
+   "id": "med",
+   "nombre": "VENDA",
+   "uso": "Cura 30% de vida",
+   "receta": null,
+   "donde": "tienda oleadas",
+   "salida": null,
+   "precioOleadas": 40
+  },
+  {
+   "id": "med2",
+   "nombre": "BOTIQUÍN",
+   "uso": "Cura toda la vida y quita la radiación",
+   "receta": null,
+   "donde": "tienda oleadas",
+   "salida": null,
+   "precioOleadas": 70
+  },
+  {
+   "id": "coffee",
+   "nombre": "TERMO DE CAFÉ",
+   "uso": "Rellena la estamina al instante",
+   "receta": null,
+   "donde": "tienda oleadas",
+   "salida": null,
+   "precioOleadas": 30
+  },
+  {
+   "id": "lamp",
+   "nombre": "LINTERNA",
+   "uso": "Alumbra más de noche y en la cueva",
+   "receta": null,
+   "donde": "tienda oleadas",
+   "salida": null,
+   "precioOleadas": 80
+  },
+  {
+   "id": "boots",
+   "nombre": "BOTAS DE EXPLORADOR",
+   "uso": "Correr gasta 30% menos y va 10% más rápido",
+   "receta": null,
+   "donde": "tienda oleadas",
+   "salida": null,
+   "precioOleadas": 120
+  },
+  {
+   "id": "arm",
+   "nombre": "CHALECO ANTIBALAS",
+   "uso": "-25% de daño recibido",
+   "receta": null,
+   "donde": "tienda oleadas",
+   "salida": null,
+   "precioOleadas": 100
+  },
+  {
+   "id": "axe",
+   "nombre": "HACHA",
+   "uso": "Permite talar árboles o herir a un enemigo · Daño 18",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "log",
+   "nombre": "TRONCO",
+   "uso": "Madera de un árbol talado",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "tablon",
+   "nombre": "TABLONES DE MADERA",
+   "uso": "Material para fabricar muros y baldosas",
+   "receta": [
+    {
+     "id": "log",
+     "cantidad": 2
     }
-  ],
-  "armas": [
+   ],
+   "donde": "fabricación normal",
+   "salida": 4
+  },
+  {
+   "id": "piedra",
+   "nombre": "PIEDRA",
+   "uso": "Material de fabricación",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "menaCobre",
+   "nombre": "MENA DE COBRE",
+   "uso": "Material de fabricación",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "menaHierro",
+   "nombre": "MENA DE HIERRO",
+   "uso": "Material de fabricación",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "martilloPiedra",
+   "nombre": "MARTILLO DE PIEDRA",
+   "uso": "Construir · Reparar y desmontar muros de madera y piedra · Daño 8",
+   "receta": [
     {
-      "id": "pistol",
-      "nombre": "PISTOLA",
-      "danio": 34,
-      "cargador": 12,
-      "manos": 1,
-      "municion": {
-        "id": "balasPistola",
-        "nombre": "BALAS DE PISTOLA"
-      },
-      "precioOleadas": null,
-      "especial": null,
-      "uso": "Daño 34 · Cargador 12",
-      "segundosEntreDisparos": 0.55,
-      "segundosRecarga": 1.1,
-      "reservaInicialOleadas": 48
+     "id": "tablon",
+     "cantidad": 2
     },
     {
-      "id": "esc",
-      "nombre": "ESCOPETA",
-      "danio": 55,
-      "cargador": 6,
-      "manos": 2,
-      "municion": {
-        "id": "cartuchosEscopeta",
-        "nombre": "CARTUCHOS DE ESCOPETA"
-      },
-      "precioOleadas": 150,
-      "especial": "2 perdigones por disparo",
-      "uso": "Daño 55 · Cargador 6",
-      "segundosEntreDisparos": 0.7,
-      "segundosRecarga": 1.4,
-      "reservaInicialOleadas": 12,
-      "descripcionTienda": "2 balas · cerca y fuerte"
-    },
-    {
-      "id": "smg",
-      "nombre": "SUBFUSIL",
-      "danio": 18,
-      "cargador": 30,
-      "manos": 2,
-      "municion": {
-        "id": "balasSubfusil",
-        "nombre": "BALAS DE SUBFUSIL"
-      },
-      "precioOleadas": 200,
-      "especial": null,
-      "uso": "Daño 18 · Cargador 30",
-      "segundosEntreDisparos": 0.09,
-      "segundosRecarga": 1.2,
-      "reservaInicialOleadas": 60,
-      "descripcionTienda": "muy rápido · 30 balas"
-    },
-    {
-      "id": "rif",
-      "nombre": "RIFLE",
-      "danio": 70,
-      "cargador": 8,
-      "manos": 2,
-      "municion": {
-        "id": "balasRifle",
-        "nombre": "BALAS DE RIFLE"
-      },
-      "precioOleadas": 250,
-      "especial": "perfora 2 zombis extra",
-      "uso": "Daño 70 · Cargador 8",
-      "segundosEntreDisparos": 0.9,
-      "segundosRecarga": 1.5,
-      "reservaInicialOleadas": 16,
-      "descripcionTienda": "mucho daño · perfora zombis"
-    },
-    {
-      "id": "revolver",
-      "nombre": "REVÓLVER",
-      "danio": 45,
-      "cargador": 6,
-      "manos": 2,
-      "municion": {
-        "id": "balasRevolver",
-        "nombre": "BALAS DE REVÓLVER"
-      },
-      "precioOleadas": null,
-      "especial": null,
-      "uso": "Daño 45 · Cargador 6",
-      "segundosEntreDisparos": 0.6,
-      "segundosRecarga": 1.3,
-      "reservaInicialOleadas": 24
-    },
-    {
-      "id": "fusilCaza",
-      "nombre": "FUSIL DE CAZA",
-      "danio": 85,
-      "cargador": 5,
-      "manos": 2,
-      "municion": {
-        "id": "balasCaza",
-        "nombre": "BALAS DE CAZA"
-      },
-      "precioOleadas": null,
-      "especial": "perfora 1 zombi extra",
-      "uso": "Daño 85 · Cargador 5",
-      "segundosEntreDisparos": 1.1,
-      "segundosRecarga": 1.6,
-      "reservaInicialOleadas": 15
-    },
-    {
-      "id": "ametralladora",
-      "nombre": "AMETRALLADORA LIGERA",
-      "danio": 22,
-      "cargador": 60,
-      "manos": 2,
-      "municion": {
-        "id": "balasLMG",
-        "nombre": "BALAS DE AMETRALLADORA"
-      },
-      "precioOleadas": null,
-      "especial": null,
-      "uso": "Daño 22 · Cargador 60",
-      "segundosEntreDisparos": 0.08,
-      "segundosRecarga": 2,
-      "reservaInicialOleadas": 120
-    },
-    {
-      "id": "bengalas",
-      "nombre": "PISTOLA DE BENGALAS",
-      "danio": 25,
-      "cargador": 1,
-      "manos": 2,
-      "municion": {
-        "id": "bengala",
-        "nombre": "BENGALAS"
-      },
-      "precioOleadas": null,
-      "especial": "prende fuego al impactar (ignición)",
-      "uso": "Daño 25 · Cargador 1",
-      "segundosEntreDisparos": 1,
-      "segundosRecarga": 1.2,
-      "reservaInicialOleadas": 6
-    },
-    {
-      "id": "recortada",
-      "nombre": "ESCOPETA RECORTADA",
-      "danio": 42,
-      "cargador": 2,
-      "manos": 2,
-      "municion": {
-        "id": "cartuchosRecortada",
-        "nombre": "CARTUCHOS RECORTADOS"
-      },
-      "precioOleadas": null,
-      "especial": "3 perdigones por disparo",
-      "uso": "Daño 42 · Cargador 2",
-      "segundosEntreDisparos": 0.8,
-      "segundosRecarga": 1.5,
-      "reservaInicialOleadas": 8
-    },
-    {
-      "id": "lanzallamas",
-      "nombre": "LANZALLAMAS",
-      "danio": 12,
-      "cargador": 100,
-      "manos": 2,
-      "municion": {
-        "id": "combustible",
-        "nombre": "COMBUSTIBLE"
-      },
-      "precioOleadas": null,
-      "especial": "fuego continuo, sin bala",
-      "uso": "Daño 12 · Depósito 100 · Combustible",
-      "segundosEntreDisparos": 0.12,
-      "segundosRecarga": 2,
-      "reservaInicialOleadas": 100
-    },
-    {
-      "id": "lanzacohetes",
-      "nombre": "LANZACOHETES",
-      "danio": 300,
-      "cargador": 1,
-      "manos": 2,
-      "municion": {
-        "id": "cohete",
-        "nombre": "COHETES"
-      },
-      "precioOleadas": null,
-      "especial": "explosión al impactar (radio 150)",
-      "uso": "Daño 300 · Cargador 1",
-      "segundosEntreDisparos": 1.8,
-      "segundosRecarga": 3,
-      "reservaInicialOleadas": 4
-    },
-    {
-      "id": "ballesta",
-      "nombre": "BALLESTA",
-      "danio": 60,
-      "cargador": 5,
-      "manos": 2,
-      "municion": {
-        "id": "flechas",
-        "nombre": "VIROTES DE BALLESTA"
-      },
-      "precioOleadas": null,
-      "especial": "perfora 1 zombi extra",
-      "uso": "Daño 60 · Cargador 5",
-      "segundosEntreDisparos": 1,
-      "segundosRecarga": 1.4,
-      "reservaInicialOleadas": 20
+     "id": "piedra",
+     "cantidad": 3
     }
-  ],
-  "cuerpoACuerpo": [
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "martillo",
+   "nombre": "MARTILLO DE HIERRO",
+   "uso": "Construir · Reparar y desmontar cualquier muro · Daño 14",
+   "receta": [
     {
-      "id": "fist",
-      "nombre": "PUÑO",
-      "danio": 12,
-      "manos": 0,
-      "uso": "Cuerpo a cuerpo · Daño 12 · Sin munición",
-      "segundosEntreGolpes": 0.45,
-      "alcance": null
+     "id": "tablon",
+     "cantidad": 2
     },
     {
-      "id": "axe",
-      "nombre": "HACHA",
-      "danio": 18,
-      "manos": 1,
-      "uso": "Permite talar árboles o herir a un enemigo · Daño 18",
-      "segundosEntreGolpes": 0.55,
-      "alcance": 58
-    },
-    {
-      "id": "hachaPiedra",
-      "nombre": "HACHA DE PIEDRA",
-      "danio": 11,
-      "manos": 1,
-      "uso": "Tala árboles pero muy débil en combate",
-      "segundosEntreGolpes": 0.55,
-      "alcance": 58
-    },
-    {
-      "id": "hachaHierro",
-      "nombre": "HACHA DE HIERRO",
-      "danio": 22,
-      "manos": 1,
-      "uso": "Tala árboles y normal en combate",
-      "segundosEntreGolpes": 0.5,
-      "alcance": 58
-    },
-    {
-      "id": "hachaAcero",
-      "nombre": "HACHA DE ACERO",
-      "danio": 37,
-      "manos": 1,
-      "uso": "Tala árboles y eficaz en combate",
-      "segundosEntreGolpes": 0.45,
-      "alcance": 58
-    },
-    {
-      "id": "martilloPiedra",
-      "nombre": "MARTILLO DE PIEDRA",
-      "danio": 8,
-      "manos": 1,
-      "uso": "Construir · Reparar y desmontar muros de madera y piedra · Daño 8",
-      "segundosEntreGolpes": 0.6,
-      "alcance": 58
-    },
-    {
-      "id": "martillo",
-      "nombre": "MARTILLO DE HIERRO",
-      "danio": 14,
-      "manos": 1,
-      "uso": "Construir · Reparar y desmontar cualquier muro · Daño 14",
-      "segundosEntreGolpes": 0.55,
-      "alcance": 58
-    },
-    {
-      "id": "picoCobre",
-      "nombre": "PICO DE COBRE",
-      "danio": 16,
-      "manos": 1,
-      "uso": "Extrae mineral de hierro y cobre",
-      "segundosEntreGolpes": 0.55,
-      "alcance": 58
-    },
-    {
-      "id": "picoHierro",
-      "nombre": "PICO DE HIERRO",
-      "danio": 20,
-      "manos": 1,
-      "uso": "Extrae cobre, hierro y plata",
-      "segundosEntreGolpes": 0.55,
-      "alcance": 58
-    },
-    {
-      "id": "machete",
-      "nombre": "MACHETE",
-      "danio": 30,
-      "manos": 1,
-      "uso": "Cuerpo a cuerpo · Daño 30 · Puede mutilar",
-      "segundosEntreGolpes": 0.45,
-      "alcance": 62
-    },
-    {
-      "id": "bate",
-      "nombre": "BATE DE BÉISBOL",
-      "danio": 22,
-      "manos": 2,
-      "uso": "Cuerpo a cuerpo · Daño 22",
-      "segundosEntreGolpes": 0.6,
-      "alcance": 66
-    },
-    {
-      "id": "hachaCombate",
-      "nombre": "HACHA DE COMBATE",
-      "danio": 38,
-      "manos": 2,
-      "uso": "Cuerpo a cuerpo · Daño 38",
-      "segundosEntreGolpes": 0.7,
-      "alcance": 64
-    },
-    {
-      "id": "katana",
-      "nombre": "KATANA",
-      "danio": 34,
-      "manos": 1,
-      "uso": "Cuerpo a cuerpo · Daño 34 · Puede mutilar",
-      "segundosEntreGolpes": 0.38,
-      "alcance": 66
-    },
-    {
-      "id": "cuchilloCaza",
-      "nombre": "CUCHILLO DE CAZA",
-      "danio": 26,
-      "manos": 1,
-      "uso": "Cuerpo a cuerpo · Daño 26",
-      "segundosEntreGolpes": 0.3,
-      "alcance": 52
-    },
-    {
-      "id": "cuchilloPiedra",
-      "nombre": "CUCHILLO DE PIEDRA",
-      "danio": 14,
-      "manos": 1,
-      "uso": "Cuerpo a cuerpo · Daño 14",
-      "segundosEntreGolpes": 0.34,
-      "alcance": 50
+     "id": "barraHierro",
+     "cantidad": 4
     }
-  ],
-  "tiendaOleadas": [
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "hachaPiedra",
+   "nombre": "HACHA DE PIEDRA",
+   "uso": "Tala árboles pero muy débil en combate",
+   "receta": [
     {
-      "id": "esc",
-      "nombre": "ESCOPETA",
-      "descripcion": "2 balas · cerca y fuerte",
-      "precio": 150,
-      "categoria": "wpn"
+     "id": "paloMadera",
+     "cantidad": 2
     },
     {
-      "id": "smg",
-      "nombre": "SUBFUSIL",
-      "descripcion": "muy rápido · 30 balas",
-      "precio": 200,
-      "categoria": "wpn"
-    },
-    {
-      "id": "rif",
-      "nombre": "RIFLE",
-      "descripcion": "mucho daño · perfora zombis",
-      "precio": 250,
-      "categoria": "wpn"
-    },
-    {
-      "id": "ammo",
-      "nombre": "MUNICIÓN",
-      "descripcion": "+2 cargadores del arma actual",
-      "precio": 20,
-      "categoria": "ammo"
-    },
-    {
-      "id": "med",
-      "nombre": "VENDA",
-      "descripcion": "Cura 30% de vida",
-      "precio": 40,
-      "categoria": "heal"
-    },
-    {
-      "id": "med2",
-      "nombre": "BOTIQUÍN",
-      "descripcion": "Cura toda la vida y quita la radiación",
-      "precio": 70,
-      "categoria": "heal"
-    },
-    {
-      "id": "arm",
-      "nombre": "CHALECO ANTIBALAS",
-      "descripcion": "-25% de daño recibido",
-      "precio": 100,
-      "categoria": "arm"
-    },
-    {
-      "id": "lamp",
-      "nombre": "LINTERNA",
-      "descripcion": "Alumbra más de noche y en la cueva",
-      "precio": 80,
-      "categoria": "gear"
-    },
-    {
-      "id": "boots",
-      "nombre": "BOTAS DE EXPLORADOR",
-      "descripcion": "Correr gasta 30% menos y va 10% más rápido",
-      "precio": 120,
-      "categoria": "gear"
-    },
-    {
-      "id": "coffee",
-      "nombre": "TERMO DE CAFÉ",
-      "descripcion": "Rellena la estamina al instante",
-      "precio": 30,
-      "categoria": "gear"
+     "id": "piedra",
+     "cantidad": 2
     }
-  ],
-  "horno": [
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "cuchilloPiedra",
+   "nombre": "CUCHILLO DE PIEDRA",
+   "uso": "Cuerpo a cuerpo · Daño 14",
+   "receta": [
     {
-      "entrada": "menaCobre",
-      "entradaNombre": "MENA DE COBRE",
-      "cantidad": 3,
-      "carbon": 4,
-      "segundos": 5,
-      "salida": "barraCobre",
-      "salidaNombre": "BARRA DE COBRE",
-      "salidaCantidad": 1
+     "id": "piedra",
+     "cantidad": 2
     },
     {
-      "entrada": "menaHierro",
-      "entradaNombre": "MENA DE HIERRO",
-      "cantidad": 3,
-      "carbon": 5,
-      "segundos": 7,
-      "salida": "barraHierro",
-      "salidaNombre": "BARRA DE HIERRO",
-      "salidaCantidad": 1
-    },
-    {
-      "entrada": "menaPlata",
-      "entradaNombre": "MENA DE PLATA",
-      "cantidad": 4,
-      "carbon": 5,
-      "segundos": 9,
-      "salida": "barraPlata",
-      "salidaNombre": "BARRA DE PLATA",
-      "salidaCantidad": 1
-    },
-    {
-      "entrada": "menaAcero",
-      "entradaNombre": "MENA DE ACERO",
-      "cantidad": 4,
-      "carbon": 6,
-      "segundos": 11,
-      "salida": "barraAcero",
-      "salidaNombre": "BARRA DE ACERO",
-      "salidaCantidad": 1
-    },
-    {
-      "entrada": "menaOro",
-      "entradaNombre": "MENA DE ORO",
-      "cantidad": 5,
-      "carbon": 6,
-      "segundos": 13,
-      "salida": "barraOro",
-      "salidaNombre": "BARRA DE ORO",
-      "salidaCantidad": 1
-    },
-    {
-      "entrada": "cristalCuarzo",
-      "entradaNombre": "CRISTAL DE CUARZO",
-      "cantidad": 5,
-      "carbon": 7,
-      "segundos": 15,
-      "salida": "barraCristal",
-      "salidaNombre": "BARRA DE CRISTAL",
-      "salidaCantidad": 1
-    },
-    {
-      "entrada": "obsidiana",
-      "entradaNombre": "OBSIDIÁNA",
-      "cantidad": 6,
-      "carbon": 7,
-      "segundos": 15,
-      "salida": "barraObsidiana",
-      "salidaNombre": "BARRA DE OBSIDIANA",
-      "salidaCantidad": 1
+     "id": "paloMadera",
+     "cantidad": 1
     }
-  ],
-  "respawn": {
-    "unidad": "minutos de juego (12 h = 720, 1 día = 1440; 1 día de juego = 18 minutos reales)",
-    "nota": "El tiempo se fija al recoger/agotar/talar, con la dificultad de ese momento. Minas y montoncitos de superficie y árboles solo vuelven cuando el jugador está lejos (minas >320 px, superficie ≥460 px, árboles >900 px).",
-    "grupos": {
-      "minas": [
-        {
-          "recurso": "cobre",
-          "nombre": "MENA DE COBRE",
-          "facil": {
-            "minutos": 360,
-            "texto": "6 h"
-          },
-          "normal": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "carbon",
-          "nombre": "CARBÓN",
-          "facil": {
-            "minutos": 360,
-            "texto": "6 h"
-          },
-          "normal": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "hierro",
-          "nombre": "MENA DE HIERRO",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 2880,
-            "texto": "2 días"
-          }
-        },
-        {
-          "recurso": "plata",
-          "nombre": "MENA DE PLATA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 2880,
-            "texto": "2 días"
-          }
-        },
-        {
-          "recurso": "acero",
-          "nombre": "MENA DE ACERO",
-          "facil": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 2880,
-            "texto": "2 días"
-          }
-        },
-        {
-          "recurso": "oro",
-          "nombre": "MENA DE ORO",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 2880,
-            "texto": "2 días"
-          },
-          "dificil": {
-            "minutos": 4320,
-            "texto": "3 días"
-          }
-        },
-        {
-          "recurso": "cristal",
-          "nombre": "CRISTAL DE CUARZO",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 2880,
-            "texto": "2 días"
-          },
-          "dificil": {
-            "minutos": 4320,
-            "texto": "3 días"
-          }
-        },
-        {
-          "recurso": "obsidiana",
-          "nombre": "OBSIDIÁNA",
-          "facil": {
-            "minutos": 2880,
-            "texto": "2 días"
-          },
-          "normal": {
-            "minutos": 4320,
-            "texto": "3 días"
-          },
-          "dificil": {
-            "minutos": 4320,
-            "texto": "3 días"
-          }
-        }
-      ],
-      "superficie": [
-        {
-          "recurso": "piedra",
-          "nombre": "PIEDRA",
-          "facil": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "normal": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "dificil": {
-            "minutos": 720,
-            "texto": "12 h"
-          }
-        },
-        {
-          "recurso": "marmol",
-          "nombre": "BLOQUE DE MÁRMOL",
-          "facil": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "normal": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "dificil": {
-            "minutos": 720,
-            "texto": "12 h"
-          }
-        },
-        {
-          "recurso": "arena",
-          "nombre": "ARENA",
-          "facil": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "normal": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "arcilla",
-          "nombre": "BLOQUE DE ARCILLA",
-          "facil": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "normal": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "cemento",
-          "nombre": "CEMENTO AGLUTINANTE",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "yesca",
-          "nombre": "YESCA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "fibra",
-          "nombre": "FIBRA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "paloMadera",
-          "nombre": "PALO DE MADERA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        }
-      ],
-      "cueva": [
-        {
-          "recurso": "piedra",
-          "nombre": "PIEDRA",
-          "facil": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "normal": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "arena",
-          "nombre": "ARENA",
-          "facil": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "arcilla",
-          "nombre": "BLOQUE DE ARCILLA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "dificil": {
-            "minutos": 720,
-            "texto": "12 h"
-          }
-        },
-        {
-          "recurso": "yesca",
-          "nombre": "YESCA",
-          "facil": {
-            "minutos": 720,
-            "texto": "12 h"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        }
-      ],
-      "fruta": [
-        {
-          "recurso": "cereza",
-          "nombre": "CEREZA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "manzana",
-          "nombre": "MANZANA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "pera",
-          "nombre": "PERA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "limon",
-          "nombre": "LIMÓN",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "platano",
-          "nombre": "PLÁTANO",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "naranja",
-          "nombre": "NARANJA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "mango",
-          "nombre": "MANGO",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "coco",
-          "nombre": "COCO",
-          "facil": {
-            "minutos": 2880,
-            "texto": "2 días"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "frutaLunar",
-          "nombre": "FRUTA LUNAR",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        },
-        {
-          "recurso": "resina",
-          "nombre": "RESINA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          }
-        }
-      ],
-      "arboles": [
-        {
-          "recurso": "resina",
-          "nombre": "RESINA",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 2880,
-            "texto": "2 días"
-          }
-        },
-        {
-          "recurso": "resto",
-          "nombre": "RESTO DE ÁRBOLES",
-          "facil": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "normal": {
-            "minutos": 1440,
-            "texto": "1 día"
-          },
-          "dificil": {
-            "minutos": 2880,
-            "texto": "2 días"
-          }
-        }
-      ]
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "picoCobre",
+   "nombre": "PICO DE COBRE",
+   "uso": "Extrae mineral de hierro y cobre",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 1
+    },
+    {
+     "id": "menaCobre",
+     "cantidad": 4
     }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "picoHierro",
+   "nombre": "PICO DE HIERRO",
+   "uso": "Extrae cobre, hierro y plata",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 2
+    },
+    {
+     "id": "menaHierro",
+     "cantidad": 4
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "puerta",
+   "nombre": "PUERTA DE MADERA",
+   "uso": "Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 3
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "muro",
+   "nombre": "MURO DE MADERA",
+   "uso": "Muro fabricado · Martillo equipado y clic en su ranura para colocarlo",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 4
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "manzana",
+   "nombre": "MANZANA",
+   "uso": "Fruta de árbol frutal · Hambre +10 · Salud +3",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "pera",
+   "nombre": "PERA",
+   "uso": "Fruta de árbol frutal · Hambre +9 · Salud +2",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "naranja",
+   "nombre": "NARANJA",
+   "uso": "Fruta de árbol frutal · Hambre +11 · Salud +3",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "limon",
+   "nombre": "LIMÓN",
+   "uso": "Fruta de árbol frutal · Hambre +7 · Salud +2",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "mango",
+   "nombre": "MANGO",
+   "uso": "Fruta de árbol frutal · Hambre +13 · Salud +4",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "cereza",
+   "nombre": "CEREZA",
+   "uso": "Fruta de árbol frutal · Hambre +8 · Salud +2",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "coco",
+   "nombre": "COCO",
+   "uso": "De las palmeras · Hambre +14 · Salud +4",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "platano",
+   "nombre": "PLÁTANO",
+   "uso": "De las plataneras · Hambre +12 · Salud +3",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "frutaLunar",
+   "nombre": "FRUTA LUNAR",
+   "uso": "Fruta rara de árbol frutal · Hambre +15 · Salud +6",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "arena",
+   "nombre": "ARENA",
+   "uso": "Material de fabricación",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "cemento",
+   "nombre": "CEMENTO AGLUTINANTE",
+   "uso": "Material de fabricación",
+   "receta": [
+    {
+     "id": "piedra",
+     "cantidad": 2
+    },
+    {
+     "id": "arena",
+     "cantidad": 1
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "bloqueMarmol",
+   "nombre": "BLOQUE DE MÁRMOL",
+   "uso": "Material de fabricación",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "bloqueArcilla",
+   "nombre": "BLOQUE DE ARCILLA",
+   "uso": "Material de fabricación",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "baldosaMadera",
+   "nombre": "BALDOSA DE MADERA",
+   "uso": "Piso de madera · Clic en la barra y en el suelo",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 2
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "baldosaCemento",
+   "nombre": "BALDOSA DE CEMENTO",
+   "uso": "Piso de cemento · Clic en la barra y en el suelo",
+   "receta": [
+    {
+     "id": "cemento",
+     "cantidad": 2
+    },
+    {
+     "id": "arena",
+     "cantidad": 2
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "baldosaMarmol",
+   "nombre": "BALDOSA DE MÁRMOL",
+   "uso": "Piso de mármol · Clic en la barra y en el suelo",
+   "receta": [
+    {
+     "id": "bloqueMarmol",
+     "cantidad": 2
+    },
+    {
+     "id": "arena",
+     "cantidad": 2
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "baldosaCeramica",
+   "nombre": "BALDOSA DE CERÁMICA",
+   "uso": "Piso de cerámica · Clic en la barra y en el suelo",
+   "receta": [
+    {
+     "id": "bloqueArcilla",
+     "cantidad": 2
+    },
+    {
+     "id": "arena",
+     "cantidad": 3
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "yesca",
+   "nombre": "YESCA",
+   "uso": "Material de fabricación",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "resina",
+   "nombre": "RESINA",
+   "uso": "Material para fabricar antorchas",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "antorcha",
+   "nombre": "ANTORCHA",
+   "uso": "ilumina en tu mano o colócala en una pared",
+   "receta": [
+    {
+     "id": "paloMadera",
+     "cantidad": 2
+    },
+    {
+     "id": "yesca",
+     "cantidad": 1
+    },
+    {
+     "id": "resina",
+     "cantidad": 2
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "carbon",
+   "nombre": "CARBÓN",
+   "uso": "Combustible · Mina de carbón",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "menaPlata",
+   "nombre": "MENA DE PLATA",
+   "uso": "Material de fabricación · Mina de plata",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "menaAcero",
+   "nombre": "MENA DE ACERO",
+   "uso": "Material de fabricación · Mina de acero",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "menaOro",
+   "nombre": "MENA DE ORO",
+   "uso": "Material valioso · Mina de oro",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "cristalCuarzo",
+   "nombre": "CRISTAL DE CUARZO",
+   "uso": "Cristal raro · Mina de cristal",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "obsidiana",
+   "nombre": "OBSIDIÁNA",
+   "uso": "Roca negra épica · Mina de obsidiana",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "diamante",
+   "nombre": "DIAMANTE",
+   "uso": "Gema legendaria · Muy raro en la mina de obsidiana",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "picoPiedra",
+   "nombre": "PICO DE PIEDRA",
+   "uso": "Extrae mineral de cobre",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 1
+    },
+    {
+     "id": "piedra",
+     "cantidad": 3
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "picoPlata",
+   "nombre": "PICO DE PLATA",
+   "uso": "Extrae también hierro y acero",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 2
+    },
+    {
+     "id": "menaPlata",
+     "cantidad": 4
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "picoAcero",
+   "nombre": "PICO DE ACERO",
+   "uso": "Extrae también plata y oro",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 2
+    },
+    {
+     "id": "menaAcero",
+     "cantidad": 4
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "picoOro",
+   "nombre": "PICO DE ORO",
+   "uso": "Extrae también acero y cristal",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 2
+    },
+    {
+     "id": "menaOro",
+     "cantidad": 4
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "picoCristal",
+   "nombre": "PICO DE CRISTAL",
+   "uso": "Extrae cualquier mineral menos diamante",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 2
+    },
+    {
+     "id": "cristalCuarzo",
+     "cantidad": 4
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "fibra",
+   "nombre": "FIBRA",
+   "uso": "De plantitas y arbustos · Para hacer tela",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "tela",
+   "nombre": "ROLLO DE TELA",
+   "uso": "Tejida con fibra · Para fabricar la cama",
+   "receta": [
+    {
+     "id": "fibra",
+     "cantidad": 4
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "cama",
+   "nombre": "CAMA",
+   "uso": "Para descansar · Clic en la barra para colocarla · Ocupa 2 tiles",
+   "receta": [
+    {
+     "id": "tela",
+     "cantidad": 3
+    },
+    {
+     "id": "log",
+     "cantidad": 4
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "balasPistola",
+   "nombre": "BALAS DE PISTOLA",
+   "uso": "Munición para la pistola",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "cartuchosEscopeta",
+   "nombre": "CARTUCHOS DE ESCOPETA",
+   "uso": "Munición para la escopeta",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "balasSubfusil",
+   "nombre": "BALAS DE SUBFUSIL",
+   "uso": "Munición para el subfusil",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "balasRifle",
+   "nombre": "BALAS DE RIFLE",
+   "uso": "Munición para el rifle",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "trapo",
+   "nombre": "TRAPO",
+   "uso": "Permite limpiar superficies y paredes",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "trapo_sucio",
+   "nombre": "TRAPO SUCIO",
+   "uso": "Trapo sucio, debes lavarlo",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "ceramica",
+   "nombre": "CERÁMICA",
+   "uso": "Material de fabricación",
+   "receta": [
+    {
+     "id": "bloqueArcilla",
+     "cantidad": 2
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 2
+  },
+  {
+   "id": "lavabo",
+   "nombre": "LAVABO",
+   "uso": "Para lavar objetos o tomar agua",
+   "receta": [
+    {
+     "id": "ceramica",
+     "cantidad": 3
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "mesaTrabajo",
+   "nombre": "MESA DE TRABAJO",
+   "uso": "Mesa de trabajo básica · Clic en la barra para colocarla · Ocupa 2 tiles · E junto a ella para fabricar",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 6
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1,
+   "nota": "Requiere tener un martillo de piedra o de hierro (no se gasta)."
+  },
+  {
+   "id": "ladrillo",
+   "nombre": "LADRILLO",
+   "uso": "Material de construcción",
+   "receta": [
+    {
+     "id": "bloqueArcilla",
+     "cantidad": 3
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 2
+  },
+  {
+   "id": "muroPiedra",
+   "nombre": "MURO DE PIEDRA",
+   "uso": "Vida 300 · No arde · Martillo equipado y clic en su ranura para colocarlo",
+   "receta": [
+    {
+     "id": "piedra",
+     "cantidad": 4
+    },
+    {
+     "id": "cemento",
+     "cantidad": 1
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "muroLadrillo",
+   "nombre": "MURO DE LADRILLO",
+   "uso": "Vida 450 · Resiste mejor el ácido del escupidor · Martillo equipado y clic en su ranura para colocarlo",
+   "receta": [
+    {
+     "id": "ladrillo",
+     "cantidad": 4
+    },
+    {
+     "id": "cemento",
+     "cantidad": 3
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "muroHierro",
+   "nombre": "MURO REFORZADO DE HIERRO",
+   "uso": "Vida 700 · Los zombis normales casi no lo bajan · Martillo equipado y clic en su ranura para colocarlo",
+   "receta": [
+    {
+     "id": "piedra",
+     "cantidad": 4
+    },
+    {
+     "id": "menaHierro",
+     "cantidad": 4
+    },
+    {
+     "id": "tablon",
+     "cantidad": 2
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "puertaPiedra",
+   "nombre": "PUERTA DE PIEDRA",
+   "uso": "Vida 260 · Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
+   "receta": [
+    {
+     "id": "piedra",
+     "cantidad": 4
+    },
+    {
+     "id": "tablon",
+     "cantidad": 2
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "puertaLadrillo",
+   "nombre": "PUERTA DE LADRILLO",
+   "uso": "Vida 380 · Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
+   "receta": [
+    {
+     "id": "ladrillo",
+     "cantidad": 4
+    },
+    {
+     "id": "tablon",
+     "cantidad": 2
+    },
+    {
+     "id": "cemento",
+     "cantidad": 1
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "puertaHierro",
+   "nombre": "PUERTA DE HIERRO",
+   "uso": "Vida 600 · Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
+   "receta": [
+    {
+     "id": "menaHierro",
+     "cantidad": 4
+    },
+    {
+     "id": "tablon",
+     "cantidad": 2
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1
+  },
+  {
+   "id": "granada",
+   "nombre": "GRANADA VERDE",
+   "uso": "Equípala en una mano · Clic para apuntar con la parábola y clic en el suelo para tirarla · Explota a los 1,5 s · Aléjate: también te daña si estás pegado",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "key",
+   "nombre": "LLAVE DE COBRE",
+   "uso": "Abre cofres de madera cerrados de las cuevas · Se gasta al abrir",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "dinamita",
+   "nombre": "DINAMITA",
+   "uso": "Equípala en una mano y clic en el suelo para colocarla · Enciende la mecha con E o clic sobre ella, con antorcha o mechero en el inventario · Explota a los 5 s · Radio casi doble que la granada",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "mechero",
+   "nombre": "MECHERO",
+   "uso": "Encender fuentes o iluminar entorno.<br>Clic en su ranura en mano para encenderlo o apagarlo",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "llaveBunker",
+   "nombre": "LLAVE DE LA CERCA",
+   "uso": "Abre la puerta de metal de la cerca norte del búnker · Se gasta al abrir",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "tarjetaAcceso",
+   "nombre": "TARJETA DE ACCESO",
+   "uso": "Abre la armería del búnker",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "machete",
+   "nombre": "MACHETE",
+   "uso": "Cuerpo a cuerpo · Daño 30 · Puede mutilar",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "bate",
+   "nombre": "BATE DE BÉISBOL",
+   "uso": "Cuerpo a cuerpo · Daño 22",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "hachaCombate",
+   "nombre": "HACHA DE COMBATE",
+   "uso": "Cuerpo a cuerpo · Daño 38",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "katana",
+   "nombre": "KATANA",
+   "uso": "Cuerpo a cuerpo · Daño 34 · Puede mutilar",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "cuchilloCaza",
+   "nombre": "CUCHILLO DE CAZA",
+   "uso": "Cuerpo a cuerpo · Daño 26",
+   "receta": [
+    {
+     "id": "barraHierro",
+     "cantidad": 2
+    },
+    {
+     "id": "paloMadera",
+     "cantidad": 1
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "revolver",
+   "nombre": "REVÓLVER",
+   "uso": "Daño 45 · Cargador 6",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "fusilCaza",
+   "nombre": "FUSIL DE CAZA",
+   "uso": "Daño 85 · Cargador 5",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "ametralladora",
+   "nombre": "AMETRALLADORA LIGERA",
+   "uso": "Daño 22 · Cargador 60",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "bengalas",
+   "nombre": "PISTOLA DE BENGALAS",
+   "uso": "Daño 25 · Cargador 1",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "recortada",
+   "nombre": "ESCOPETA RECORTADA",
+   "uso": "Daño 42 · Cargador 2",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "lanzallamas",
+   "nombre": "LANZALLAMAS",
+   "uso": "Daño 12 · Depósito 100 · Combustible",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "lanzacohetes",
+   "nombre": "LANZACOHETES",
+   "uso": "Daño 300 · Cargador 1",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "ballesta",
+   "nombre": "BALLESTA",
+   "uso": "Daño 60 · Cargador 5",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "balasRevolver",
+   "nombre": "BALAS DE REVÓLVER",
+   "uso": "Munición para el revólver",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "balasCaza",
+   "nombre": "BALAS DE CAZA",
+   "uso": "Munición para el fusil de caza",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "balasLMG",
+   "nombre": "BALAS DE AMETRALLADORA",
+   "uso": "Munición para la ametralladora ligera",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "bengala",
+   "nombre": "BENGALAS",
+   "uso": "Munición para la pistola de bengalas · Prende fuego al impactar",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "cartuchosRecortada",
+   "nombre": "CARTUCHOS RECORTADOS",
+   "uso": "Munición para la escopeta recortada",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "combustible",
+   "nombre": "COMBUSTIBLE",
+   "uso": "Combustible para el lanzallamas",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "cohete",
+   "nombre": "COHETES",
+   "uso": "Munición para el lanzacohetes",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "flechas",
+   "nombre": "VIROTES DE BALLESTA",
+   "uso": "Virotes para la ballesta · Se encuentran en bolsa de 10 o 20",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "fogata",
+   "nombre": "FOGATA PREFABRICADA",
+   "uso": "Cocina o ilumina el entorno",
+   "receta": [
+    {
+     "id": "log",
+     "cantidad": 3
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1,
+   "nota": "Pre-fabricar: se crea sin gastar los troncos; los 3 troncos y un mechero o antorcha son para encenderla ya puesta."
+  },
+  {
+   "id": "paloMadera",
+   "nombre": "PALO DE MADERA",
+   "uso": "Material de fabricación",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null
+  },
+  {
+   "id": "barraHierro",
+   "nombre": "BARRA DE HIERRO",
+   "uso": "Material de fabricación",
+   "receta": [
+    {
+     "id": "menaHierro",
+     "cantidad": 3
+    },
+    {
+     "id": "carbon",
+     "cantidad": 5
+    }
+   ],
+   "donde": "horno",
+   "salida": 1
+  },
+  {
+   "id": "barraAcero",
+   "nombre": "BARRA DE ACERO",
+   "uso": "Material de fabricación",
+   "receta": [
+    {
+     "id": "menaAcero",
+     "cantidad": 4
+    },
+    {
+     "id": "carbon",
+     "cantidad": 6
+    }
+   ],
+   "donde": "horno",
+   "salida": 1
+  },
+  {
+   "id": "hachaHierro",
+   "nombre": "HACHA DE HIERRO",
+   "uso": "Tala árboles y normal en combate",
+   "receta": [
+    {
+     "id": "barraHierro",
+     "cantidad": 3
+    },
+    {
+     "id": "paloMadera",
+     "cantidad": 3
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "hachaAcero",
+   "nombre": "HACHA DE ACERO",
+   "uso": "Tala árboles y eficaz en combate",
+   "receta": [
+    {
+     "id": "barraAcero",
+     "cantidad": 3
+    },
+    {
+     "id": "paloMadera",
+     "cantidad": 3
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "hornoPiedra",
+   "nombre": "HORNO DE PIEDRA",
+   "uso": "Funde minerales · Clic en la barra para colocarlo · Ocupa 2 tiles · E junto a él para fundir",
+   "receta": [
+    {
+     "id": "piedra",
+     "cantidad": 8
+    },
+    {
+     "id": "carbon",
+     "cantidad": 2
+    },
+    {
+     "id": "bloqueArcilla",
+     "cantidad": 2
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "banderaBase",
+   "nombre": "BANDERA DE BASE",
+   "uso": "Permite establecer un punto de referencia para tu base",
+   "receta": [
+    {
+     "id": "paloMadera",
+     "cantidad": 2
+    },
+    {
+     "id": "tela",
+     "cantidad": 3
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "caja",
+   "nombre": "CAJA",
+   "uso": "Guarda objetos · 3×3 ranuras · Clic en la barra para colocarla · E junto a ella para abrirla",
+   "receta": [
+    {
+     "id": "tablon",
+     "cantidad": 5
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "cofre",
+   "nombre": "COFRE",
+   "uso": "Guarda objetos · 4×4 ranuras · Clic en la barra para colocarlo · E junto a él para abrirlo",
+   "receta": [
+    {
+     "id": "barraCobre",
+     "cantidad": 5
+    },
+    {
+     "id": "tablon",
+     "cantidad": 3
+    }
+   ],
+   "donde": "fabricación normal",
+   "salida": 1
+  },
+  {
+   "id": "barraCobre",
+   "nombre": "BARRA DE COBRE",
+   "uso": "Material de fabricación",
+   "receta": [
+    {
+     "id": "menaCobre",
+     "cantidad": 3
+    },
+    {
+     "id": "carbon",
+     "cantidad": 4
+    }
+   ],
+   "donde": "horno",
+   "salida": 1
+  },
+  {
+   "id": "barraPlata",
+   "nombre": "BARRA DE PLATA",
+   "uso": "Material de fabricación",
+   "receta": [
+    {
+     "id": "menaPlata",
+     "cantidad": 4
+    },
+    {
+     "id": "carbon",
+     "cantidad": 5
+    }
+   ],
+   "donde": "horno",
+   "salida": 1
+  },
+  {
+   "id": "barraOro",
+   "nombre": "BARRA DE ORO",
+   "uso": "Material de fabricación",
+   "receta": [
+    {
+     "id": "menaOro",
+     "cantidad": 5
+    },
+    {
+     "id": "carbon",
+     "cantidad": 6
+    }
+   ],
+   "donde": "horno",
+   "salida": 1
+  },
+  {
+   "id": "barraCristal",
+   "nombre": "BARRA DE CRISTAL",
+   "uso": "Material de fabricación",
+   "receta": [
+    {
+     "id": "cristalCuarzo",
+     "cantidad": 5
+    },
+    {
+     "id": "carbon",
+     "cantidad": 7
+    }
+   ],
+   "donde": "horno",
+   "salida": 1
+  },
+  {
+   "id": "barraObsidiana",
+   "nombre": "BARRA DE OBSIDIANA",
+   "uso": "Material de fabricación",
+   "receta": [
+    {
+     "id": "obsidiana",
+     "cantidad": 6
+    },
+    {
+     "id": "carbon",
+     "cantidad": 7
+    }
+   ],
+   "donde": "horno",
+   "salida": 1
+  },
+  {
+   "id": "antiRads",
+   "nombre": "ANTI-RADS",
+   "uso": "Reduce el nivel de radiación en 80 puntos",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Botín de ruinas según dificultad: caja fuerte 16% Fácil, 11% Normal, 7% Difícil; maletín 12% Fácil, 8% Normal, 5% Difícil."
   }
+ ],
+ "armas": [
+  {
+   "id": "pistol",
+   "nombre": "PISTOLA",
+   "danio": 34,
+   "cargador": 12,
+   "manos": 1,
+   "municion": {
+    "id": "balasPistola",
+    "nombre": "BALAS DE PISTOLA"
+   },
+   "precioOleadas": null,
+   "especial": null,
+   "uso": "Daño 34 · Cargador 12",
+   "segundosEntreDisparos": 0.55,
+   "segundosRecarga": 1.1,
+   "reservaInicialOleadas": 48
+  },
+  {
+   "id": "esc",
+   "nombre": "ESCOPETA",
+   "danio": 55,
+   "cargador": 6,
+   "manos": 2,
+   "municion": {
+    "id": "cartuchosEscopeta",
+    "nombre": "CARTUCHOS DE ESCOPETA"
+   },
+   "precioOleadas": 150,
+   "especial": "2 perdigones por disparo",
+   "uso": "Daño 55 · Cargador 6",
+   "segundosEntreDisparos": 0.7,
+   "segundosRecarga": 1.4,
+   "reservaInicialOleadas": 12,
+   "descripcionTienda": "2 balas · cerca y fuerte"
+  },
+  {
+   "id": "smg",
+   "nombre": "SUBFUSIL",
+   "danio": 18,
+   "cargador": 30,
+   "manos": 2,
+   "municion": {
+    "id": "balasSubfusil",
+    "nombre": "BALAS DE SUBFUSIL"
+   },
+   "precioOleadas": 200,
+   "especial": null,
+   "uso": "Daño 18 · Cargador 30",
+   "segundosEntreDisparos": 0.09,
+   "segundosRecarga": 1.2,
+   "reservaInicialOleadas": 60,
+   "descripcionTienda": "muy rápido · 30 balas"
+  },
+  {
+   "id": "rif",
+   "nombre": "RIFLE",
+   "danio": 70,
+   "cargador": 8,
+   "manos": 2,
+   "municion": {
+    "id": "balasRifle",
+    "nombre": "BALAS DE RIFLE"
+   },
+   "precioOleadas": 250,
+   "especial": "perfora 2 zombis extra",
+   "uso": "Daño 70 · Cargador 8",
+   "segundosEntreDisparos": 0.9,
+   "segundosRecarga": 1.5,
+   "reservaInicialOleadas": 16,
+   "descripcionTienda": "mucho daño · perfora zombis"
+  },
+  {
+   "id": "revolver",
+   "nombre": "REVÓLVER",
+   "danio": 45,
+   "cargador": 6,
+   "manos": 2,
+   "municion": {
+    "id": "balasRevolver",
+    "nombre": "BALAS DE REVÓLVER"
+   },
+   "precioOleadas": null,
+   "especial": null,
+   "uso": "Daño 45 · Cargador 6",
+   "segundosEntreDisparos": 0.6,
+   "segundosRecarga": 1.3,
+   "reservaInicialOleadas": 24
+  },
+  {
+   "id": "fusilCaza",
+   "nombre": "FUSIL DE CAZA",
+   "danio": 85,
+   "cargador": 5,
+   "manos": 2,
+   "municion": {
+    "id": "balasCaza",
+    "nombre": "BALAS DE CAZA"
+   },
+   "precioOleadas": null,
+   "especial": "perfora 1 zombi extra",
+   "uso": "Daño 85 · Cargador 5",
+   "segundosEntreDisparos": 1.1,
+   "segundosRecarga": 1.6,
+   "reservaInicialOleadas": 15
+  },
+  {
+   "id": "ametralladora",
+   "nombre": "AMETRALLADORA LIGERA",
+   "danio": 22,
+   "cargador": 60,
+   "manos": 2,
+   "municion": {
+    "id": "balasLMG",
+    "nombre": "BALAS DE AMETRALLADORA"
+   },
+   "precioOleadas": null,
+   "especial": null,
+   "uso": "Daño 22 · Cargador 60",
+   "segundosEntreDisparos": 0.08,
+   "segundosRecarga": 2,
+   "reservaInicialOleadas": 120
+  },
+  {
+   "id": "bengalas",
+   "nombre": "PISTOLA DE BENGALAS",
+   "danio": 25,
+   "cargador": 1,
+   "manos": 2,
+   "municion": {
+    "id": "bengala",
+    "nombre": "BENGALAS"
+   },
+   "precioOleadas": null,
+   "especial": "prende fuego al impactar (ignición)",
+   "uso": "Daño 25 · Cargador 1",
+   "segundosEntreDisparos": 1,
+   "segundosRecarga": 1.2,
+   "reservaInicialOleadas": 6
+  },
+  {
+   "id": "recortada",
+   "nombre": "ESCOPETA RECORTADA",
+   "danio": 42,
+   "cargador": 2,
+   "manos": 2,
+   "municion": {
+    "id": "cartuchosRecortada",
+    "nombre": "CARTUCHOS RECORTADOS"
+   },
+   "precioOleadas": null,
+   "especial": "3 perdigones por disparo",
+   "uso": "Daño 42 · Cargador 2",
+   "segundosEntreDisparos": 0.8,
+   "segundosRecarga": 1.5,
+   "reservaInicialOleadas": 8
+  },
+  {
+   "id": "lanzallamas",
+   "nombre": "LANZALLAMAS",
+   "danio": 12,
+   "cargador": 100,
+   "manos": 2,
+   "municion": {
+    "id": "combustible",
+    "nombre": "COMBUSTIBLE"
+   },
+   "precioOleadas": null,
+   "especial": "fuego continuo, sin bala",
+   "uso": "Daño 12 · Depósito 100 · Combustible",
+   "segundosEntreDisparos": 0.12,
+   "segundosRecarga": 2,
+   "reservaInicialOleadas": 100
+  },
+  {
+   "id": "lanzacohetes",
+   "nombre": "LANZACOHETES",
+   "danio": 300,
+   "cargador": 1,
+   "manos": 2,
+   "municion": {
+    "id": "cohete",
+    "nombre": "COHETES"
+   },
+   "precioOleadas": null,
+   "especial": "explosión al impactar (radio 150)",
+   "uso": "Daño 300 · Cargador 1",
+   "segundosEntreDisparos": 1.8,
+   "segundosRecarga": 3,
+   "reservaInicialOleadas": 4
+  },
+  {
+   "id": "ballesta",
+   "nombre": "BALLESTA",
+   "danio": 60,
+   "cargador": 5,
+   "manos": 2,
+   "municion": {
+    "id": "flechas",
+    "nombre": "VIROTES DE BALLESTA"
+   },
+   "precioOleadas": null,
+   "especial": "perfora 1 zombi extra",
+   "uso": "Daño 60 · Cargador 5",
+   "segundosEntreDisparos": 1,
+   "segundosRecarga": 1.4,
+   "reservaInicialOleadas": 20
+  }
+ ],
+ "cuerpoACuerpo": [
+  {
+   "id": "fist",
+   "nombre": "PUÑO",
+   "danio": 12,
+   "manos": 0,
+   "uso": "Cuerpo a cuerpo · Daño 12 · Sin munición",
+   "segundosEntreGolpes": 0.45,
+   "alcance": null
+  },
+  {
+   "id": "axe",
+   "nombre": "HACHA",
+   "danio": 18,
+   "manos": 1,
+   "uso": "Permite talar árboles o herir a un enemigo · Daño 18",
+   "segundosEntreGolpes": 0.55,
+   "alcance": 58
+  },
+  {
+   "id": "hachaPiedra",
+   "nombre": "HACHA DE PIEDRA",
+   "danio": 11,
+   "manos": 1,
+   "uso": "Tala árboles pero muy débil en combate",
+   "segundosEntreGolpes": 0.55,
+   "alcance": 58
+  },
+  {
+   "id": "hachaHierro",
+   "nombre": "HACHA DE HIERRO",
+   "danio": 22,
+   "manos": 1,
+   "uso": "Tala árboles y normal en combate",
+   "segundosEntreGolpes": 0.5,
+   "alcance": 58
+  },
+  {
+   "id": "hachaAcero",
+   "nombre": "HACHA DE ACERO",
+   "danio": 37,
+   "manos": 1,
+   "uso": "Tala árboles y eficaz en combate",
+   "segundosEntreGolpes": 0.45,
+   "alcance": 58
+  },
+  {
+   "id": "martilloPiedra",
+   "nombre": "MARTILLO DE PIEDRA",
+   "danio": 8,
+   "manos": 1,
+   "uso": "Construir · Reparar y desmontar muros de madera y piedra · Daño 8",
+   "segundosEntreGolpes": 0.6,
+   "alcance": 58
+  },
+  {
+   "id": "martillo",
+   "nombre": "MARTILLO DE HIERRO",
+   "danio": 14,
+   "manos": 1,
+   "uso": "Construir · Reparar y desmontar cualquier muro · Daño 14",
+   "segundosEntreGolpes": 0.55,
+   "alcance": 58
+  },
+  {
+   "id": "picoCobre",
+   "nombre": "PICO DE COBRE",
+   "danio": 16,
+   "manos": 1,
+   "uso": "Extrae mineral de hierro y cobre",
+   "segundosEntreGolpes": 0.55,
+   "alcance": 58
+  },
+  {
+   "id": "picoHierro",
+   "nombre": "PICO DE HIERRO",
+   "danio": 20,
+   "manos": 1,
+   "uso": "Extrae cobre, hierro y plata",
+   "segundosEntreGolpes": 0.55,
+   "alcance": 58
+  },
+  {
+   "id": "machete",
+   "nombre": "MACHETE",
+   "danio": 30,
+   "manos": 1,
+   "uso": "Cuerpo a cuerpo · Daño 30 · Puede mutilar",
+   "segundosEntreGolpes": 0.45,
+   "alcance": 62
+  },
+  {
+   "id": "bate",
+   "nombre": "BATE DE BÉISBOL",
+   "danio": 22,
+   "manos": 2,
+   "uso": "Cuerpo a cuerpo · Daño 22",
+   "segundosEntreGolpes": 0.6,
+   "alcance": 66
+  },
+  {
+   "id": "hachaCombate",
+   "nombre": "HACHA DE COMBATE",
+   "danio": 38,
+   "manos": 2,
+   "uso": "Cuerpo a cuerpo · Daño 38",
+   "segundosEntreGolpes": 0.7,
+   "alcance": 64
+  },
+  {
+   "id": "katana",
+   "nombre": "KATANA",
+   "danio": 34,
+   "manos": 1,
+   "uso": "Cuerpo a cuerpo · Daño 34 · Puede mutilar",
+   "segundosEntreGolpes": 0.38,
+   "alcance": 66
+  },
+  {
+   "id": "cuchilloCaza",
+   "nombre": "CUCHILLO DE CAZA",
+   "danio": 26,
+   "manos": 1,
+   "uso": "Cuerpo a cuerpo · Daño 26",
+   "segundosEntreGolpes": 0.3,
+   "alcance": 52
+  },
+  {
+   "id": "cuchilloPiedra",
+   "nombre": "CUCHILLO DE PIEDRA",
+   "danio": 14,
+   "manos": 1,
+   "uso": "Cuerpo a cuerpo · Daño 14",
+   "segundosEntreGolpes": 0.34,
+   "alcance": 50
+  }
+ ],
+ "tiendaOleadas": [
+  {
+   "id": "esc",
+   "nombre": "ESCOPETA",
+   "descripcion": "2 balas · cerca y fuerte",
+   "precio": 150,
+   "categoria": "wpn"
+  },
+  {
+   "id": "smg",
+   "nombre": "SUBFUSIL",
+   "descripcion": "muy rápido · 30 balas",
+   "precio": 200,
+   "categoria": "wpn"
+  },
+  {
+   "id": "rif",
+   "nombre": "RIFLE",
+   "descripcion": "mucho daño · perfora zombis",
+   "precio": 250,
+   "categoria": "wpn"
+  },
+  {
+   "id": "ammo",
+   "nombre": "MUNICIÓN",
+   "descripcion": "+2 cargadores del arma actual",
+   "precio": 20,
+   "categoria": "ammo"
+  },
+  {
+   "id": "med",
+   "nombre": "VENDA",
+   "descripcion": "Cura 30% de vida",
+   "precio": 40,
+   "categoria": "heal"
+  },
+  {
+   "id": "med2",
+   "nombre": "BOTIQUÍN",
+   "descripcion": "Cura toda la vida y quita la radiación",
+   "precio": 70,
+   "categoria": "heal"
+  },
+  {
+   "id": "arm",
+   "nombre": "CHALECO ANTIBALAS",
+   "descripcion": "-25% de daño recibido",
+   "precio": 100,
+   "categoria": "arm"
+  },
+  {
+   "id": "lamp",
+   "nombre": "LINTERNA",
+   "descripcion": "Alumbra más de noche y en la cueva",
+   "precio": 80,
+   "categoria": "gear"
+  },
+  {
+   "id": "boots",
+   "nombre": "BOTAS DE EXPLORADOR",
+   "descripcion": "Correr gasta 30% menos y va 10% más rápido",
+   "precio": 120,
+   "categoria": "gear"
+  },
+  {
+   "id": "coffee",
+   "nombre": "TERMO DE CAFÉ",
+   "descripcion": "Rellena la estamina al instante",
+   "precio": 30,
+   "categoria": "gear"
+  }
+ ],
+ "horno": [
+  {
+   "entrada": "menaCobre",
+   "entradaNombre": "MENA DE COBRE",
+   "cantidad": 3,
+   "carbon": 4,
+   "segundos": 5,
+   "salida": "barraCobre",
+   "salidaNombre": "BARRA DE COBRE",
+   "salidaCantidad": 1
+  },
+  {
+   "entrada": "menaHierro",
+   "entradaNombre": "MENA DE HIERRO",
+   "cantidad": 3,
+   "carbon": 5,
+   "segundos": 7,
+   "salida": "barraHierro",
+   "salidaNombre": "BARRA DE HIERRO",
+   "salidaCantidad": 1
+  },
+  {
+   "entrada": "menaPlata",
+   "entradaNombre": "MENA DE PLATA",
+   "cantidad": 4,
+   "carbon": 5,
+   "segundos": 9,
+   "salida": "barraPlata",
+   "salidaNombre": "BARRA DE PLATA",
+   "salidaCantidad": 1
+  },
+  {
+   "entrada": "menaAcero",
+   "entradaNombre": "MENA DE ACERO",
+   "cantidad": 4,
+   "carbon": 6,
+   "segundos": 11,
+   "salida": "barraAcero",
+   "salidaNombre": "BARRA DE ACERO",
+   "salidaCantidad": 1
+  },
+  {
+   "entrada": "menaOro",
+   "entradaNombre": "MENA DE ORO",
+   "cantidad": 5,
+   "carbon": 6,
+   "segundos": 13,
+   "salida": "barraOro",
+   "salidaNombre": "BARRA DE ORO",
+   "salidaCantidad": 1
+  },
+  {
+   "entrada": "cristalCuarzo",
+   "entradaNombre": "CRISTAL DE CUARZO",
+   "cantidad": 5,
+   "carbon": 7,
+   "segundos": 15,
+   "salida": "barraCristal",
+   "salidaNombre": "BARRA DE CRISTAL",
+   "salidaCantidad": 1
+  },
+  {
+   "entrada": "obsidiana",
+   "entradaNombre": "OBSIDIÁNA",
+   "cantidad": 6,
+   "carbon": 7,
+   "segundos": 15,
+   "salida": "barraObsidiana",
+   "salidaNombre": "BARRA DE OBSIDIANA",
+   "salidaCantidad": 1
+  }
+ ],
+ "respawn": {
+  "unidad": "minutos de juego (12 h = 720, 1 día = 1440; 1 día de juego = 18 minutos reales)",
+  "nota": "El tiempo se fija al recoger/agotar/talar, con la dificultad de ese momento. Minas y montoncitos de superficie y árboles solo vuelven cuando el jugador está lejos (minas >320 px, superficie ≥460 px, árboles >900 px).",
+  "grupos": {
+   "minas": [
+    {
+     "recurso": "cobre",
+     "nombre": "MENA DE COBRE",
+     "facil": {
+      "minutos": 360,
+      "texto": "6 h"
+     },
+     "normal": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "carbon",
+     "nombre": "CARBÓN",
+     "facil": {
+      "minutos": 360,
+      "texto": "6 h"
+     },
+     "normal": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "hierro",
+     "nombre": "MENA DE HIERRO",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 2880,
+      "texto": "2 días"
+     }
+    },
+    {
+     "recurso": "plata",
+     "nombre": "MENA DE PLATA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 2880,
+      "texto": "2 días"
+     }
+    },
+    {
+     "recurso": "acero",
+     "nombre": "MENA DE ACERO",
+     "facil": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 2880,
+      "texto": "2 días"
+     }
+    },
+    {
+     "recurso": "oro",
+     "nombre": "MENA DE ORO",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 2880,
+      "texto": "2 días"
+     },
+     "dificil": {
+      "minutos": 4320,
+      "texto": "3 días"
+     }
+    },
+    {
+     "recurso": "cristal",
+     "nombre": "CRISTAL DE CUARZO",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 2880,
+      "texto": "2 días"
+     },
+     "dificil": {
+      "minutos": 4320,
+      "texto": "3 días"
+     }
+    },
+    {
+     "recurso": "obsidiana",
+     "nombre": "OBSIDIÁNA",
+     "facil": {
+      "minutos": 2880,
+      "texto": "2 días"
+     },
+     "normal": {
+      "minutos": 4320,
+      "texto": "3 días"
+     },
+     "dificil": {
+      "minutos": 4320,
+      "texto": "3 días"
+     }
+    }
+   ],
+   "superficie": [
+    {
+     "recurso": "piedra",
+     "nombre": "PIEDRA",
+     "facil": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "normal": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "dificil": {
+      "minutos": 720,
+      "texto": "12 h"
+     }
+    },
+    {
+     "recurso": "marmol",
+     "nombre": "BLOQUE DE MÁRMOL",
+     "facil": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "normal": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "dificil": {
+      "minutos": 720,
+      "texto": "12 h"
+     }
+    },
+    {
+     "recurso": "arena",
+     "nombre": "ARENA",
+     "facil": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "normal": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "arcilla",
+     "nombre": "BLOQUE DE ARCILLA",
+     "facil": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "normal": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "cemento",
+     "nombre": "CEMENTO AGLUTINANTE",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "yesca",
+     "nombre": "YESCA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "fibra",
+     "nombre": "FIBRA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "paloMadera",
+     "nombre": "PALO DE MADERA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    }
+   ],
+   "cueva": [
+    {
+     "recurso": "piedra",
+     "nombre": "PIEDRA",
+     "facil": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "normal": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "arena",
+     "nombre": "ARENA",
+     "facil": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "arcilla",
+     "nombre": "BLOQUE DE ARCILLA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "dificil": {
+      "minutos": 720,
+      "texto": "12 h"
+     }
+    },
+    {
+     "recurso": "yesca",
+     "nombre": "YESCA",
+     "facil": {
+      "minutos": 720,
+      "texto": "12 h"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    }
+   ],
+   "fruta": [
+    {
+     "recurso": "cereza",
+     "nombre": "CEREZA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "manzana",
+     "nombre": "MANZANA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "pera",
+     "nombre": "PERA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "limon",
+     "nombre": "LIMÓN",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "platano",
+     "nombre": "PLÁTANO",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "naranja",
+     "nombre": "NARANJA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "mango",
+     "nombre": "MANGO",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "coco",
+     "nombre": "COCO",
+     "facil": {
+      "minutos": 2880,
+      "texto": "2 días"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "frutaLunar",
+     "nombre": "FRUTA LUNAR",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    },
+    {
+     "recurso": "resina",
+     "nombre": "RESINA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     }
+    }
+   ],
+   "arboles": [
+    {
+     "recurso": "resina",
+     "nombre": "RESINA",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 2880,
+      "texto": "2 días"
+     }
+    },
+    {
+     "recurso": "resto",
+     "nombre": "RESTO DE ÁRBOLES",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día"
+     },
+     "dificil": {
+      "minutos": 2880,
+      "texto": "2 días"
+     }
+    }
+   ]
+  },
+  "nota_filas": [
+   "El tiempo se fija → al recoger, agotar o talar, con la dificultad de ese momento",
+   "Minas → solo vuelven si el jugador está a más de 320 px",
+   "Montoncitos de superficie → solo vuelven si el jugador está a 460 px o más",
+   "Árboles → solo vuelven si el jugador está a más de 900 px"
+  ]
+ }
 }
