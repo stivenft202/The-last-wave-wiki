@@ -29,7 +29,10 @@ def pretty_key(k):
 def kv_row(k, val):
     if isinstance(val, list):
         val = ' · '.join(str(x) for x in val)
-    return f'<div class="kv"><span>{E(pretty_key(k))}</span><b>{E(val)}</b></div>'
+    # etiqueta o valor largos: apilados (etiqueta arriba, valor debajo a todo
+    # el ancho de la tarjeta) para que nada se parta letra por letra ni se salga
+    larga = ' larga' if len(str(pretty_key(k))) > 26 or len(str(val)) > 90 else ''
+    return f'<div class="kv{larga}"><span>{E(pretty_key(k))}</span><b>{E(val)}</b></div>'
 def nota_html(txt):
     return f'<p class="nota">{E(txt)}</p>'
 def uso_html(txt):
@@ -52,7 +55,8 @@ def render_inner(v):
                 out.append(nota_html(val))
             elif isinstance(val, dict):
                 out.append(f'<h4 class="sub">{E(pretty_key(k))}</h4>' + render_inner(val))
-            elif isinstance(val, list) and val and all(isinstance(x,dict) for x in val):
+            elif isinstance(val, list) and val:
+                # lista de datos: subtítulo y cada dato en su fila, no unidos con ·
                 out.append(f'<h4 class="sub">{E(pretty_key(k))}</h4>' + render_inner(val))
             else:
                 out.append(kv_row(k, val))
@@ -205,9 +209,25 @@ if obj.get('tiendaOleadas'):
       f'<article class="card">{icon(t["id"])}<h4>{E(str(t.get("nombre","")))}</h4>{uso_html(t.get("descripcion",""))}<div class="kv"><span>Precio</span><b>${t.get("precio","")}</b></div></article>'
       for t in obj['tiendaOleadas']) + '</div>'
 sec_ole = (render(ole) if ole else '') + tienda
-sec_bio = render(mundo.get('biomas',[]))
+# biomas: imagencita IA cenital por bioma (iconos/bioma-*.webp)
+BIOMA_IMG = {'Pradera':'pradera','Desierto':'desierto','Jungla':'jungla','Bosque':'bosque',
+             'Pantano':'pantano','Ruinas':'ruinas','Zona radiactiva':'radiactiva','Playa':'playa'}
+sec_bio = '<div class="grid">' + ''.join(
+    f'<article class="card"><img class="bioma-img" src="iconos/bioma-{BIOMA_IMG.get(b["nombre"],"pradera")}.webp" alt="{E(b["nombre"])}">'
+    f'<h4>{E(b["nombre"])}</h4>'
+    + render_inner({k:v for k,v in b.items() if k not in ('nombre','id','fuente')})
+    + '</article>'
+    for b in mundo.get('biomas',[])) + '</div>'
+# enemigos: sprite cenital del propio juego por tipo (iconos/zombi-*.webp)
+ZOMBI_IMG = {'Zombi normal':'normal','Corredor':'corredor','Hinchado':'hinchado','Tanque':'tanque',
+             'Escupidor':'escupidor','Explosivo':'explosivo','Jefe':'jefe'}
 enem = mundo.get('enemigos',[]); jefe = mundo.get('jefe',{})
-sec_ene = render(enem) + ('<h3>El jefe</h3>'+render(jefe) if jefe else '')
+sec_ene = '<div class="grid">' + ''.join(
+    f'<article class="card"><img class="zombi-img" src="iconos/zombi-{ZOMBI_IMG.get(e["nombre"],"normal")}.webp" alt="{E(e["nombre"])}">'
+    f'<h4>{E(e["nombre"])}</h4>'
+    + render_inner({k:v for k,v in e.items() if k not in ('nombre','tipo','fuente')})
+    + '</article>'
+    for e in enem) + '</div>' + ('<h3>El jefe</h3>'+render(jefe) if jefe else '')
 sec_cue = '<h3>Cuevas</h3>'+render(mundo.get('cuevas',{}))+'<h3>Búnker</h3>'+render(mundo.get('bunker',{}))
 
 # ---------- subpáginas ----------
@@ -246,7 +266,7 @@ h4{margin:6px 0;font-size:19px;color:#4a2a12}
 .bloque h4{margin:0 0 8px}
 .bloque h4.sub{margin:12px 0 4px;font-size:16px;color:#7a4a1e}
 .bloque p{margin:4px 0}
-.bloque,.kv b{overflow-wrap:anywhere}
+.bloque{overflow-wrap:break-word}
 .bloque ul{padding-left:20px}
 .bloque table{font-size:15px}
 .bloque th,.bloque td{padding:5px 7px}
@@ -255,13 +275,19 @@ h4{margin:6px 0;font-size:19px;color:#4a2a12}
 .ic-s{width:22px;height:22px;object-fit:contain;vertical-align:-5px}
 .noic{display:inline-flex;align-items:center;justify-content:center;background:#d9c08a;border-radius:8px;color:#7a4a1e;font-weight:700}
 .uso{color:#5a4632;margin:4px 0 10px}
-.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px dashed #c9a86a;padding:5px 0;text-align:left}
+.kv{display:grid;grid-template-columns:minmax(96px,42%) 1fr;gap:12px;align-items:baseline;border-top:1px dashed #c9a86a;padding:5px 0;text-align:left}
+.kv.solo{display:block}
 .kv.solo b{max-width:100%;text-align:left;font-weight:500}
+.kv.larga{display:block}
+.kv.larga span{display:block;margin-bottom:2px}
+.kv.larga b{display:block}
+.bioma-img{width:100%;height:190px;object-fit:cover;border:2px solid #b98a4a;border-radius:10px;image-rendering:pixelated}
+.zombi-img{height:140px;max-width:100%;object-fit:contain;image-rendering:pixelated}
 .card h4.sub{text-align:left;margin:12px 0 2px;font-size:16px;color:#7a4a1e}
 .card .nota{text-align:left}
 .uso-lista{text-align:left;margin:4px 0 10px;padding-left:18px;color:#5a4632}
 .uso-lista li{margin:2px 0}
-.kv span{color:#7a5a34;flex:0 0 auto}.kv b{text-align:right;font-weight:600;max-width:68%}.kv .kv{border:none;padding:2px 0}.kv .kv b{max-width:62%}
+.kv span{color:#7a5a34;min-width:0;overflow-wrap:break-word}.kv b{text-align:left;font-weight:600;min-width:0;overflow-wrap:break-word}.kv .kv{border:none;padding:2px 0}
 .nota{font-size:15px;color:#7a4a1e} .sin{color:#8a6a44}
 table{width:100%;border-collapse:collapse;background:#f8eed2}th,td{border:1px solid #b98a4a;padding:7px 10px;text-align:left}th{background:#54341d;color:#efe0bd}
 ul{margin:6px 0}footer{text-align:center;color:#d9c08a;padding:24px;font-size:15px}
@@ -271,7 +297,8 @@ ul{margin:6px 0}footer{text-align:center;color:#d9c08a;padding:24px;font-size:15
 .cats a:hover{background:#c9a227;color:#2b1d12}
 .sec.oleadas .kv{display:grid;grid-template-columns:minmax(120px,42%) 1fr;gap:12px;align-items:baseline}
 .sec.oleadas .kv span{flex:none}
-.sec.oleadas .kv b{max-width:none;text-align:left;overflow-wrap:normal}
+.sec.oleadas .kv b{max-width:none;text-align:left;overflow-wrap:break-word}
+.sec.oleadas .kv.larga{display:block}
 .sec.oleadas .card{text-align:left}
 .sec.oleadas .card .ic{display:block;margin:0 auto}
 .sec.oleadas .card h4{text-align:center}
