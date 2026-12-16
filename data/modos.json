@@ -186,10 +186,10 @@
       "primera_vez": "Obligatorio entre el día 5 y el 9 (día sorteado al empezar y hora diurna 08:00-16:59); si no se dan las condiciones, queda pendiente y cae en la primera oportunidad diurna válida.",
       "segunda_vez": "Solo desde el día 30: sorteo diario a las 12:00 con 3% exacto.",
       "tercera_vez": "Solo desde el día 40: sorteo diario a las 12:00 con 0,5%. Después de la tercera, nunca más.",
-      "condiciones": "Solo de día (07:00-18:59), en superficie (no cueva/búnker), con el jugador en jungla o pradera, nunca en la base ni cerca de exteriores (búnker, ruinas, edificios), nunca encima del jugador.",
+      "condiciones": "Solo en supervivencia, nunca en oleadas. Solo de día (07:00-18:59), en superficie (no cueva/búnker), con el jugador en jungla o pradera, nunca en la base ni cerca de exteriores (búnker, ruinas, edificios), nunca encima del jugador.",
       "impacto": "La roca mide 5-10 tiles, vuela 2 s con estela de fuego, deja cráter y la roca queda en el mundo (impisable, hay que rodearla; se guarda y se carga). Mata a los zombis cercanos (radio = radio de la roca + 130 px). Al jugador la caída directa nunca le daña; la onda cercana hace máximo 25 decreciente con la distancia y nunca le baja de 1 de salud.",
       "conteo": "El conteo y el estado se guardan en la partida; partida nueva reinicia. Forzarlo con modo DIOS (15) no gasta el conteo.",
-      "nota_modo": "El motor de eventos no comprueba el modo de juego y el 'día' en oleadas es el número de oleada: en el código vivo el meteorito no está bloqueado en oleadas (ver huecos).",
+      "nota_modo": "Exclusivo de supervivencia: el motor de eventos comprueba el modo (gameMode) y en oleadas ni sortea ni ejecuta el meteorito; tampoco se puede forzar con DIOS 15 en oleadas.",
       "fuente": "src/js/random_events.js:RANDOM_EVENTS[meteorito]/meteorImpact/meteorSpotNatural; src/js/save.js (eventosAleatorios/meteoritos)"
     }
   },
@@ -315,8 +315,6 @@
     }
   },
   "huecos_y_discrepancias": [
-    "Radiación por dificultad: comentario y botín prometen valores por dificultad, pero el código compara el objeto DIFF con texto y siempre aplica NORMAL (subida +1,6/s, bajada 18 h, daño 0,36/s; anti-rads 11%/8%). Ver bloque radiacion.",
-    "Meteorito en oleadas: random_events.js no comprueba gameMode y wxDayIndex devuelve el número de oleada como 'día'; en el código vivo podría caer en oleadas (día=oleada 5-9, de día, en pradera/jungla). No verificado jugando; no publicar que es exclusivo de supervivencia.",
     "Fabricación en oleadas: la pestaña CRAFTING no está bloqueada por modo en el JS revisado; solo construir/colocar mesa exige supervivencia. Falta prueba en el juego vivo antes de afirmar que no hay fabricación en oleadas.",
     "Hambre baja: no se encontró daño ni penalización por hambre en 1 en los archivos revisados; si existe en otro sistema (p. ej. sueño), no consta aquí.",
     "Arranques de carrera: el descuento de -5 de hambre cae literalmente en el arranque siguiente al décimo (contador >=10 antes de sumar), no exactamente en el décimo.",
