@@ -1,18 +1,17 @@
 {
  "meta": {
-  "fuente": "~/workspace/piloto_subterraneo_2026-12-05/src/js/ (data.js WP/SHOP, ui/inventory-ui.js hbItem/INV_IDS/RECIPES, respawn.js RESPAWN_MIN; horno SMELT y cuerpo a cuerpo MELEE_* en game.js)",
-  "extraido": "2026-12-15",
+  "fuente": "copia de pruebas ~/workspace/the-last-wave-pruebas/juego/ (cocina.js, ingredientes.js, ui/inventory-ui.js, respawn.js) y Excel ITEMS_INVENTARIO_THE_LAST_WAVE.xlsx (156 ítems)",
+  "extraido": "2026-12-18",
   "notas": [
-   "uso = descripción tal cual del juego (hbItem/SHOP); en frutas es la de supervivencia (Hambre/Salud), en oleadas la fruta cura solo salud con su valor principal.",
-   "donde: receta con station mesa = mesa de trabajo; receta sin estación = fabricación normal; barras = horno; objetos de SHOP sin receta = tienda oleadas; el resto = sin receta (se consiguen explorando, minando, talando, en cofres, etc.).",
-   "El puño (fist) no está en INV_IDS; va en cuerpoACuerpo. La munición genérica de tienda (ammo) no es un objeto de inventario: da +2 cargadores del arma actual."
+   "uso = descripción tal cual del Excel / del juego.",
+   "156 ítems: 118 anteriores + cocina, 17 ingredientes/hongos y 20 platos."
   ]
  },
  "items": [
   {
    "id": "pistol",
    "nombre": "PISTOLA",
-   "uso": "Daño 34 · Cargador 12",
+   "uso": "Daño 34 · Cargador 12\nUna mano",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -20,7 +19,7 @@
   {
    "id": "esc",
    "nombre": "ESCOPETA",
-   "uso": "Daño 55 · Cargador 6",
+   "uso": "Daño 55 · Cargador 6\nDos manos",
    "receta": null,
    "donde": "tienda oleadas",
    "salida": null,
@@ -29,7 +28,7 @@
   {
    "id": "smg",
    "nombre": "SUBFUSIL",
-   "uso": "Daño 18 · Cargador 30",
+   "uso": "Daño 18 · Cargador 30\nDos manos",
    "receta": null,
    "donde": "tienda oleadas",
    "salida": null,
@@ -38,7 +37,7 @@
   {
    "id": "rif",
    "nombre": "RIFLE",
-   "uso": "Daño 70 · Cargador 8",
+   "uso": "Daño 70 · Cargador 8\nDos manos",
    "receta": null,
    "donde": "tienda oleadas",
    "salida": null,
@@ -47,7 +46,7 @@
   {
    "id": "med",
    "nombre": "VENDA",
-   "uso": "Cura 30% de vida",
+   "uso": "Cura el 30% de vida",
    "receta": null,
    "donde": "tienda oleadas",
    "salida": null,
@@ -65,7 +64,7 @@
   {
    "id": "coffee",
    "nombre": "TERMO DE CAFÉ",
-   "uso": "Rellena la estamina al instante",
+   "uso": "Rellena la resistencia al instante",
    "receta": null,
    "donde": "tienda oleadas",
    "salida": null,
@@ -74,7 +73,7 @@
   {
    "id": "lamp",
    "nombre": "LINTERNA",
-   "uso": "Alumbra más de noche y en la cueva",
+   "uso": "Ilumina el entorno. Equípala en alguna mano.",
    "receta": null,
    "donde": "tienda oleadas",
    "salida": null,
@@ -109,7 +108,7 @@
   {
    "id": "log",
    "nombre": "TRONCO",
-   "uso": "Madera de un árbol talado",
+   "uso": "Madera de un árbol talado.",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -205,7 +204,7 @@
   {
    "id": "cuchilloPiedra",
    "nombre": "CUCHILLO DE PIEDRA",
-   "uso": "Cuerpo a cuerpo · Daño 14",
+   "uso": "Cuerpo a cuerpo · Daño 14\nUna mano",
    "receta": [
     {
      "id": "piedra",
@@ -256,7 +255,7 @@
   {
    "id": "puerta",
    "nombre": "PUERTA DE MADERA",
-   "uso": "Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
+   "uso": "Colócala en una baldosa vacía o sobre una valla",
    "receta": [
     {
      "id": "tablon",
@@ -269,7 +268,7 @@
   {
    "id": "muro",
    "nombre": "MURO DE MADERA",
-   "uso": "Muro fabricado · Martillo equipado y clic en su ranura para colocarlo",
+   "uso": "Muro poco resistente. Colócalo en tu base.",
    "receta": [
     {
      "id": "tablon",
@@ -333,7 +332,8 @@
    "uso": "De las palmeras · Hambre +14 · Salud +4",
    "receta": null,
    "donde": "sin receta",
-   "salida": null
+   "salida": null,
+   "nota": "Palmera: al sacudirla caen cocos. Vuelve en 1 día (1440; en Fácil, 2 días = 2880). También es ingrediente de cocina."
   },
   {
    "id": "platano",
@@ -459,7 +459,7 @@
   {
    "id": "yesca",
    "nombre": "YESCA",
-   "uso": "Material de fabricación",
+   "uso": "Material para fabricar antorchas",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -496,7 +496,7 @@
   {
    "id": "carbon",
    "nombre": "CARBÓN",
-   "uso": "Combustible · Mina de carbón",
+   "uso": "Combustible para producir lingotes.",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -512,7 +512,7 @@
   {
    "id": "menaAcero",
    "nombre": "MENA DE ACERO",
-   "uso": "Material de fabricación · Mina de acero",
+   "uso": "Material de fabricación",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -520,7 +520,7 @@
   {
    "id": "menaOro",
    "nombre": "MENA DE ORO",
-   "uso": "Material valioso · Mina de oro",
+   "uso": "Material valioso",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -528,7 +528,7 @@
   {
    "id": "cristalCuarzo",
    "nombre": "CRISTAL DE CUARZO",
-   "uso": "Cristal raro · Mina de cristal",
+   "uso": "Cristal raro",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -536,7 +536,7 @@
   {
    "id": "obsidiana",
    "nombre": "OBSIDIÁNA",
-   "uso": "Roca negra épica · Mina de obsidiana",
+   "uso": "Roca negra muy rara",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -544,7 +544,7 @@
   {
    "id": "diamante",
    "nombre": "DIAMANTE",
-   "uso": "Gema legendaria · Muy raro en la mina de obsidiana",
+   "uso": "Gema legendaria",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -658,7 +658,7 @@
   {
    "id": "cama",
    "nombre": "CAMA",
-   "uso": "Para descansar · Clic en la barra para colocarla · Ocupa 2 tiles",
+   "uso": "Para descansar y pasar el tiempo.",
    "receta": [
     {
      "id": "tela",
@@ -707,7 +707,7 @@
   {
    "id": "trapo",
    "nombre": "TRAPO",
-   "uso": "Permite limpiar superficies y paredes",
+   "uso": "Permite remover y limpiar sangre o desperdicios.",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -715,7 +715,7 @@
   {
    "id": "trapo_sucio",
    "nombre": "TRAPO SUCIO",
-   "uso": "Trapo sucio, debes lavarlo",
+   "uso": "Debes lavarlo para poder volver a usarlo.",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -749,7 +749,7 @@
   {
    "id": "mesaTrabajo",
    "nombre": "MESA DE TRABAJO",
-   "uso": "Mesa de trabajo básica · Clic en la barra para colocarla · Ocupa 2 tiles · E junto a ella para fabricar",
+   "uso": "Mesa de trabajo básica · Clic en la barra para colocarla en tu base.",
    "receta": [
     {
      "id": "tablon",
@@ -793,7 +793,7 @@
   {
    "id": "muroLadrillo",
    "nombre": "MURO DE LADRILLO",
-   "uso": "Vida 450 · Resiste mejor el ácido del escupidor · Martillo equipado y clic en su ranura para colocarlo",
+   "uso": "Vida 450 · Resiste mejor que el muro de piedra",
    "receta": [
     {
      "id": "ladrillo",
@@ -810,7 +810,7 @@
   {
    "id": "muroHierro",
    "nombre": "MURO REFORZADO DE HIERRO",
-   "uso": "Vida 700 · Los zombis normales casi no lo bajan · Martillo equipado y clic en su ranura para colocarlo",
+   "uso": "Vida 700 · Resiste mejor que el muro de ladrillo",
    "receta": [
     {
      "id": "piedra",
@@ -831,7 +831,7 @@
   {
    "id": "puertaPiedra",
    "nombre": "PUERTA DE PIEDRA",
-   "uso": "Vida 260 · Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
+   "uso": "Vida 260 · Colócala en una baldosa vacía o sobre una valla",
    "receta": [
     {
      "id": "piedra",
@@ -848,7 +848,7 @@
   {
    "id": "puertaLadrillo",
    "nombre": "PUERTA DE LADRILLO",
-   "uso": "Vida 380 · Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
+   "uso": "Vida 380 · Colócala en una baldosa vacía o sobre una valla",
    "receta": [
     {
      "id": "ladrillo",
@@ -869,7 +869,7 @@
   {
    "id": "puertaHierro",
    "nombre": "PUERTA DE HIERRO",
-   "uso": "Vida 600 · Colócala en una baldosa vacía o sobre una valla · E o clic para abrir y cerrar",
+   "uso": "Vida 600 · Colócala en una baldosa vacía o sobre una valla",
    "receta": [
     {
      "id": "menaHierro",
@@ -886,7 +886,7 @@
   {
    "id": "granada",
    "nombre": "GRANADA VERDE",
-   "uso": "Equípala en una mano · Clic para apuntar con la parábola y clic en el suelo para tirarla · Explota a los 1,5 s · Aléjate: también te daña si estás pegado",
+   "uso": "Equípala en una mano · Clic para apuntar y luego disparar.",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -894,7 +894,7 @@
   {
    "id": "key",
    "nombre": "LLAVE DE COBRE",
-   "uso": "Abre cofres de madera cerrados de las cuevas · Se gasta al abrir",
+   "uso": "Abre cofres de madera cerrados de las cuevas",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -902,7 +902,7 @@
   {
    "id": "dinamita",
    "nombre": "DINAMITA",
-   "uso": "Equípala en una mano y clic en el suelo para colocarla · Enciende la mecha con E o clic sobre ella, con antorcha o mechero en el inventario · Explota a los 5 s · Radio casi doble que la granada",
+   "uso": "Equípala en una mano y clic en el suelo para colocarla · Enciende la mecha con E.",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -910,7 +910,7 @@
   {
    "id": "mechero",
    "nombre": "MECHERO",
-   "uso": "Encender fuentes o iluminar entorno.<br>Clic en su ranura en mano para encenderlo o apagarlo",
+   "uso": "Encender fuentes o iluminar entorno.\nClic en su ranura en mano para encenderlo o apagarlo",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -918,7 +918,7 @@
   {
    "id": "llaveBunker",
    "nombre": "LLAVE DE LA CERCA",
-   "uso": "Abre la puerta de metal de la cerca norte del búnker · Se gasta al abrir",
+   "uso": "Abre la puerta de metal de la cerca al norte del búnker militar.",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -926,7 +926,7 @@
   {
    "id": "tarjetaAcceso",
    "nombre": "TARJETA DE ACCESO",
-   "uso": "Abre la armería del búnker",
+   "uso": "Abre la armería del búnker militar.",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -934,7 +934,7 @@
   {
    "id": "machete",
    "nombre": "MACHETE",
-   "uso": "Cuerpo a cuerpo · Daño 30 · Puede mutilar",
+   "uso": "Cuerpo a cuerpo · Daño 30 · Puede mutilar\nUna mano",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -942,7 +942,7 @@
   {
    "id": "bate",
    "nombre": "BATE DE BÉISBOL",
-   "uso": "Cuerpo a cuerpo · Daño 22",
+   "uso": "Cuerpo a cuerpo · Daño 22\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -950,7 +950,7 @@
   {
    "id": "hachaCombate",
    "nombre": "HACHA DE COMBATE",
-   "uso": "Cuerpo a cuerpo · Daño 38",
+   "uso": "Cuerpo a cuerpo · Daño 38\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -958,7 +958,7 @@
   {
    "id": "katana",
    "nombre": "KATANA",
-   "uso": "Cuerpo a cuerpo · Daño 34 · Puede mutilar",
+   "uso": "Cuerpo a cuerpo · Daño 34 · Puede mutilar\nUna mano",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -966,7 +966,7 @@
   {
    "id": "cuchilloCaza",
    "nombre": "CUCHILLO DE CAZA",
-   "uso": "Cuerpo a cuerpo · Daño 26",
+   "uso": "Cuerpo a cuerpo · Daño 26\nUna mano",
    "receta": [
     {
      "id": "barraHierro",
@@ -983,7 +983,7 @@
   {
    "id": "revolver",
    "nombre": "REVÓLVER",
-   "uso": "Daño 45 · Cargador 6",
+   "uso": "Daño 45 · Cargador 6\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -991,7 +991,7 @@
   {
    "id": "fusilCaza",
    "nombre": "FUSIL DE CAZA",
-   "uso": "Daño 85 · Cargador 5",
+   "uso": "Daño 85 · Cargador 5\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -999,7 +999,7 @@
   {
    "id": "ametralladora",
    "nombre": "AMETRALLADORA LIGERA",
-   "uso": "Daño 22 · Cargador 60",
+   "uso": "Daño 22 · Cargador 60\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -1007,7 +1007,7 @@
   {
    "id": "bengalas",
    "nombre": "PISTOLA DE BENGALAS",
-   "uso": "Daño 25 · Cargador 1",
+   "uso": "Daño 25 · Cargador 1\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -1015,7 +1015,7 @@
   {
    "id": "recortada",
    "nombre": "ESCOPETA RECORTADA",
-   "uso": "Daño 42 · Cargador 2",
+   "uso": "Daño 42 · Cargador 2\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -1023,7 +1023,7 @@
   {
    "id": "lanzallamas",
    "nombre": "LANZALLAMAS",
-   "uso": "Daño 12 · Depósito 100 · Combustible",
+   "uso": "Daño 12 · Depósito 100 · Combustible\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -1031,7 +1031,7 @@
   {
    "id": "lanzacohetes",
    "nombre": "LANZACOHETES",
-   "uso": "Daño 300 · Cargador 1",
+   "uso": "Daño 300 · Cargador 1\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -1039,7 +1039,7 @@
   {
    "id": "ballesta",
    "nombre": "BALLESTA",
-   "uso": "Daño 60 · Cargador 5",
+   "uso": "Daño 60 · Cargador 5\nDos manos",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -1071,7 +1071,7 @@
   {
    "id": "bengala",
    "nombre": "BENGALAS",
-   "uso": "Munición para la pistola de bengalas · Prende fuego al impactar",
+   "uso": "Munición para la pistola de bengalas",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -1103,7 +1103,7 @@
   {
    "id": "flechas",
    "nombre": "VIROTES DE BALLESTA",
-   "uso": "Virotes para la ballesta · Se encuentran en bolsa de 10 o 20",
+   "uso": "Virotes para la ballesta",
    "receta": null,
    "donde": "sin receta",
    "salida": null
@@ -1111,7 +1111,7 @@
   {
    "id": "fogata",
    "nombre": "FOGATA PREFABRICADA",
-   "uso": "Cocina o ilumina el entorno",
+   "uso": "Cocina alimentos o ilumina el entorno",
    "receta": [
     {
      "id": "log",
@@ -1167,7 +1167,7 @@
   {
    "id": "hachaHierro",
    "nombre": "HACHA DE HIERRO",
-   "uso": "Tala árboles y normal en combate",
+   "uso": "Tala árboles. Buena en combate.",
    "receta": [
     {
      "id": "barraHierro",
@@ -1184,7 +1184,7 @@
   {
    "id": "hachaAcero",
    "nombre": "HACHA DE ACERO",
-   "uso": "Tala árboles y eficaz en combate",
+   "uso": "Tala árboles y muy eficaz en combate.",
    "receta": [
     {
      "id": "barraAcero",
@@ -1201,7 +1201,7 @@
   {
    "id": "hornoPiedra",
    "nombre": "HORNO DE PIEDRA",
-   "uso": "Funde minerales · Clic en la barra para colocarlo · Ocupa 2 tiles · E junto a él para fundir",
+   "uso": "Funde minerales de todo tipo. Requiere carbón.",
    "receta": [
     {
      "id": "piedra",
@@ -1222,7 +1222,7 @@
   {
    "id": "banderaBase",
    "nombre": "BANDERA DE BASE",
-   "uso": "Permite establecer un punto de referencia para tu base",
+   "uso": "Permite establecer un punto de referencia para tu base.",
    "receta": [
     {
      "id": "paloMadera",
@@ -1239,7 +1239,7 @@
   {
    "id": "caja",
    "nombre": "CAJA",
-   "uso": "Guarda objetos · 3×3 ranuras · Clic en la barra para colocarla · E junto a ella para abrirla",
+   "uso": "Guarda tus objetos · 3×3 ranuras",
    "receta": [
     {
      "id": "tablon",
@@ -1252,7 +1252,7 @@
   {
    "id": "cofre",
    "nombre": "COFRE",
-   "uso": "Guarda objetos · 4×4 ranuras · Clic en la barra para colocarlo · E junto a él para abrirlo",
+   "uso": "Guarda tus objetos · 4×4 ranuras",
    "receta": [
     {
      "id": "barraCobre",
@@ -1359,6 +1359,545 @@
    "donde": "sin receta",
    "salida": null,
    "nota": "Botín de ruinas según dificultad: caja fuerte 16% Fácil, 11% Normal, 7% Difícil; maletín 12% Fácil, 8% Normal, 5% Difícil."
+  },
+  {
+   "id": "cocina",
+   "nombre": "COCINA",
+   "uso": "Cocina todo tipo de alimentos.",
+   "receta": [
+    {
+     "id": "barraAcero",
+     "cantidad": 10
+    },
+    {
+     "id": "barraHierro",
+     "cantidad": 8
+    },
+    {
+     "id": "tablon",
+     "cantidad": 6
+    }
+   ],
+   "donde": "mesa de trabajo",
+   "salida": 1,
+   "nota": "Colocable de 2x1 en supervivencia. Con E junto a ella se abre la ventana de cocina: 20 platos, cantidad elegible y salida acumulada para recoger."
+  },
+  {
+   "id": "baya",
+   "nombre": "BAYA DEL BOSQUE",
+   "uso": "Deliciosa fruta del bosque. Hambre +6",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Arbusto de bayas del bosque: con E da 2-3 bayas. Vuelve en 1 día (1440 min de juego). Cruda: hambre +6."
+  },
+  {
+   "id": "hongo",
+   "nombre": "HONGO SILVESTRE",
+   "uso": "Se puede comer crudo o para cocinar",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo o cocinar."
+  },
+  {
+   "id": "hongoTronco",
+   "nombre": "HONGO DE TRONCO",
+   "uso": "Se puede comer crudo.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo."
+  },
+  {
+   "id": "hongoAzul",
+   "nombre": "HONGO AZUL DE SOMBRA",
+   "uso": "Se puede comer crudo.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo."
+  },
+  {
+   "id": "hongoCoral",
+   "nombre": "HONGO CORAL",
+   "uso": "Se puede comer crudo.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo."
+  },
+  {
+   "id": "hongoVelo",
+   "nombre": "HONGO DE VELO GRIS",
+   "uso": "Se puede comer crudo.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo."
+  },
+  {
+   "id": "lechuga",
+   "nombre": "LECHUGA",
+   "uso": "Ingrediente. Hambre +6 cruda",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Huerto: se cosecha con E (rebrota al día siguiente) y también sale en cajas de comida. Cruda: hambre +6."
+  },
+  {
+   "id": "tomate",
+   "nombre": "TOMATE",
+   "uso": "Ingrediente. Hambre +7 crudo",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Huerto: se cosecha con E (rebrota al día siguiente) y también sale en cajas de comida. Crudo: hambre +7."
+  },
+  {
+   "id": "zanahoria",
+   "nombre": "ZANAHORIA",
+   "uso": "Ingrediente. Hambre +8 cruda",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Huerto: se cosecha con E (rebrota al día siguiente) y también sale en cajas de comida. Cruda: hambre +8."
+  },
+  {
+   "id": "pescadoDulce",
+   "nombre": "PESCADO DE AGUA DULCE",
+   "uso": "Se puede cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Caja de pescados de la playa: con E salen 2-3 pescados mezclados (de mar y de agua dulce). La caja vuelve en 2 días (2880)."
+  },
+  {
+   "id": "pescadoMar",
+   "nombre": "PESCADO DE MAR",
+   "uso": "Se puede cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Caja de pescados de la playa: con E salen 2-3 pescados mezclados (de mar y de agua dulce). La caja vuelve en 2 días (2880)."
+  },
+  {
+   "id": "cangrejo",
+   "nombre": "CANGREJO",
+   "uso": "Ingrediente para cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Cangrejo muerto patas arriba en la playa (con E) o cangrejo vivo de la playa al matarlo. Vuelve en 1 día (1440)."
+  },
+  {
+   "id": "broteBambu",
+   "nombre": "BROTE DE BAMBÚ",
+   "uso": "Ingrediente para cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440)."
+  },
+  {
+   "id": "frutoCactus",
+   "nombre": "FRUTO DE CACTUS",
+   "uso": "Hambre +7",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Sacudiendo el cactus del desierto (2-3 golpes) caen 2 frutos. Vuelve en 1 día (1440). Crudo: hambre +7."
+  },
+  {
+   "id": "huevo",
+   "nombre": "HUEVO SILVESTRE",
+   "uso": "Ingrediente para cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Nido en árbol (pradera, bosque o jungla): al sacudirlo 3-5 veces el nido cae al suelo con 2-3 huevos (a veces vacío) y se recogen con E. Vuelve en 2 días (2880)."
+  },
+  {
+   "id": "ave",
+   "nombre": "CARNE DE AVE SILVESTRE",
+   "uso": "Ingrediente para cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Pradera, bosque y jungla: con E, 1 (la grande da 2). Vuelve en 1 día (1440)."
+  },
+  {
+   "id": "miel",
+   "nombre": "MIEL SILVESTRE",
+   "uso": "Ingrediente para cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Panal en árbol (bosque o jungla): al sacudirlo 3-5 veces caen 1-2 mieles. Vuelve en 2 días (2880). Cruda: hambre +8."
+  },
+  {
+   "id": "platanoAsado",
+   "nombre": "PLÁTANO ASADO DULCE",
+   "uso": "Hambre +18",
+   "receta": [
+    {
+     "id": "platano",
+     "cantidad": 2
+    },
+    {
+     "id": "miel",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "dulceCactus",
+   "nombre": "DULCE DE CACTUS Y MIEL",
+   "uso": "Hambre +15",
+   "receta": [
+    {
+     "id": "frutoCactus",
+     "cantidad": 2
+    },
+    {
+     "id": "miel",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "jugoBayas",
+   "nombre": "JUGO ESPESO DE BAYAS Y PLÁTANO",
+   "uso": "Hambre +16",
+   "receta": [
+    {
+     "id": "baya",
+     "cantidad": 2
+    },
+    {
+     "id": "platano",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "hongosSalteados",
+   "nombre": "HONGOS SALTEADOS CON BAMBÚ",
+   "uso": "Hambre +20",
+   "receta": [
+    {
+     "id": "hongo",
+     "cantidad": 2
+    },
+    {
+     "id": "broteBambu",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "ensaladaHuerto",
+   "nombre": "ENSALADA FRESCA DEL HUERTO",
+   "uso": "Hambre +22",
+   "receta": [
+    {
+     "id": "lechuga",
+     "cantidad": 1
+    },
+    {
+     "id": "tomate",
+     "cantidad": 1
+    },
+    {
+     "id": "zanahoria",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "ensaladaTropical",
+   "nombre": "ENSALADA TROPICAL",
+   "uso": "Hambre +21",
+   "receta": [
+    {
+     "id": "coco",
+     "cantidad": 1
+    },
+    {
+     "id": "platano",
+     "cantidad": 1
+    },
+    {
+     "id": "baya",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "sopaHongos",
+   "nombre": "SOPA CLARA DE HONGOS",
+   "uso": "Hambre +24",
+   "receta": [
+    {
+     "id": "hongo",
+     "cantidad": 2
+    },
+    {
+     "id": "zanahoria",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "sopaZanahoria",
+   "nombre": "SOPA DULCE DE ZANAHORIA",
+   "uso": "Hambre +19",
+   "receta": [
+    {
+     "id": "zanahoria",
+     "cantidad": 2
+    },
+    {
+     "id": "miel",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "tomateHuevo",
+   "nombre": "TOMATE ASADO CON HUEVO",
+   "uso": "Hambre +24",
+   "receta": [
+    {
+     "id": "tomate",
+     "cantidad": 2
+    },
+    {
+     "id": "huevo",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "huevosRevueltos",
+   "nombre": "HUEVOS REVUELTOS CON TOMATE",
+   "uso": "Hambre +26",
+   "receta": [
+    {
+     "id": "huevo",
+     "cantidad": 2
+    },
+    {
+     "id": "tomate",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "huevoLechuga",
+   "nombre": "HUEVO COCIDO CON LECHUGA",
+   "uso": "Hambre +23",
+   "receta": [
+    {
+     "id": "huevo",
+     "cantidad": 2
+    },
+    {
+     "id": "lechuga",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "brochetaPescado",
+   "nombre": "BROCHETA DE PESCADO DE AGUA DULCE",
+   "uso": "Hambre +30",
+   "receta": [
+    {
+     "id": "pescadoDulce",
+     "cantidad": 1
+    },
+    {
+     "id": "broteBambu",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "pescadoCoco",
+   "nombre": "PESCADO DE MAR AL COCO",
+   "uso": "Hambre +32",
+   "receta": [
+    {
+     "id": "pescadoMar",
+     "cantidad": 1
+    },
+    {
+     "id": "coco",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "cangrejoBrasa",
+   "nombre": "CANGREJO A LA BRASA CON HONGOS",
+   "uso": "Hambre +28",
+   "receta": [
+    {
+     "id": "cangrejo",
+     "cantidad": 2
+    },
+    {
+     "id": "hongo",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "pinchoPlaya",
+   "nombre": "PINCHO MIXTO DE LA PLAYA",
+   "uso": "Hambre +36",
+   "receta": [
+    {
+     "id": "cangrejo",
+     "cantidad": 1
+    },
+    {
+     "id": "pescadoMar",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "caldoLago",
+   "nombre": "CALDO DEL LAGO",
+   "uso": "Hambre +34",
+   "receta": [
+    {
+     "id": "pescadoDulce",
+     "cantidad": 1
+    },
+    {
+     "id": "zanahoria",
+     "cantidad": 1
+    },
+    {
+     "id": "lechuga",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "aveMiel",
+   "nombre": "AVE ASADA CON MIEL",
+   "uso": "Hambre +40",
+   "receta": [
+    {
+     "id": "ave",
+     "cantidad": 1
+    },
+    {
+     "id": "miel",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "guisoAve",
+   "nombre": "GUISO DE AVE DEL BOSQUE",
+   "uso": "Hambre +48",
+   "receta": [
+    {
+     "id": "ave",
+     "cantidad": 1
+    },
+    {
+     "id": "zanahoria",
+     "cantidad": 1
+    },
+    {
+     "id": "hongo",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "platoSuperviviente",
+   "nombre": "PLATO DEL SUPERVIVIENTE",
+   "uso": "Hambre +55",
+   "receta": [
+    {
+     "id": "ave",
+     "cantidad": 1
+    },
+    {
+     "id": "pescadoDulce",
+     "cantidad": 1
+    },
+    {
+     "id": "zanahoria",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
+  },
+  {
+   "id": "banquetePlaya",
+   "nombre": "BANQUETE DE LA PLAYA",
+   "uso": "Hambre +58",
+   "receta": [
+    {
+     "id": "ave",
+     "cantidad": 1
+    },
+    {
+     "id": "cangrejo",
+     "cantidad": 1
+    },
+    {
+     "id": "pescadoMar",
+     "cantidad": 1
+    }
+   ],
+   "donde": "cocina",
+   "salida": 1
   }
  ],
  "armas": [
@@ -2113,6 +2652,246 @@
       "minutos": 1440,
       "texto": "1 día"
      }
+    },
+    {
+     "recurso": "baya",
+     "nombre": "BAYA DEL BOSQUE (arbusto)",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "hongo",
+     "nombre": "HONGOS (los 5 tipos)",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "arbustoBaya",
+     "nombre": "ARBUSTO DE BAYAS",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "ave",
+     "nombre": "CARNE DE AVE SILVESTRE",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "broteBambu",
+     "nombre": "BROTE DE BAMBÚ",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "frutoCactus",
+     "nombre": "FRUTO DE CACTUS",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "cangrejoMuerto",
+     "nombre": "CANGREJO MUERTO",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "cangrejo",
+     "nombre": "CANGREJO VIVO",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "lechuga",
+     "nombre": "LECHUGA (huerto)",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "tomate",
+     "nombre": "TOMATE (huerto)",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "zanahoria",
+     "nombre": "ZANAHORIA (huerto)",
+     "facil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "normal": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     },
+     "dificil": {
+      "minutos": 1440,
+      "texto": "1 día (1440)"
+     }
+    },
+    {
+     "recurso": "cajaComida",
+     "nombre": "CAJA DE COMIDA",
+     "facil": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     },
+     "normal": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     },
+     "dificil": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     }
+    },
+    {
+     "recurso": "cajaPescados",
+     "nombre": "CAJA DE PESCADOS",
+     "facil": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     },
+     "normal": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     },
+     "dificil": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     }
+    },
+    {
+     "recurso": "miel",
+     "nombre": "MIEL SILVESTRE (panal)",
+     "facil": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     },
+     "normal": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     },
+     "dificil": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     }
+    },
+    {
+     "recurso": "huevo",
+     "nombre": "HUEVO SILVESTRE (nido)",
+     "facil": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     },
+     "normal": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     },
+     "dificil": {
+      "minutos": 2880,
+      "texto": "2 días (2880)"
+     }
     }
    ],
    "cueva": [
@@ -2379,10 +3158,236 @@
    ]
   },
   "nota_filas": [
+   "Unidad → minutos de juego: 12 h = 720 · 1 día = 1440 · 2 días = 2880 · 3 días = 4320 (1 día de juego = 18 minutos reales)",
    "El tiempo se fija → al recoger, agotar o talar, con la dificultad de ese momento",
+   "Ingredientes → casi todo vuelve en 1440 (1 día); cajas de comida/pescados, panal y nido vuelven en 2880 (2 días)",
    "Minas → solo vuelven si el jugador está a más de 320 px",
    "Montoncitos de superficie → solo vuelven si el jugador está a 460 px o más",
    "Árboles → solo vuelven si el jugador está a más de 900 px"
+  ]
+ },
+ "cocina": {
+  "recetas": [
+   {
+    "out": "platanoAsado",
+    "req": {
+     "platano": 2,
+     "miel": 1
+    }
+   },
+   {
+    "out": "dulceCactus",
+    "req": {
+     "frutoCactus": 2,
+     "miel": 1
+    }
+   },
+   {
+    "out": "jugoBayas",
+    "req": {
+     "baya": 2,
+     "platano": 1
+    }
+   },
+   {
+    "out": "hongosSalteados",
+    "req": {
+     "hongo": 2,
+     "broteBambu": 1
+    }
+   },
+   {
+    "out": "ensaladaHuerto",
+    "req": {
+     "lechuga": 1,
+     "tomate": 1,
+     "zanahoria": 1
+    }
+   },
+   {
+    "out": "ensaladaTropical",
+    "req": {
+     "coco": 1,
+     "platano": 1,
+     "baya": 1
+    }
+   },
+   {
+    "out": "sopaHongos",
+    "req": {
+     "hongo": 2,
+     "zanahoria": 1
+    }
+   },
+   {
+    "out": "sopaZanahoria",
+    "req": {
+     "zanahoria": 2,
+     "miel": 1
+    }
+   },
+   {
+    "out": "tomateHuevo",
+    "req": {
+     "tomate": 2,
+     "huevo": 1
+    }
+   },
+   {
+    "out": "huevosRevueltos",
+    "req": {
+     "huevo": 2,
+     "tomate": 1
+    }
+   },
+   {
+    "out": "huevoLechuga",
+    "req": {
+     "huevo": 2,
+     "lechuga": 1
+    }
+   },
+   {
+    "out": "brochetaPescado",
+    "req": {
+     "pescadoDulce": 1,
+     "broteBambu": 1
+    }
+   },
+   {
+    "out": "pescadoCoco",
+    "req": {
+     "pescadoMar": 1,
+     "coco": 1
+    }
+   },
+   {
+    "out": "cangrejoBrasa",
+    "req": {
+     "cangrejo": 2,
+     "hongo": 1
+    }
+   },
+   {
+    "out": "pinchoPlaya",
+    "req": {
+     "cangrejo": 1,
+     "pescadoMar": 1
+    }
+   },
+   {
+    "out": "caldoLago",
+    "req": {
+     "pescadoDulce": 1,
+     "zanahoria": 1,
+     "lechuga": 1
+    }
+   },
+   {
+    "out": "aveMiel",
+    "req": {
+     "ave": 1,
+     "miel": 1
+    }
+   },
+   {
+    "out": "guisoAve",
+    "req": {
+     "ave": 1,
+     "zanahoria": 1,
+     "hongo": 1
+    }
+   },
+   {
+    "out": "platoSuperviviente",
+    "req": {
+     "ave": 1,
+     "pescadoDulce": 1,
+     "zanahoria": 1
+    }
+   },
+   {
+    "out": "banquetePlaya",
+    "req": {
+     "ave": 1,
+     "cangrejo": 1,
+     "pescadoMar": 1
+    }
+   }
+  ],
+  "fuentes": [
+   {
+    "id": "baya",
+    "texto": "Arbusto de bayas del bosque: con E da 2-3 bayas. Vuelve en 1 día (1440 min de juego). Cruda: hambre +6."
+   },
+   {
+    "id": "hongo",
+    "texto": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo o cocinar."
+   },
+   {
+    "id": "hongoTronco",
+    "texto": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo."
+   },
+   {
+    "id": "hongoAzul",
+    "texto": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo."
+   },
+   {
+    "id": "hongoCoral",
+    "texto": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo."
+   },
+   {
+    "id": "hongoVelo",
+    "texto": "Pantano y jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440). Se puede comer crudo."
+   },
+   {
+    "id": "lechuga",
+    "texto": "Huerto: se cosecha con E (rebrota al día siguiente) y también sale en cajas de comida. Cruda: hambre +6."
+   },
+   {
+    "id": "tomate",
+    "texto": "Huerto: se cosecha con E (rebrota al día siguiente) y también sale en cajas de comida. Crudo: hambre +7."
+   },
+   {
+    "id": "zanahoria",
+    "texto": "Huerto: se cosecha con E (rebrota al día siguiente) y también sale en cajas de comida. Cruda: hambre +8."
+   },
+   {
+    "id": "pescadoDulce",
+    "texto": "Caja de pescados de la playa: con E salen 2-3 pescados mezclados (de mar y de agua dulce). La caja vuelve en 2 días (2880)."
+   },
+   {
+    "id": "pescadoMar",
+    "texto": "Caja de pescados de la playa: con E salen 2-3 pescados mezclados (de mar y de agua dulce). La caja vuelve en 2 días (2880)."
+   },
+   {
+    "id": "cangrejo",
+    "texto": "Cangrejo muerto patas arriba en la playa (con E) o cangrejo vivo de la playa al matarlo. Vuelve en 1 día (1440)."
+   },
+   {
+    "id": "broteBambu",
+    "texto": "Jungla: con E, 1 (el grande da 2). Vuelve en 1 día (1440)."
+   },
+   {
+    "id": "frutoCactus",
+    "texto": "Sacudiendo el cactus del desierto (2-3 golpes) caen 2 frutos. Vuelve en 1 día (1440). Crudo: hambre +7."
+   },
+   {
+    "id": "huevo",
+    "texto": "Nido en árbol (pradera, bosque o jungla): al sacudirlo 3-5 veces el nido cae al suelo con 2-3 huevos (a veces vacío) y se recogen con E. Vuelve en 2 días (2880)."
+   },
+   {
+    "id": "ave",
+    "texto": "Pradera, bosque y jungla: con E, 1 (la grande da 2). Vuelve en 1 día (1440)."
+   },
+   {
+    "id": "miel",
+    "texto": "Panal en árbol (bosque o jungla): al sacudirlo 3-5 veces caen 1-2 mieles. Vuelve en 2 días (2880). Cruda: hambre +8."
+   },
+   {
+    "id": "coco",
+    "texto": "Palmera: al sacudirla caen cocos. Vuelve en 1 día (1440; en Fácil, 2 días = 2880). También es ingrediente de cocina."
+   }
   ]
  }
 }

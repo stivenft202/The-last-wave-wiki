@@ -4,7 +4,8 @@
    "descripcion": {
     "Aspecto": "Hierba verde clara y abierta, flores, arbustos y árboles frondosos (roble y álamo) sin bloquear el paso",
     "Aquí están": "Ruinas de piedra pequeñas, la mina garantizada de cobre y plata y, normalmente, el búnker militar",
-    "nota": "Es el bioma de fondo de la isla."
+    "nota": "Es el bioma de fondo de la isla.",
+    "Tierrita": "Manchitas de tierra café irregular sobre el césped, con bordes curvos que se funden con la hierba (solo pintura: no bloquea el paso ni sale en el minimapa). Su reparto depende de la semilla."
    },
    "fuente": "world.js:312-316, world.js:2266-2268, world.js:2357-2380, world.js:2505-2525",
    "id": 0,
@@ -19,7 +20,9 @@
     "Palos de madera junto a los árboles",
     "Fruta de los frutales (manzana, pera, naranja, limón, mango, cereza y la rara fruta lunar)",
     "Mármol",
-    "Arcilla solo junto a río o lago"
+    "Arcilla solo junto a río o lago",
+    "Nidos en árboles (huevos al sacudirlos)",
+    "Carne de ave silvestre"
    ]
   },
   {
@@ -38,7 +41,8 @@
     "Arena (en grupitos)",
     "Yesca en el borde",
     "Piedra escasa",
-    "Rocas"
+    "Rocas",
+    "Fruto de cactus (sacudiendo el cactus caen 2)"
    ]
   },
   {
@@ -61,14 +65,20 @@
     "Piedra (más abundante)",
     "Fibra",
     "Yesca",
-    "Palos de madera"
+    "Palos de madera",
+    "Hongos (5 tipos, en jungla y pantano)",
+    "Brote de bambú",
+    "Cajas de comida",
+    "Panales (miel) y nidos (huevos) en árboles",
+    "Carne de ave silvestre"
    ]
   },
   {
    "descripcion": {
     "Dónde": "Dos masas: norte y centro-sur",
     "Aspecto": "Roble, pino y abedul separados, huecos caminables amplios, hierba profunda y hojarasca",
-    "nota": "La antigua zona de la ciudad es hoy bosque norte."
+    "nota": "La antigua zona de la ciudad es hoy bosque norte.",
+    "Tierrita": "También tiene tierrita: manchitas de tierra café irregular sobre la hierba, como en la pradera (solo pintura, según la semilla)."
    },
    "fuente": "world.js:316, world.js:2227-2236, world.js:2376-2390, world.js:1397",
    "id": 4,
@@ -83,7 +93,11 @@
     "Palos de madera",
     "Piedra",
     "Mármol",
-    "Ruinas de piedra pequeñas"
+    "Ruinas de piedra pequeñas",
+    "Arbustos de bayas (2-3 bayas con E)",
+    "Panales en árboles (miel al sacudirlos)",
+    "Nidos en árboles (huevos)",
+    "Carne de ave silvestre"
    ]
   },
   {
@@ -104,7 +118,8 @@
     "Arcilla (en el suelo del pantano y orillas)",
     "Fibra",
     "Cereza (jacarandá) y demás fruta de frutales",
-    "Palos de madera"
+    "Palos de madera",
+    "Hongos (5 tipos, en pantano y jungla)"
    ]
   },
   {
@@ -125,10 +140,11 @@
    "recursos": [
     "Costales de cemento → 7 en la zona principal",
     "Bolsas de ladrillos → 7",
-    "Canecas → 6 (dinero, botiquín, balas, piedra o granada)",
-    "Cajas fuertes → máximo 2, clave de 4 dígitos: arma con su munición, dinero, granadas, curación y a veces dinamita, mechero o anti-rads",
-    "Maletines → 4 (granadas, dinero y curación, sin armas)",
-    "Notas en el suelo → ID y clave de una caja fuerte"
+    "Canecas → 6 (botiquín, balas, piedra o granada; dinero solo en oleadas)",
+    "Cajas fuertes → máximo 2, clave de 4 dígitos: arma con su munición, granadas, curación y a veces dinamita, mechero o anti-rads (dinero solo en oleadas)",
+    "Maletines → 4 (granadas y curación, sin armas; dinero solo en oleadas)",
+    "Notas en el suelo → ID y clave de una caja fuerte",
+    "Cajas de comida (lechuga, tomate y zanahoria al azar; vuelven en 2 días)"
    ]
   },
   {
@@ -162,7 +178,7 @@
     "Aspecto": "Banda de arena que rodea la isla, de ancho variable",
     "Inicio": "En supervivencia siempre se empieza en la playa sur",
     "Puntos de interés": "Palmeras, un faro en la costa y un naufragio de 3 cascos con cajas del tesoro",
-    "nota": "Cangrejos decorativos que no hacen daño."
+    "nota": "Cangrejos vivos que caminan por la arena: si te pegan quitan 3 de salud cada 1,4 s; tienen 40 de vida y al matarlos sueltan el cangrejo para cocinar."
    },
    "fuente": "world.js:2274-2275, world.js:2291-2325, world.js:2369-2378, game.js:330",
    "id": "playa",
@@ -175,7 +191,10 @@
     "Arena (en grupitos)",
     "Coco (palmera)",
     "Cajas del tesoro junto al naufragio (2, se reponen cada oleada)",
-    "Piedra en la hierba pegada a la playa (nunca en la arena)"
+    "Piedra en la hierba pegada a la playa (nunca en la arena)",
+    "Cajas de pescados (2-3 pescados de mar y de agua dulce con E; vuelven en 2 días)",
+    "Cangrejos muertos patas arriba (con E) y cangrejos vivos",
+    "Coco de las palmeras"
    ]
   }
  ],
@@ -198,7 +217,7 @@
     "donde": "Caja militar del almacén"
    },
    {
-    "contenido": "Venda x1, balas de pistola x12 y dinero x30",
+    "contenido": "Venda x1 y balas de pistola x12 (el dinero x30 solo sale en oleadas; en supervivencia no hay dinero)",
     "donde": "Caja militar de la entrada"
    },
    {
@@ -285,9 +304,9 @@
   "cofres": {
    "botin": {
     "Ranuras": "9, con cantidad al azar (a veces vacío; lo normal 2-5 objetos)",
-    "Comunes": "Piedra, carbón, yesca, mena de cobre, antorcha, dinero",
-    "Normales": "Mena de hierro y plata, cristal, picos y hacha de piedra o cobre, munición, dinero",
-    "Raros": "Mena de oro, obsidiana, picos mejores, linterna, revólver, machete, ballesta, fusil de caza, katana, diamante, dinero",
+    "Comunes": "Piedra, carbón, yesca, mena de cobre, antorcha (dinero solo en oleadas)",
+    "Normales": "Mena de hierro y plata, cristal, picos y hacha de piedra o cobre, munición (dinero solo en oleadas)",
+    "Raros": "Mena de oro, obsidiana, picos mejores, linterna, revólver, machete, ballesta, fusil de caza, katana, diamante (dinero solo en oleadas)",
     "Curación": "Cada cofre la sortea: 70% Fácil, 50% Normal, 25% Difícil (venda o botiquín)",
     "nota": "Las cuevas grandes y los cofres azules/morados suben la probabilidad del rango raro. Una vez generado, el contenido no se vuelve a llenar."
    },
@@ -506,12 +525,13 @@
    },
    "comportamiento_especial": "Persigue al jugador separándose de los demás zombis; en supervivencia rodea muros siguiendo el campo de flujo y golpea muros y puertas si no logra acercarse en 2,5 s. Es el único tipo que aparece dentro de cuevas y del búnker. Tiene 6 variantes visuales.",
    "danio": "12 de contacto (golpe cada 0,9 s)",
-   "dinero_oleadas": 10,
+   "dinero_oleadas": "$10 (solo en oleadas)",
    "fuente": "data.js:3-4, update.js:495-525, game.js:461, game.js:497-504, world.js:4926",
    "nombre": "Zombi normal",
    "tipo": 0,
    "velocidad": "30-46 px/s",
-   "vida": 60
+   "vida": 60,
+   "aspectos": "6 aspectos: camisa turquesa, camisa roja rota, overol de jean, camiseta amarilla con gorra, chaqueta café y camisa a cuadros."
   },
   {
    "aparicion": {
@@ -520,12 +540,13 @@
    },
    "comportamiento_especial": "El más rápido. Cuando está a 25-130 px del jugador, embiste: durante 0,4 s corre al 190% de su velocidad, con recarga de 2,2 s entre embestidas.",
    "danio": "22 de contacto (golpe cada 0,6 s)",
-   "dinero_oleadas": 20,
+   "dinero_oleadas": "$20 (solo en oleadas)",
    "fuente": "data.js:3-4, update.js:495, game.js:461, game.js:497-504",
    "nombre": "Corredor",
    "tipo": 1,
    "velocidad": "95-120 px/s",
-   "vida": 35
+   "vida": 35,
+   "aspectos": "3 aspectos: atlético rojo con vendas, camiseta negra con franja roja y cresta, y chaqueta deportiva azul con gorra."
   },
   {
    "aparicion": {
@@ -537,12 +558,13 @@
     "0 de contacto",
     "al morir o al llegar junto al jugador explota: 35 de daño al jugador en radio de 60 px y 100 a los demás zombis en ese radio"
    ],
-   "dinero_oleadas": 25,
+   "dinero_oleadas": "$25 (solo en oleadas)",
    "fuente": "data.js:3-4, game.js:1-3, game.js:33, update.js:525, game.js:497-504",
    "nombre": "Hinchado",
    "tipo": 2,
    "velocidad": "36-46 px/s",
-   "vida": 80
+   "vida": 80,
+   "aspectos": "3 aspectos: panza oliva con camisa rota, delantal de carnicero y camiseta a rayas estirada."
   },
   {
    "aparicion": {
@@ -551,12 +573,13 @@
    },
    "comportamiento_especial": "El más lento y el de más vida tras el jefe; es el que más daño hace a muros y puertas en supervivencia (multiplicador 1,8). Sus golpes tienen un 12% de probabilidad de desmembrar al jugador (muerte en 3 s), fuera del modo DIOS.",
    "danio": "30 de contacto (golpe cada 0,6 s)",
-   "dinero_oleadas": 45,
+   "dinero_oleadas": "$45 (solo en oleadas)",
    "fuente": "data.js:3-4, entities.js:74-83, update.js:503, game.js:461, game.js:497-504",
    "nombre": "Tanque",
    "tipo": 3,
    "velocidad": "20-28 px/s",
-   "vida": 220
+   "vida": 220,
+   "aspectos": "3 aspectos: placa de acero clara con remaches, chaleco militar blindado con casco y placa oxidada con correas de cuero."
   },
   {
    "aparicion": {
@@ -568,12 +591,13 @@
     "0 de contacto",
     "escupe ácido que hace 10 de daño al jugador y 18 a muros"
    ],
-   "dinero_oleadas": 30,
+   "dinero_oleadas": "$30 (solo en oleadas)",
    "fuente": "data.js:3-4, update.js:505, update.js:540-548, game.js:461, game.js:497-504",
    "nombre": "Escupidor",
    "tipo": 4,
    "velocidad": "34-44 px/s",
-   "vida": 50
+   "vida": 50,
+   "aspectos": "3 aspectos: mejillas hinchadas con baba ácida, capucha verde con tanque de ácido y camisa amarilla verdosa manchada."
   },
   {
    "aparicion": {
@@ -585,12 +609,13 @@
     "0 de contacto",
     "explota a menos de 24 px del jugador: 30 de daño en radio de 70 px y 120 a los demás zombis en ese radio. Entre manada golpea con los brazos: 14 de daño cada 0,8 s"
    ],
-   "dinero_oleadas": 25,
+   "dinero_oleadas": "$25 (solo en oleadas)",
    "fuente": "data.js:4, update.js:472, update.js:507-523, game.js:4-27, game.js:461, game.js:497-531",
    "nombre": "Explosivo",
    "tipo": 6,
    "velocidad": "55-75 px/s",
-   "vida": 40
+   "vida": 40,
+   "aspectos": "3 aspectos: panza naranja con núcleo brillante, chaleco con cilindros rojos y amarillos, y piel agrietada de lava."
   },
   {
    "aparicion": {
@@ -602,12 +627,13 @@
     "35 de contacto (golpe cada 0,6 s)",
     "bolas de fuego de 20 de daño al jugador y 40 a otros zombis"
    ],
-   "dinero_oleadas": 200,
+   "dinero_oleadas": "$200 (solo en oleadas)",
    "fuente": "data.js:3-4, game.js:402-403, game.js:463-481",
    "nombre": "Jefe",
    "tipo": 5,
    "velocidad": "55-70 px/s",
-   "vida": 900
+   "vida": 900,
+   "aspectos": "3 aspectos: Rey podrido, Bruto de guerra y Lanzador ígneo."
   }
  ],
  "jefe": {
@@ -628,9 +654,9 @@
   "fuente": "data.js:3-4, game.js:29-32, game.js:402-403, update.js:506, update.js:549-554, entities.js:74-83",
   "nombre": "Jefe",
   "notas": {
-   "Variantes visuales": "3",
-   "Al matarlo": "$200 en oleadas",
-   "Cadáver": "No deja si explota"
+   "Aspectos": "3: Rey podrido, Bruto de guerra y Lanzador ígneo",
+   "Al matarlo": "$200 en oleadas (en supervivencia no sale)",
+   "Cadáver": "Queda el cadáver completo si no explotó; si explotó, no queda cuerpo"
   },
   "velocidad": "55-70 px/s (+2% por oleada, máximo +25%)",
   "vida": 900
@@ -648,5 +674,25 @@
   ],
   "nota_valores": "Vida, velocidad y daño son los valores base de la tabla ZT (dificultad NORMAL). La dificultad los multiplica: FÁCIL velocidad x0.8, daño x0.7, vida x0.8; DIFÍCIL velocidad x1.25, daño x1.3, vida x1.2. En oleadas, además, la velocidad sube +2% por oleada hasta un máximo de +25%. El chaleco reduce el daño recibido al 75%.",
   "titulo": "Mundo, enemigos, cuevas y búnker de Última Oleada"
+ },
+ "enemigos_extra": {
+  "aspectos_nuevos": {
+   "Cómo funciona": "Cada zombi nace con un aspecto al azar de su tipo y lo conserva hasta morir",
+   "Normal": "6 aspectos",
+   "Corredor, hinchado, tanque, escupidor, explosivo y jefe": "3 aspectos cada uno",
+   "Solo aspecto": "La ropa y el detalle cambian; vida, daño y velocidad son los de su tipo"
+  },
+  "cabezas": {
+   "Tamaño estándar": "La cabeza de cada zombi mide lo mismo que la del zombi normal (10x9 en pantalla), sea cual sea su tipo; solo el jefe conserva su cabeza grande",
+   "Mirada": "La cabeza gira en 8 direcciones según hacia dónde mira, sin saltos bruscos",
+   "Cadáver y partes": "La cabeza del cadáver y la desmembrada conservan ese mismo tamaño estándar"
+  },
+  "cadaveres": {
+   "Al morir": "Queda el cadáver completo tumbado en el suelo, con la ropa, el aspecto y las mutilaciones que tenía vivo",
+   "Si explotó": "No queda cadáver (barril, granada, dinamita, cohete o explosión de hinchado/explosivo)",
+   "Si murió ardiendo": "El cadáver queda quemado, negro",
+   "Tope": "Hasta 60 cadáveres a la vez; son de la sesión, no se guardan en la partida",
+   "Desmembramiento": "A veces vuela un brazo, una pierna o la cabeza y queda en el suelo con el aspecto de su zombi"
+  }
  }
 }

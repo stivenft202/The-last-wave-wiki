@@ -14,7 +14,7 @@
    "salud": 100,
    "estamina": 100,
    "hambre": 100,
-   "dinero": 0,
+   "dinero": "No hay dinero en supervivencia (solo en oleadas)",
    "objetos_iniciales_por_dificultad": {
     "FACIL": [
      "Venda x1",
@@ -67,7 +67,8 @@
    "horarios": {
     "FACIL": "20:00-00:00",
     "NORMAL": "19:00-01:00",
-    "DIFICIL": "19:00-02:00"
+    "DIFICIL": "19:00-02:00",
+    "nota": "Desde el día 6 en Normal y Difícil la horda que aprende sortea la llegada (19:00-22:00) y la retirada (hasta las 04:00)."
    },
    "nota_noche": {
     "Pertenece a": "El día en que empezó (00:30 del día 7 = noche del día 6)",
@@ -130,9 +131,64 @@
    },
    "fuente": "src/js/game.js:survNightWindow/survNightPlan/survZombieType/survSpawnTick/survRestNight; src/js/update.js:upd"
   },
+  "hordas_que_aprenden": {
+   "cuando": {
+    "Días 1-5": "La horda viene al azar, como siempre",
+    "Desde el día 6": "Solo en Normal y Difícil la horda aprende de tu base",
+    "En Fácil": "Nunca aprende: siempre al azar",
+    "Día de respiro": "Sigue existiendo y esa noche no aprende",
+    "Avisos": "Sin carteles ni avisos: es sorpresa"
+   },
+   "que_anota": [
+    "Qué lado de la base es de madera y cuál de hierro (material de muros y puertas)",
+    "Dónde hay antorchas y qué lado queda oscuro",
+    "Dónde están las puertas",
+    "Por qué lado sueles defender (tu posición durante la noche)"
+   ],
+   "estrategias": {
+    "Cada cuánto": "Una estrategia sorteada dura 3 días (6-8, 9-11, 12-14...) y no se repite la anterior",
+    "Lado débil y luego fuerte": "Primero ataca el lado con muros más débiles y después el fuerte",
+    "Lado débil y puertas": "Se reparte entre el lado débil y el lado con más puertas",
+    "Lado oscuro": "Prefiere el lado con menos antorchas",
+    "Menos defendido": "Prefiere el lado por el que menos defiendes",
+    "Rodear": "Se reparte por todos los lados"
+   },
+   "sorteos_de_cada_noche": {
+    "Llegada": "Entre las 19:00 y las 22:00 (tiende a correrse un poco cada noche)",
+    "Retirada": "La noche dura 5-8 h y nunca pasa de las 04:00",
+    "Cantidad": "Entre el 80% y el 130% del total previsto"
+   },
+   "justicia": {
+    "Tope por lado": "Nunca más del 60% de la horda por un solo lado (y mínimo 5% por lado)",
+    "Arranque suave": "La preferencia crece despacio desde el día 6 y es plena hacia el día 12",
+    "Explosivos": "Se reparten en zonas distintas de la base, no todos juntos",
+    "Nacimiento": "Ningún zombi nace dentro de la base cercada",
+    "Guardado": "Estrategia y horario se guardan; cargar no los cambia"
+   }
+  },
+  "cocina": {
+   "la_cocina": {
+    "Qué es": "Estación colocable de 2x1, solo en supervivencia",
+    "Receta": "En la mesa de trabajo básica: barra de acero x10 + barra de hierro x8 + tablones x6",
+    "Uso": "Con E junto a ella se abre la ventana (suena la tapa de la olla)",
+    "Cocinar": "Instantáneo: eliges plato y cantidad, gasta los ingredientes y el plato queda en la ranura de salida para recogerlo",
+    "Platos": "20 recetas (ver página Cocina)",
+    "Hambre": "Cada plato suma su hambre al comerlo; el mejor llega a +58"
+   },
+   "ingredientes": {
+    "Dónde salen": "Cajas de comida y de pescados, cangrejo vivo y muerto, panal, nido, arbusto de bayas, cactus, coco, huerto, jungla y pantano (detalle en la página Cocina)",
+    "Crudos": "Frutas y verduras se comen crudas; huevo, pescado, cangrejo y ave piden cocina"
+   },
+   "hongos_y_veneno": {
+    "Tipos": "Hay 5 hongos en pantano y jungla: silvestre, de tronco, azul de sombra, coral y de velo gris",
+    "Ojo": "Uno de los cinco envenena al comerlo crudo. Cuál es, es sorpresa para el jugador: la wiki no lo revela",
+    "Veneno": "Dura 20 s y quita salud poco a poco (14 en total), con burbujas moradas y la barra de salud parpadeando",
+    "Cocinar": "Las recetas con hongos usan el hongo silvestre"
+   }
+  },
   "hambre_salud_estamina": {
    "hambre": {
-    "rango": "1-100 (nunca baja de 1)",
+    "rango": "0-100",
     "bajada": "-1 cada 30 s reales",
     "correr": {
      "Arranques de carrera": "Se cuentan al empezar a correr",
@@ -140,12 +196,14 @@
      "Contador": "Vuelve a 1 tras el descuento"
     },
     "efecto_hambre_baja": {
-     "Daño o penalización": "Ninguno consta en el código",
-     "Mínimo": "Baja hasta 1 y ahí se queda"
+     "Hambre en 0": "La salud baja 5 puntos cada 20 s (Fácil), 15 s (Normal) o 10 s (Difícil)",
+     "Aviso": "La barra de salud parpadea y suena el golpe",
+     "Al comer": "El contador se reinicia"
     },
     "comer_fruta": {
      "Fruta": "Suma hambre (valor principal) y algo de salud",
-     "Bloqueo": "Solo si salud Y hambre están al 100%"
+     "Platos e ingredientes crudos": "Suman su hambre (ver página Cocina)",
+     "Bloqueo": "Fruta: solo si salud Y hambre están al 100%"
     },
     "barra": "Solo visible en supervivencia."
    },
@@ -178,6 +236,43 @@
     }
    },
    "fuente": "src/js/update.js:upd; src/js/game.js:newGame/sleepApply; src/js/ui/inventory-ui.js:useItem"
+  },
+  "reloj_y_mapa": {
+   "reloj_circular": {
+    "Dónde": "Arriba a la derecha, en un círculo crema con borde dorado",
+    "Qué muestra": "La hora, el día (en oleadas, el número de oleada) y un icono: sol de día, luna de noche, nube con gotas si llueve y copo si nieva",
+    "Día de juego": "18 minutos reales = 1440 minutos de juego (1 hora de juego = 45 s reales)",
+    "Ocultarlo": "En opciones se puede poner VISIBLE u OCULTO"
+   },
+   "boton_mapa": {
+    "Dónde": "Botón redondo con un mapa dibujado, pegado al reloj (también se abre con la tecla M)",
+    "Al abrirlo": "El juego se pausa de verdad: zombis, reloj y hambre quedan congelados",
+    "Qué se ve": "La isla entera con los colores reales del terreno, tu flechita según hacia dónde miras, cuevas en amarillo y tu base si hay bandera colocada",
+    "Manejo": "Ruedita para acercar, arrastrar para mover, botón CENTRAR para ir a tu zona y M, ESC o la X para cerrar",
+    "Al abrir": "Siempre empieza con la isla entera, aunque antes hubieras acercado"
+   }
+  },
+  "contenedores": {
+   "caja_y_cofre_tuyos": {
+    "Caja": "3x3 ranuras (9). Receta: tablones x5",
+    "Cofre": "4x4 ranuras (16). Receta: barra de cobre x5 + tablones x3",
+    "Uso": "Se colocan en la base y se abren con E (el más cercano); se puede arrastrar entre inventario y contenedor, dividir pilas con clic derecho y pasar todo con doble clic",
+    "Nombre y color": "Nombre editable y 10 colores en la misma ventana",
+    "Mover": "Clic derecho: mover, o recogerlo si está vacío",
+    "Guardado": "Contenido, nombre y color se guardan en la partida"
+   },
+   "del_mundo": {
+    "Cofre de cueva": "9 ranuras con botín al azar; el 80% pide llave de cobre y una vez generado no se vuelve a llenar",
+    "Caja fuerte de ruinas": "Clave de 4 dígitos (la nota del suelo la dice): arma con su munición, granadas, curación y a veces dinamita, mechero o anti-rads",
+    "Maletín de ruinas": "Granadas, curación y a veces mechero, dinamita o anti-rads; sin armas",
+    "Caja y maletín militares": "En el búnker, con botín fijo (ver Cuevas y búnker)",
+    "Se quedan": "Caja fuerte y maletín persisten en el mundo y se pueden reabrir aunque estén vacíos; no hay rebotín al recargar"
+   }
+  },
+  "dinero": {
+   "En supervivencia": "No hay dinero: matar no da dinero ni racha, y ningún botín trae dinero (cofres, caja fuerte, maletín, caneca, caja militar ni drops)",
+   "Dónde sí": "Solo en oleadas: por abatir, por racha, bono al limpiar y la tienda entre oleadas",
+   "Partidas viejas": "Si una partida vieja tenía dinero guardado o en el suelo, en supervivencia no suma nada y se retira"
   },
   "radiacion": {
    "donde": {
@@ -281,9 +376,10 @@
     "Mundo: semilla y tamaño de mapa",
     "Progreso: día/oleada, hora, dificultad, personaje y posición",
     "Estado: salud, estamina, hambre y radiación",
-    "Objetos: inventario, barra rápida, dinero y abatidos",
-    "Base: construcciones (muros/puertas/suelos), antorchas, camas, fogatas, banderas, mesas, hornos y almacenamiento",
-    "Mundo vivo: árboles/fruta/resina, cuevas, minas, cofres y botín de ruinas",
+    "Objetos: inventario y barra rápida (el dinero solo en oleadas)",
+    "Base: construcciones (muros/puertas/suelos), antorchas, camas, fogatas, banderas, mesas, hornos, cocinas y contenedores con su contenido",
+    "Mundo vivo: árboles/fruta/resina, ingredientes y sus respawns, cuevas, minas, cofres y botín de ruinas",
+    "Hordas que aprenden: estrategia, horario y memoria de defensa",
     "Eventos: meteoritos y estado de eventos aleatorios",
     "Extra: minimapa explorado y miniatura"
    ],
@@ -448,7 +544,7 @@
     "Escupidor": "$30",
     "Tanque": "$45",
     "Jefe": "$200",
-    "nota": "Solo en oleadas: en supervivencia matar no da dinero ni racha (el dinero de botín sí existe allí)."
+    "nota": "Solo en oleadas: en supervivencia no hay dinero de ninguna clase (ni por matar ni de botín) ni tienda."
    },
    "racha": {
     "Cada abatido": "+1",
@@ -464,6 +560,16 @@
     "n": "Número de oleada"
    },
    "fuente": "src/js/entities.js:kill; src/js/data.js:ZT; src/js/game.js:waveClear; src/js/update.js:upd (streakT)"
+  },
+  "dinero_solo_en_oleadas": {
+   "Regla": "El dinero existe solo en oleadas",
+   "Se gana": "Por abatir (con bono de racha), bono al limpiar la oleada y drops de dinero",
+   "Se gasta": "En la tienda entre oleadas",
+   "En supervivencia": "No hay dinero ni tienda: el botín nunca trae dinero"
+  },
+  "reloj_y_mapa": {
+   "Reloj circular": "Arriba a la derecha: hora, número de oleada e icono de sol, luna, lluvia o nieve",
+   "Botón mapa": "Botón redondo junto al reloj (o tecla M): abre el mapa grande y pausa el juego"
   },
   "tienda": {
    "cuando": {
