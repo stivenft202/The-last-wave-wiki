@@ -171,8 +171,11 @@ for clave,titulo in grupos_donde:
 if obj.get('horno'):
     sec_rec += '<h3>Fundición en el horno de piedra</h3><div class="grid">'
     for h in obj['horno']:
-        sec_rec += f'<article class="card">{icon(h.get("salidaId") or h.get("salida",""))}<h4>{E(str(h.get("salidaNombre") or h.get("salida","")))}</h4>' + \
-            ''.join(f'<div class="kv"><span>{E(pretty_key(k))}</span><b>{E(v)}</b></div>' for k,v in h.items() if k not in ('salidaId','salidaNombre')) + '</article>'
+        sec_rec += (f'<article class="card">{icon(h.get("salida",""))}<h4>{E(tit(h.get("salidaNombre","")))}</h4>'
+            f'<div class="kv"><span>Entrada</span><b>{icon(h.get("entrada",""),"ic-s")} {E(tit(h.get("entradaNombre","")))} ×{h.get("cantidad","")}</b></div>'
+            f'<div class="kv"><span>Carbón</span><b>{icon("carbon","ic-s")} ×{h.get("carbon","")}</b></div>'
+            f'<div class="kv"><span>Tiempo</span><b>{h.get("segundos","")} s</b></div>'
+            f'<div class="kv"><span>Sale</span><b>×{h.get("salidaCantidad",1)}</b></div></article>')
     sec_rec += '</div>'
 r = obj.get('respawn',{})
 if r.get('grupos'):
