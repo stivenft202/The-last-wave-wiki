@@ -694,5 +694,117 @@
    "Tope": "Hasta 60 cadáveres a la vez; son de la sesión, no se guardan en la partida",
    "Desmembramiento": "A veces vuela un brazo, una pierna o la cabeza y queda en el suelo con el aspecto de su zombi"
   }
- }
+ },
+ "animales": [
+  {
+   "id": "animal-arana-madre",
+   "nombre": "Araña madre de pantano",
+   "donde_aparece": "Nidos por semilla: pantano 9, jungla 7, bosque 4, y 1-3 por cueva o mazmorra lejos de la escalera. Sola, con telarañas decorativas en su nido.",
+   "horario": "Todo el día (en cueva, siempre). Solo ataca si te acercas o la hieres.",
+   "vida_por_dificultad": "150 / 210 / 300",
+   "dano_por_dificultad": "Mordida 10 / 14 / 20 y veneno total 6 / 9 / 14",
+   "habilidades": "Salto sorpresa sobre el jugador y persecución larga. Es la araña de más vida. Tamaño reducido a la mitad y no pasa por encima de los árboles: los rodea.",
+   "botin": "Telaraña ×2-3, veneno de araña (85%) y botín raro (12%: antídoto o botiquín grande).",
+   "reaparicion": "Al día siguiente en su nido, nunca encima del jugador ni junto a la cama/base."
+  },
+  {
+   "id": "animal-arana-arena",
+   "nombre": "Araña de arena",
+   "donde_aparece": "Nidos por semilla: desierto 11, bosque 7, jungla 3, y 1-3 por cueva o mazmorra lejos de la escalera. Sola.",
+   "horario": "Todo el día (en cueva, siempre). Solo ataca si te acercas o la hieres.",
+   "vida_por_dificultad": "70 / 95 / 140",
+   "dano_por_dificultad": "Mordida 7 / 10 / 15, veneno total 3 / 5 / 8 y escupitajo 5 / 7 / 11",
+   "habilidades": "Emboscada enterrada en la arena (solo se ve el montículo y los ojos), escupe veneno a distancia y su telaraña frena al jugador (×0,45 durante 2,6 s). Rápida al correr. Tamaño reducido a la mitad y no pasa por encima de los árboles: los rodea.",
+   "botin": "Telaraña ×1, veneno de araña (60%) y botín raro (12%: antídoto o botiquín grande).",
+   "reaparicion": "Al día siguiente en su nido, nunca encima del jugador ni junto a la cama/base."
+  },
+  {
+   "id": "animal-serpiente-verde",
+   "nombre": "Serpiente verde esmeralda",
+   "donde_aparece": "12 nidos por semilla en la jungla. Sola, escondida en la hierba alta o enroscada junto a huevos decorativos. Algunas se camuflan en un árbol de su color.",
+   "horario": "Todo el día. Solo ataca si te acercas o la hieres.",
+   "vida_por_dificultad": "60 / 85 / 120",
+   "dano_por_dificultad": "Mordida 8 / 11 / 15, veneno total 3 / 5 / 8 y escupitajo de veneno 4 / 6 / 9",
+   "habilidades": "Emboscada en la hierba, escupe veneno a distancia y sisea al enfadarse. La camuflada en el árbol salta si pasas muy cerca o interactúas con ese árbol (sacudirlo o talarlo).",
+   "botin": "Carne de serpiente ×1, piel de serpiente (80%) y veneno (70%).",
+   "reaparicion": "Al día siguiente en su nido, nunca junto a la base."
+  },
+  {
+   "id": "animal-serpiente-coral",
+   "nombre": "Serpiente coral",
+   "donde_aparece": "10 nidos por semilla en la jungla. Sola, escondida en la hierba alta o enroscada junto a huevos decorativos.",
+   "horario": "Todo el día. Solo ataca si te acercas o la hieres.",
+   "vida_por_dificultad": "45 / 65 / 90",
+   "dano_por_dificultad": "Mordida 6 / 9 / 12 y veneno fuerte total 8 / 12 / 18",
+   "habilidades": "Se enrosca y salta sobre el jugador. Es la serpiente de veneno más fuerte. Sisea al enfadarse.",
+   "botin": "Carne de serpiente ×1, piel de serpiente (80%) y veneno (70%).",
+   "reaparicion": "Al día siguiente en su nido, nunca junto a la base."
+  },
+  {
+   "id": "animal-boa-dorada",
+   "nombre": "Boa dorada",
+   "donde_aparece": "9 nidos por semilla en el pantano. Sola, enroscada en calma junto a huevos decorativos; al verte se desenrosca y persigue extendida.",
+   "horario": "Todo el día. Solo ataca si te acercas o la hieres.",
+   "vida_por_dificultad": "170 / 240 / 340",
+   "dano_por_dificultad": "Mordida 10 / 14 / 20, sin veneno; aprieta 3 / 4 / 6 cada 0,8 s",
+   "habilidades": "Aprieta y frena al jugador. Es el animal de más vida. Sisea al enfadarse.",
+   "botin": "Carne de serpiente ×2 y piel de serpiente (80%). Sin veneno.",
+   "reaparicion": "Al día siguiente en su nido, nunca junto a la base."
+  },
+  {
+   "id": "animal-rata-gris",
+   "nombre": "Rata común gris",
+   "donde_aparece": "2-4 por cueva y 3-5 por mazmorra, lejos de la escalera, según la semilla. Sola y más pequeña que el personaje.",
+   "horario": "Todo el día. Solo ataca si te acercas o la hieres.",
+   "vida_por_dificultad": "35 / 50 / 70",
+   "dano_por_dificultad": "Mordida leve 4 / 6 / 8, sin enfermedad ni radiación extra",
+   "habilidades": "Se esconde en agujeritos de su tamaño en las paredes de la cueva, sin que se le vean los ojos, y sale de sorpresa. Muy herida huye a esconderse.",
+   "botin": "Carne de rata ×1, cola de rata (75%) y botín raro (12%: antídoto o venda).",
+   "reaparicion": "Al día siguiente, nunca encima del jugador ni junto a la base."
+  },
+  {
+   "id": "animal-rata-mutante",
+   "nombre": "Rata mutante radiactiva",
+   "donde_aparece": "14 nidos por semilla en la zona radiactiva; en pisos 2 o más de cueva, el 30% de las ratas son mutantes. Sola y más pequeña que el personaje.",
+   "horario": "Todo el día. Solo ataca si te acercas o la hieres.",
+   "vida_por_dificultad": "55 / 75 / 105",
+   "dano_por_dificultad": "Mordida media 7 / 9 / 12, sin enfermedad ni radiación extra",
+   "habilidades": "Se esconde en agujeritos de pared (en la zona radiactiva busca pared de ruina o roca cercana) y sale de sorpresa. Muy herida huye a esconderse.",
+   "botin": "Carne de rata ×1, cola de rata (75%) y botín raro (12%: antídoto o venda).",
+   "reaparicion": "Al día siguiente, nunca encima del jugador ni junto a la base."
+  },
+  {
+   "id": "animal-escorpion-dorado",
+   "nombre": "Escorpión dorado",
+   "donde_aparece": "7 nidos por semilla en el desierto. Solo y enterrado en la arena: se ve el montículo con granos y la punta del aguijón.",
+   "horario": "Todo el día. Embosca solo si te acercas o lo hieres.",
+   "vida_por_dificultad": "45 / 65 / 90",
+   "dano_por_dificultad": "Aguijón 6 / 9 / 12 y veneno fuerte total 8 / 12 / 18",
+   "habilidades": "Se entierra y embosca desde la arena. Pequeño frente al personaje.",
+   "botin": "Carne de escorpión ×1 y aguijón ×1.",
+   "reaparicion": "Al día siguiente en su nido, nunca encima del jugador ni junto a la cama/base."
+  },
+  {
+   "id": "animal-escorpion-negro",
+   "nombre": "Escorpión negro/gris",
+   "donde_aparece": "7 nidos por semilla en el desierto. Solo y enterrado en la arena: se ve el montículo con granos y la punta del aguijón.",
+   "horario": "Todo el día. Embosca solo si te acercas o lo hieres.",
+   "vida_por_dificultad": "55 / 80 / 110",
+   "dano_por_dificultad": "Aguijón 7 / 10 / 14 y veneno fuerte total 10 / 14 / 20",
+   "habilidades": "Se entierra y embosca desde la arena. Pequeño frente al personaje y algo más duro que el dorado.",
+   "botin": "Carne de escorpión ×1 y aguijón ×1.",
+   "reaparicion": "Al día siguiente en su nido, nunca encima del jugador ni junto a la cama/base."
+  },
+  {
+   "id": "animal-cangrejo",
+   "nombre": "Cangrejo",
+   "donde_aparece": "En la arena de la playa y también en el desierto, repartido por semilla. Camina solo por la arena.",
+   "horario": "Todo el día. En calma no ataca: solo se defiende con las pinzas si lo hieres.",
+   "vida_por_dificultad": "40 en las tres dificultades",
+   "dano_por_dificultad": "Pinzazo de 3 cada 1,4 s, solo si lo hieres antes",
+   "habilidades": "Ninguna especial. Al morir queda patas arriba y la E de recoger sale solo sobre el cadáver.",
+   "botin": "Cangrejo ×1 para cocinar. El cadáver patas arriba de la arena también da 1 con E.",
+   "reaparicion": "Al día siguiente (1440 min de juego), lejos del jugador."
+  }
+ ]
 }

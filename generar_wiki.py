@@ -25,7 +25,7 @@ def receta_html(i):
 # ---------- render genérico para mundo/modos ----------
 def pretty_key(k):
     t=str(k).replace('_',' ').strip().capitalize()
-    return {'Aparicion':'Aparición','Danio':'Daño','Dano':'Daño','Facil':'Fácil','Dificil':'Difícil','Dia':'Día','Descripcion':'Descripción','Municion':'Munición','Radiacion':'Radiación','Bunker':'Búnker','Numero':'Número','Tamano':'Tamaño','Tamanos':'Tamaños','FACIL':'Fácil','NORMAL':'Normal','DIFICIL':'Difícil','Nota':'Nota','Que se guarda':'Qué se guarda','Como sube':'Cómo sube','Donde':'Dónde','Cuando':'Cuándo','Cada cuanto':'Cada cuánto','Por abatir':'Por abatir','Dias 1 2':'Días 1-2','Dias 3 5':'Días 3-5','Dia 6 en adelante':'Día 6 en adelante','Dia 1':'Día 1','Anti rads':'Anti-rads','Botiquin':'Botiquín','Cafe':'Café','Tamano oleada solo oleadas':'Tamaño oleada (solo oleadas)','Cantidad total y tope simultaneo':'Cantidad total y tope simultáneo','Especiales por dia':'Especiales por día','Dia de respiro':'Día de respiro','Nota noche':'Nota','Objetos iniciales por dificultad':'Objetos iniciales','Diferencias en supervivencia':'Diferencias','Multiplicadores zombi':'Multiplicadores del zombi','Pesos especiales':'Pesos de aparición','Tabla por dificultad':'Por dificultad','Bajada sola':'Bajada sola','Partidas nuevas':'Partidas nuevas','Partidas viejas 600':'Partidas viejas (600)','En 850':'En el mapa 850','Primera vez':'Primera vez','Segunda vez':'Segunda vez','Tercera vez':'Tercera vez','Nota modo':'Nota','Inicio y flujo':'Inicio y flujo','Ejemplos tipos':'Ejemplos por oleada','Dinero y racha':'Dinero y racha','Bono oleada':'Bono por oleada','Reglas compra':'Reglas de compra','Aplica a':'Aplica a','Que no hay verificado':'Qué no hay (verificado)','Dinero por matar en supervivencia':'Dinero por matar en supervivencia','Tienda en supervivencia':'Tienda en supervivencia','Hambre salud estamina':'Hambre, salud y estamina','Efecto hambre baja':'Hambre baja','Comer fruta':'Comer fruta','Dano zombi':'Daño de zombi','Cantidad por mundo':'Cantidad por mundo','Grupos de minerales':'Grupos de minerales','Mina garantizada':'Mina garantizada','Minerales por pico':'Minerales por pico','Temas mini bioma':'Temas (mini-bioma)','Tipos nota':'Nota','Comportamiento especial':'Comportamiento','Dinero oleadas':'Dinero en oleadas','Ciclos de picado por montoncito':'Picadas por montoncito','Pico minimo':'Pico mínimo','Peso aproximado':'Peso aproximado','Salida secreta':'Salida secreta','Oleada 10 mas':'Oleada 10+','Normal minimo':'Normal mínimo','Velocidad maxima':'Velocidad máxima','Cada cuanto':'Cada cuánto','Hordas que aprenden':'Hordas que aprenden','Que anota':'Qué anota','Sorteos de cada noche':'Sorteos de cada noche','Cocina':'Cocina','La cocina':'La cocina','Hongos y veneno':'Hongos y veneno','Reloj y mapa':'Reloj circular y botón mapa','Reloj circular':'Reloj circular','Boton mapa':'Botón mapa','Contenedores':'Contenedores','Caja y cofre tuyos':'Caja y cofre tuyos','Del mundo':'Contenedores del mundo','Dinero':'Dinero (solo en oleadas)','Dinero solo en oleadas':'Dinero (solo en oleadas)','Aspectos nuevos':'Aspectos nuevos','Cabezas':'Cabezas estandarizadas','Cadaveres':'Cadáveres','Aspectos':'Aspectos','Dinero oleadas':'Dinero en oleadas'}.get(t,t)
+    return {'Aparicion':'Aparición','Danio':'Daño','Dano':'Daño','Facil':'Fácil','Dificil':'Difícil','Dia':'Día','Descripcion':'Descripción','Municion':'Munición','Radiacion':'Radiación','Bunker':'Búnker','Numero':'Número','Tamano':'Tamaño','Tamanos':'Tamaños','FACIL':'Fácil','NORMAL':'Normal','DIFICIL':'Difícil','Nota':'Nota','Que se guarda':'Qué se guarda','Como sube':'Cómo sube','Donde':'Dónde','Cuando':'Cuándo','Cada cuanto':'Cada cuánto','Por abatir':'Por abatir','Dias 1 2':'Días 1-2','Dias 3 5':'Días 3-5','Dia 6 en adelante':'Día 6 en adelante','Dia 1':'Día 1','Anti rads':'Anti-rads','Botiquin':'Botiquín','Cafe':'Café','Tamano oleada solo oleadas':'Tamaño oleada (solo oleadas)','Cantidad total y tope simultaneo':'Cantidad total y tope simultáneo','Especiales por dia':'Especiales por día','Dia de respiro':'Día de respiro','Nota noche':'Nota','Objetos iniciales por dificultad':'Objetos iniciales','Diferencias en supervivencia':'Diferencias','Multiplicadores zombi':'Multiplicadores del zombi','Pesos especiales':'Pesos de aparición','Tabla por dificultad':'Por dificultad','Bajada sola':'Bajada sola','Partidas nuevas':'Partidas nuevas','Partidas viejas 600':'Partidas viejas (600)','En 850':'En el mapa 850','Primera vez':'Primera vez','Segunda vez':'Segunda vez','Tercera vez':'Tercera vez','Nota modo':'Nota','Inicio y flujo':'Inicio y flujo','Ejemplos tipos':'Ejemplos por oleada','Dinero y racha':'Dinero y racha','Bono oleada':'Bono por oleada','Reglas compra':'Reglas de compra','Aplica a':'Aplica a','Que no hay verificado':'Qué no hay (verificado)','Dinero por matar en supervivencia':'Dinero por matar en supervivencia','Tienda en supervivencia':'Tienda en supervivencia','Hambre salud estamina':'Hambre, salud y estamina','Efecto hambre baja':'Hambre baja','Comer fruta':'Comer fruta','Dano zombi':'Daño de zombi','Cantidad por mundo':'Cantidad por mundo','Grupos de minerales':'Grupos de minerales','Mina garantizada':'Mina garantizada','Minerales por pico':'Minerales por pico','Temas mini bioma':'Temas (mini-bioma)','Tipos nota':'Nota','Comportamiento especial':'Comportamiento','Dinero oleadas':'Dinero en oleadas','Ciclos de picado por montoncito':'Picadas por montoncito','Pico minimo':'Pico mínimo','Peso aproximado':'Peso aproximado','Salida secreta':'Salida secreta','Oleada 10 mas':'Oleada 10+','Normal minimo':'Normal mínimo','Velocidad maxima':'Velocidad máxima','Cada cuanto':'Cada cuánto','Hordas que aprenden':'Hordas que aprenden','Que anota':'Qué anota','Sorteos de cada noche':'Sorteos de cada noche','Cocina':'Cocina','La cocina':'La cocina','Hongos y veneno':'Hongos y veneno','Reloj y mapa':'Reloj circular y botón mapa','Reloj circular':'Reloj circular','Boton mapa':'Botón mapa','Contenedores':'Contenedores','Caja y cofre tuyos':'Caja y cofre tuyos','Del mundo':'Contenedores del mundo','Dinero':'Dinero (solo en oleadas)','Dinero solo en oleadas':'Dinero (solo en oleadas)','Donde aparece':'Dónde aparece','Vida por dificultad':'Vida (Fácil / Normal / Difícil)','Dano por dificultad':'Daño (Fácil / Normal / Difícil)','Botin':'Botín','Reaparicion':'Reaparición','Creador de personaje':'Creador de personaje','Inventario dios':'Inventario DIOS infinito','Base y antorchas':'Base y antorchas','Explosiones y caida':'Explosiones y caída','Aspectos nuevos':'Aspectos nuevos','Cabezas':'Cabezas estandarizadas','Cadaveres':'Cadáveres','Aspectos':'Aspectos','Dinero oleadas':'Dinero en oleadas'}.get(t,t)
 def kv_row(k, val):
     if isinstance(val, list):
         val = ' · '.join(str(x) for x in val)
@@ -151,8 +151,8 @@ def render(v, depth=0):
 # ---------- objetos ----------
 grupos_donde = [('fabricación normal','Fabricación normal'),('mesa de trabajo','Mesa de trabajo básica'),
                  ('horno','Horno de piedra'),('cocina','Platos de cocina'),('tienda oleadas','Tienda de oleadas'),('sin receta','Sin receta: se encuentra o se compra')]
-sec_rec = '<p>Todo lo que se puede fabricar, con su icono, su receta y su descripción del juego. En total hay 156 ítems entre esta página, Objetos y Cocina. Spoilers abiertos.</p>'
-sec_obj = '<p>Objetos que no se fabrican: se encuentran en el mundo o se compran en la tienda de oleadas, con su descripción tal cual sale en el juego. En total hay 156 ítems entre esta página, Recetas y Cocina. Spoilers abiertos.</p>'
+sec_rec = '<p>Todo lo que se puede fabricar, con su icono, su receta y su descripción del juego. Spoilers abiertos.</p>'
+sec_obj = '<p>Objetos que no se fabrican: se encuentran en el mundo o se compran en la tienda de oleadas, con su descripción tal cual sale en el juego. Spoilers abiertos.</p>'
 sec_cocina_platos = ''
 for clave,titulo in grupos_donde:
     lista=[i for i in obj.get('items',[]) if i.get('donde')==clave]
@@ -200,7 +200,7 @@ if obj.get('cocina'):
     fuentes_cards = [
       ('cajaComida','Caja de comida','En ruinas y jungla. Con E salen 2-3 verduras al azar: lechuga, tomate o zanahoria. Vuelve en 2 días (2880 min de juego).'),
       ('cajaPescados','Caja de pescados','En la playa, junto al mar. Con E salen 2-3 pescados mezclados, de mar y de agua dulce. Vuelve en 2 días (2880).'),
-      ('cangrejoVivo','Cangrejo vivo','Camina por la playa y rodea las cajas. Tiene 40 de vida y si te pega quita 3 de salud cada 1,4 s. Al matarlo suelta el cangrejo para cocinar y reaparece en 1 día (1440), lejos de ti.'),
+      ('cangrejoVivo','Cangrejo vivo','Camina por la playa y el desierto, y rodea las cajas. Tiene 40 de vida y si te pega quita 3 de salud cada 1,4 s. Al matarlo suelta el cangrejo para cocinar y reaparece en 1 día (1440), lejos de ti.'),
       ('cangrejoMuerto','Cangrejo muerto','Patas arriba en la arena: con E recoges 1 cangrejo. Vuelve en 1 día (1440).'),
       ('panal','Panal en árbol','En bosque y jungla. Sacudiendo el árbol 3-5 veces caen 1-2 mieles. Vuelve en 2 días (2880).'),
       ('nidoArbol','Nido en árbol','En pradera, bosque y jungla. Al sacudirlo 3-5 veces el nido cae al suelo. Vuelve en 2 días (2880).'),
@@ -224,7 +224,8 @@ if obj.get('cocina'):
           'Tipos → 5 hongos en pantano y jungla: silvestre, de tronco, azul de sombra, coral y de velo gris',
           'Recoger → con E, 1 por hongo (el grande da 2); vuelven en 1 día (1440 min de juego)',
           'Ojo → uno de los cinco envenena al comerlo crudo. Cuál es, es sorpresa para el jugador: aquí no se revela',
-          'Veneno → dura 20 s y quita salud poco a poco (14 en total), con burbujas moradas y la barra de salud parpadeando',
+          'Veneno → quita 1 de salud por segundo: 3 en Fácil, 6 en Normal y 12 en Difícil, con burbujas moradas y la barra de salud parpadeando',
+          'Cura del veneno → solo el botiquín grande y el antídoto (tarrito con cruz médica, en caja fuerte y maletín); la venda no lo cura',
           'Cocinar → las recetas con hongos usan el hongo silvestre']))
       + tarjeta('Tiempos de reaparición', render_inner([
           '1440 min de juego (1 día) → arbusto de bayas, hongos, ave, brote de bambú, fruto de cactus, cangrejo vivo y muerto, huerto',
@@ -250,6 +251,8 @@ sec_obj += ('<h3>Contenedores</h3><div class="grid">'
       'Caja fuerte de ruinas → clave de 4 dígitos de la nota del suelo: arma con su munición, granadas y curación',
       'Maletín de ruinas → granadas y curación, sin armas',
       'Caja y maletín militares → en el búnker, con botín fijo',
+      'Caneca de basura → contenedor como el maletín, con ventanita propia y varios objetos dentro (2-4 pilas en ruinas, 3-5 en ciudad); no desaparece al revisarla ni al vaciarla',
+      'Cajas de madera destruibles → en ruinas, playa, cuevas y mazmorras: se rompen a golpes (5 puños, menos con armas blancas según su daño, 1 bala) y sueltan botín al azar; el 35% vienen vacías',
       'Dinero → solo en oleadas: en supervivencia ningún contenedor trae dinero',
       'Se quedan → caja fuerte y maletín persisten y se reabren aunque estén vacíos']))
   + '</div>')
@@ -293,12 +296,26 @@ sec_bio = '<div class="grid">' + ''.join(
 ZOMBI_IMG = {'Zombi normal':'normal','Corredor':'corredor','Hinchado':'hinchado','Tanque':'tanque',
              'Escupidor':'escupidor','Explosivo':'explosivo','Jefe':'jefe'}
 enem = mundo.get('enemigos',[]); jefe = mundo.get('jefe',{})
-sec_ene = ('<p>Aspectos nuevos por tipo, cabezas del mismo tamaño estándar y cadáver completo al morir. El dinero por abatir es solo en oleadas.</p><div class="grid">') + ''.join(
+sec_ene = ('<p>Aspectos nuevos por tipo, cabezas del mismo tamaño estándar y cadáver completo al morir. El dinero por abatir es solo en oleadas.</p><h3>Zombis</h3><div class="grid">') + ''.join(
     f'<article class="card"><img class="zombi-img" src="iconos/zombi-{ZOMBI_IMG.get(e["nombre"],"normal")}.webp" alt="{E(e["nombre"])}">'
     f'<h4>{E(e["nombre"])}</h4>'
     + render_inner({k:v for k,v in e.items() if k not in ('nombre','tipo','fuente')})
     + '</article>'
-    for e in enem) + '</div>' + ('<h3>El jefe</h3>'+render(jefe) if jefe else '') + ('<h3>Aspectos, cabezas y cadáveres</h3>'+render(mundo.get('enemigos_extra',{})) if mundo.get('enemigos_extra') else '')
+    for e in enem) + '</div>'
+# animales: imagen real del juego por especie (iconos/animal-*.webp)
+anim = mundo.get('animales',[])
+if anim:
+    sec_ene += ('<h3>Animales</h3><p>Animales de bioma y cueva: viven en nidos repartidos por la semilla '
+      'del mapa, salen solos todo el día y solo atacan si te acercas o los hieres. Al matarlos quedan '
+      'muertos hasta el día siguiente. El veneno quita 1 de vida por segundo durante el total indicado; '
+      'lo curan el antídoto y el botiquín grande. Vida y daño van en orden Fácil / Normal / Difícil.</p>'
+      '<div class="grid">') + ''.join(
+      f'<article class="card"><img class="zombi-img" src="iconos/{a["id"]}.webp" alt="{E(a["nombre"])}">'
+      f'<h4>{E(a["nombre"])}</h4>'
+      + render_inner({k:v for k,v in a.items() if k not in ('nombre','id','fuente')})
+      + '</article>'
+      for a in anim) + '</div>'
+sec_ene += ('<h3>El jefe</h3>'+render(jefe) if jefe else '') + ('<h3>Aspectos, cabezas y cadáveres</h3>'+render(mundo.get('enemigos_extra',{})) if mundo.get('enemigos_extra') else '')
 sec_cue = '<h3>Cuevas</h3>'+render(mundo.get('cuevas',{}))+'<h3>Búnker</h3>'+render(mundo.get('bunker',{}))
 
 # ---------- subpáginas ----------
@@ -311,7 +328,7 @@ PAGINAS = [
  ('objetos.html','Objetos','Objetos','cofre',sec_obj),
  ('armas.html','Armas','Armas','esc',sec_arm),
  ('biomas.html','Biomas','Biomas','arbol',sec_bio),
- ('enemigos.html','Enemigos','Enemigos y jefe','zombi',sec_ene),
+ ('enemigos.html','Enemigos','Enemigos, animales y jefe','zombi',sec_ene),
  ('cuevas.html','Cuevas y búnker','Cuevas y búnker','picoHierro',sec_cue),
 ]
 fecha = datetime.date.today().isoformat()

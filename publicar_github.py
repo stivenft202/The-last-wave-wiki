@@ -65,7 +65,7 @@ if entries:
     st, newtree = call('POST', f'{base}/git/trees', payload)
     if st not in (200, 201):
         print('ERROR tree', st, newtree); sys.exit(1)
-    msg = 'Wiki: cocina y 20 platos, 156 items, hordas que aprenden, reloj/mapa, tierrita, dinero solo oleadas (2026-12-18)'
+    msg = 'Wiki: animales nuevos con imagen y datos, creador dos pestanas, antidoto, cajas de madera, inventario DIOS, antorchas en pared frontal, caida por explosion y caneca contenedor (2026-12-20)'
     st, newcom = call('POST', f'{base}/git/commits',
                       {'message': msg, 'tree': newtree['sha'],
                        'parents': [parent_sha] if parent_sha else []})

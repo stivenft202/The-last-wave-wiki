@@ -422,6 +422,36 @@
     "nota": "Exclusivo de supervivencia: en oleadas ni se sortea ni se ejecuta, y tampoco se puede forzar con DIOS 15."
    },
    "fuente": "src/js/random_events.js:RANDOM_EVENTS[meteorito]/meteorImpact/meteorSpotNatural; src/js/save.js (eventosAleatorios/meteoritos)"
+  },
+  "creador_de_personaje": {
+   "Dos pestañas": "Al empezar partida nueva eliges entre CREADOR CLÁSICO y CREADOR NUEVO, cada uno con vista previa, retrato grande, figura caminando, ALEATORIO y LISTO",
+   "El elegido manda": "Al dar LISTO, ese personaje es el de la partida y el otro creador queda completamente deshabilitado; no se puede cambiar después",
+   "Guardado": "La elección viaja guardada en la partida: al cargar entra solo el personaje elegido, sin pestañas",
+   "Catálogo nuevo": "Masculino y femenino, sin barba ni lentes: piel, pelo y su color, ojos, camisa, prenda inferior y zapatos con miles de combinaciones",
+   "Nombre": "Al cambiar de masculino a femenino o al revés se pone un nombre al azar de ese género, salvo que lo hayas escrito a mano",
+   "Regresar": "El botón REGRESAR AL MENU sale del creador sin guardar personaje a medias",
+   "Dónde": "En supervivencia aparece en la isla tras la intro de los piratas; en oleadas, al iniciar en pausa"
+  },
+  "inventario_dios": {
+   "Qué es": "Con el modo DIOS activado aparece un botón circular dorado con mochila e ∞ bajo los botones del inventario",
+   "Rejilla infinita": "180 ranuras (6 columnas × 30 filas) con barrita vertical; todo lo guardado ahí es plantilla infinita con ∞: sacar copias o usarlo nunca lo gasta",
+   "Meter plantillas": "Arrastrar desde el inventario normal encima del botón circular, clic derecho → «Guardar en DIOS ∞», o desde el selector DIOS de siempre",
+   "Sacar copias": "Arrastrar a la barra o a las manos crea una copia; doble clic en un usable lo usa sin consumir la plantilla",
+   "Agregar todos": "El botón AGREGAR TODOS LOS OBJETOS mete todos los objetos como plantillas en la cantidad elegida con flechitas o ruedita (1-999)",
+   "Rutas": "Lo obtenido jugando va solo al inventario normal; lo agregado desde el catálogo DIOS va a la rejilla DIOS",
+   "Sin DIOS": "Con DIOS desactivado los botones se ocultan, pero las plantillas se conservan guardadas en la partida"
+  },
+  "base_y_antorchas": {
+   "Antorchas en pared": "En tu base puedes poner antorchas en cualquier pared frontal construida, tenga o no otra pared detrás; no en paredes de perfil ni encima de otra antorcha",
+   "Cuevas": "Las antorchas de cueva conservan su sistema de siempre",
+   "Llamita": "Las antorchas colocadas llevan su llamita animada y alumbran igual que antes"
+  },
+  "explosiones_y_caida": {
+   "Caída": "Si una granada o dinamita explota a 1-4 tiles de ti, caes boca arriba 3-4 segundos con mucha sangre alrededor, sin poder moverte ni hacer nada, y te levantas solo",
+   "Daño granada": "A 1 tile: 45 · 2 tiles: 32 · 3 tiles: 20 · 4 tiles: 10 · más lejos: 0",
+   "Daño dinamita": "A 1 tile: 70 · 2 tiles: 50 · 3 tiles: 32 · 4 tiles: 16 · más lejos: 0",
+   "Si te mata": "Caes con los ojos cerrados, una parte mutilada sale disparada cerca y la partida termina con el menú de muerte",
+   "Nota": "En modo DIOS la explosión no te tumba"
   }
  },
  "oleadas": {

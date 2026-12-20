@@ -1898,6 +1898,87 @@
    ],
    "donde": "cocina",
    "salida": 1
+  },
+  {
+   "id": "antidoto",
+   "nombre": "ANTÍDOTO",
+   "uso": "Cura completamente el veneno",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Caja fuerte (20%) y maletín (15%); también botín raro de arañas y ratas. No se gasta si no estás envenenado."
+  },
+  {
+   "id": "telarana",
+   "nombre": "TELARAÑA",
+   "uso": "Material de araña. Hilos pegajosos y resistentes.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Botín de arañas."
+  },
+  {
+   "id": "venenoArana",
+   "nombre": "VENENO DE ARAÑA",
+   "uso": "Material de araña. Vial con veneno concentrado.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Botín de arañas y serpientes venenosas."
+  },
+  {
+   "id": "carneSerpiente",
+   "nombre": "CARNE DE SERPIENTE",
+   "uso": "Carne de serpiente de jungla o pantano. Para cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Botín de serpientes (la boa da 2)."
+  },
+  {
+   "id": "pielSerpiente",
+   "nombre": "PIEL DE SERPIENTE",
+   "uso": "Piel escamosa y resistente. Material de fabricación.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Botín de serpientes (80%)."
+  },
+  {
+   "id": "carneRata",
+   "nombre": "CARNE DE RATA",
+   "uso": "Carne de rata de cueva. Para cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Botín de ratas."
+  },
+  {
+   "id": "colaRata",
+   "nombre": "COLA DE RATA",
+   "uso": "Cola larga de rata. Material de fabricación.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Botín de ratas (75%)."
+  },
+  {
+   "id": "carneEscorpion",
+   "nombre": "CARNE DE ESCORPIÓN",
+   "uso": "Carne de escorpión del desierto. Para cocinar.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Botín de escorpiones."
+  },
+  {
+   "id": "aguijon",
+   "nombre": "AGUIJÓN",
+   "uso": "Aguijón de escorpión con veneno. Material de fabricación.",
+   "receta": null,
+   "donde": "sin receta",
+   "salida": null,
+   "nota": "Botín de escorpiones."
   }
  ],
  "armas": [
